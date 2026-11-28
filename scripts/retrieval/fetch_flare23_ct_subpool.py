@@ -14,7 +14,7 @@ import sys
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 
-ZIP = os.environ.get("METADATA_ZIP", "drive_UD:data/VKG datasets/Metadata.zip")
+ZIP = os.environ.get("METADATA_ZIP", "drive_UD:Cluster_kc-sse-ml/02_datasets/VKG datasets/Metadata.zip")
 OUT = os.path.join(os.environ.get("VKG_DATA", "/path/to/VKG_data"), "flare23_pool")
 INDEX = os.path.join(os.environ.get("VKG_DATA", "/path/to/VKG_data"), "metadata_zip_index.json")
 

@@ -32,7 +32,7 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MASKS = "/path/to/staging/acm_data/flare23_masks/masks_predicted_flare23"
 LABELS_DIR = "/path/to/staging/acm_data/flare23_labels_audit"
-ZIP = "drive_UD:data/VKG datasets/Metadata.zip"
+ZIP = "drive_UD:Cluster_kc-sse-ml/02_datasets/VKG datasets/Metadata.zip"
 ZIP_INDEX = "/path/to/staging/metadata_zip_index.json"
 TASK03 = "/path/to/staging/msd_task03/Task03_Liver/labelsTr"
 OUT = os.path.join(ROOT, "results", "audit", "lits_flare23_overlap_census.json")

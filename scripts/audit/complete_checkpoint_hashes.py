@@ -47,7 +47,7 @@ def main():
         if c.get("md5_drive") and md5.get(f):
             assert c["md5_drive"] == md5[f], (c["file"], "DRIVE MD5 MISMATCH")
         if "NOT on Drive" in c.get("location", ""):
-            c["location"] = "drive_UD:VKG_app_handoff_2026-09-14/response_2026-10-01/checkpoints/tumor/sam3_tumor_flare_only.pth (copied 2026-10-01)"
+            c["location"] = "drive_UD:Cluster_kc-sse-ml/01_projects/VKG_app/VKG_app_handoff_2026-09-14/response_2026-10-01/checkpoints/tumor/sam3_tumor_flare_only.pth (copied 2026-10-01)"
     m["note"] = ("Checkpoint inventory for the co-author 09-29 §6 item 4, completed 2026-10-01 (round 2): full SHA-256 for every surviving "
                  "checkpoint, each computed on a fresh copy from Drive and checked against the hash or prefix recorded earlier "
                  "(scripts/audit/complete_checkpoint_hashes.py). Two checkpoints are not recoverable (below).")

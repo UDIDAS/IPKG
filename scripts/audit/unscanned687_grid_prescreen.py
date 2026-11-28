@@ -40,9 +40,9 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-ZIP = "drive_UD:data/VKG datasets/Metadata.zip"
+ZIP = "drive_UD:Cluster_kc-sse-ml/02_datasets/VKG datasets/Metadata.zip"
 IDX = os.environ.get("ZIP_INDEX", "/dev/shm/zipidx/metadata_zip_index.json")
-DRIVE = "drive_UD:data/VKG datasets"
+DRIVE = "drive_UD:Cluster_kc-sse-ml/02_datasets/VKG datasets"
 OUT = os.path.join(ROOT, "results", "audit", "unscanned687_grid_prescreen_2026-09-24.json")
 SP_TOL, VOX_TOL = 1e-3, 0.005
 
