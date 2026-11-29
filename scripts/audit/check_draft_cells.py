@@ -774,6 +774,37 @@ def table_m1():
     return out
 
 
+COMPOSITES = "results/queries/composites_cross_organ_2026-11-28.json"
+OPTIONAL["Table M.2"] = "semi-synthetic cross-organ composites, CMPB revision item 2; checked once the table carries this caption name"
+
+
+@table("Table M.2")
+def table_m2():
+    """Per set, organ pair and family: n composites, system N_T / N_F / N_U, reference T / F, recall [CI], specificity [CI];
+    pooled rows per set and family."""
+    src = COMPOSITES
+    d = J(src)
+    out = []
+    for set_name, blocks in d["sets"].items():
+        for pair, blk in blocks.items():
+            if pair == "_pooled":
+                continue
+            for fid, v in blk["families"].items():
+                cells = [thou(blk["n_composites"]), thou(v["N_T"]), thou(v["N_F"]), thou(v["N_U"]), thou(v["ref_T"]), thou(v["ref_F"])]
+                if v["recall"] is not None:
+                    cells += [f(v["recall"]), f(v["recall_ci95"][0]), f(v["recall_ci95"][1])]
+                if v["specificity"] is not None:
+                    cells += [f(v["specificity"]), f(v["specificity_ci95"][0]), f(v["specificity_ci95"][1])]
+                out.append((f"{set_name} {pair} {fid}", cells, src))
+        for fid, v in blocks["_pooled"].items():
+            cells = [thou(v["n_composites"]), thou(v["N_T"]), thou(v["N_F"]), thou(v["N_U"]), thou(v["ref_T"]), thou(v["ref_F"])]
+            cells += [f(v["recall"])] if v["recall"] is not None else []
+            cells += [f(v["specificity"])] if v["specificity"] is not None else []
+            out.append((f"{set_name} pooled {fid}", cells, src))
+    out.append(("counts", [thou(d["counts"]["A_two_lesions"]), thou(d["counts"]["B_one_lesion"])], src))
+    return out
+
+
 # ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()

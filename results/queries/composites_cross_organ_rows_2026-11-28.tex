@@ -1,0 +1,46 @@
+% Semi-synthetic cross-organ composites (test of the logic, not of the imaging); emitted by queries/query_suite_composites.py, 2026-11-28.
+% Columns: pair & n composites & Q & sys N_T & N_F & N_U & ref T & ref F & recall [95% CI] & specificity [95% CI]
+\multicolumn{10}{l}{\emph{Set A: two lesions (one per organ record); 3,948 composites}} \\
+ liver x kidney & 756 & Q4a & 210 & 546 & 0 & 216 & 540 & 0.972 [0.917, 1.000] & 1.000 [1.000, 1.000] \\
+ liver x kidney & 756 & Q4b & 0 & 540 & 216 & 0 & 540 & --- & 1.000 [1.000, 1.000] \\
+ liver x kidney & 756 & Q5 & 735 & 21 & 0 & 756 & 0 & 0.972 [0.917, 1.000] & --- \\
+ liver x pancreas & 1,176 & Q4a & 0 & 840 & 336 & 0 & 840 & --- & 1.000 [1.000, 1.000] \\
+ liver x pancreas & 1,176 & Q4b & 0 & 840 & 336 & 0 & 840 & --- & 1.000 [1.000, 1.000] \\
+ liver x pancreas & 1,176 & Q5 & 1,113 & 63 & 0 & 1,176 & 0 & 0.946 [0.875, 1.000] & --- \\
+ kidney x pancreas & 2,016 & Q4a & 0 & 56 & 1,960 & 0 & 0 & --- & --- \\
+ kidney x pancreas & 2,016 & Q4b & 0 & 0 & 2,016 & 0 & 0 & --- & --- \\
+ kidney x pancreas & 2,016 & Q5 & 1,855 & 161 & 0 & 2,016 & 0 & 0.920 [0.835, 0.982] & --- \\
+ \emph{pooled} & 3,948 & Q4a & 210 & 1,442 & 2,296 & 216 & 1,380 & 0.972 & 1.000 \\
+ \emph{pooled} & 3,948 & Q4b & 0 & 1,380 & 2,568 & 0 & 1,380 & --- & 1.000 \\
+ \emph{pooled} & 3,948 & Q5 & 3,703 & 245 & 0 & 3,948 & 0 & 0.938 & --- \\
+\multicolumn{10}{l}{\emph{Set B: one lesion + a lesion-free organ view; 175,037 composites}} \\
+ liver x kidney-free view & 10,059 & Q4a & 0 & 10,059 & 0 & 0 & 10,059 & --- & 1.000 [1.000, 1.000] \\
+ liver x kidney-free view & 10,059 & Q4b & 0 & 7,185 & 2,874 & 0 & 7,185 & --- & 1.000 [1.000, 1.000] \\
+ liver x kidney-free view & 10,059 & Q5 & 0 & 10,059 & 0 & 0 & 10,059 & --- & 1.000 [1.000, 1.000] \\
+ liver x pancreas-free view & 9,408 & Q4a & 0 & 6,720 & 2,688 & 0 & 6,720 & --- & 1.000 [1.000, 1.000] \\
+ liver x pancreas-free view & 9,408 & Q4b & 0 & 6,720 & 2,688 & 0 & 6,720 & --- & 1.000 [1.000, 1.000] \\
+ liver x pancreas-free view & 9,408 & Q5 & 0 & 9,408 & 0 & 0 & 9,408 & --- & 1.000 [1.000, 1.000] \\
+ liver x spleen-free view & 11,970 & Q4a & 0 & 8,550 & 3,420 & 0 & 8,550 & --- & 1.000 [1.000, 1.000] \\
+ liver x spleen-free view & 11,970 & Q4b & 0 & 11,970 & 0 & 0 & 11,970 & --- & 1.000 [1.000, 1.000] \\
+ liver x spleen-free view & 11,970 & Q5 & 0 & 11,970 & 0 & 0 & 11,970 & --- & 1.000 [1.000, 1.000] \\
+ kidney x liver-free view & 18,864 & Q4a & 0 & 18,864 & 0 & 0 & 18,864 & --- & 1.000 [1.000, 1.000] \\
+ kidney x liver-free view & 18,864 & Q4b & 0 & 18,864 & 0 & 0 & 18,864 & --- & 1.000 [1.000, 1.000] \\
+ kidney x liver-free view & 18,864 & Q5 & 0 & 18,864 & 0 & 0 & 18,864 & --- & 1.000 [1.000, 1.000] \\
+ kidney x pancreas-free view & 16,128 & Q4a & 0 & 448 & 15,680 & 0 & 0 & --- & --- \\
+ kidney x pancreas-free view & 16,128 & Q4b & 0 & 0 & 16,128 & 0 & 0 & --- & --- \\
+ kidney x pancreas-free view & 16,128 & Q5 & 0 & 16,128 & 0 & 0 & 16,128 & --- & 1.000 [1.000, 1.000] \\
+ kidney x spleen-free view & 20,520 & Q4a & 0 & 570 & 19,950 & 0 & 0 & --- & --- \\
+ kidney x spleen-free view & 20,520 & Q4b & 0 & 20,520 & 0 & 0 & 20,520 & --- & 1.000 [1.000, 1.000] \\
+ kidney x spleen-free view & 20,520 & Q5 & 0 & 20,520 & 0 & 0 & 20,520 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x liver-free view & 29,344 & Q4a & 0 & 29,344 & 0 & 0 & 29,344 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x liver-free view & 29,344 & Q4b & 0 & 29,344 & 0 & 0 & 29,344 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x liver-free view & 29,344 & Q5 & 0 & 29,344 & 0 & 0 & 29,344 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x kidney-free view & 26,824 & Q4a & 0 & 26,824 & 0 & 0 & 26,824 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x kidney-free view & 26,824 & Q4b & 0 & 0 & 26,824 & 0 & 0 & --- & --- \\
+ pancreas x kidney-free view & 26,824 & Q5 & 0 & 26,824 & 0 & 0 & 26,824 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x spleen-free view & 31,920 & Q4a & 0 & 0 & 31,920 & 0 & 0 & --- & --- \\
+ pancreas x spleen-free view & 31,920 & Q4b & 0 & 31,920 & 0 & 0 & 31,920 & --- & 1.000 [1.000, 1.000] \\
+ pancreas x spleen-free view & 31,920 & Q5 & 0 & 31,920 & 0 & 0 & 31,920 & --- & 1.000 [1.000, 1.000] \\
+ \emph{pooled} & 175,037 & Q4a & 0 & 101,379 & 73,658 & 0 & 100,361 & --- & 1.000 \\
+ \emph{pooled} & 175,037 & Q4b & 0 & 126,523 & 48,514 & 0 & 126,523 & --- & 1.000 \\
+ \emph{pooled} & 175,037 & Q5 & 0 & 175,037 & 0 & 0 & 175,037 & --- & 1.000 \\
