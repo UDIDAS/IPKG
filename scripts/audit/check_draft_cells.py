@@ -747,6 +747,11 @@ def table_e5():
 
 
 # ---------------------------------------------------------------- CMPB revision tables (checked once their caption is in a draft)
+def pcell(p):
+    """p as the revision rows files print it: three decimals from 0.001 up, otherwise m x 10^-e."""
+    return f(p) if p >= 0.001 else P(p)
+
+
 SCAN_IDENTITY = "results/retrieval/scan_identity/scan_identity_2026-11-28.json"
 OPTIONAL["Table M.1"] = "scan-identity retrieval, CMPB revision item 1; checked once the table carries this caption name"
 
@@ -767,7 +772,7 @@ def table_m1():
             c = d["contrasts_vs_ii"].get(f"{cs} {cfg}")
             if c:
                 m = c["dMRR"]
-                cells += [s(m["delta"]), s(m["ci95"][0]), s(m["ci95"][1]), P(m["p_holm_F6"])]
+                cells += [s(m["delta"]), s(m["ci95"][0]), s(m["ci95"][1]), pcell(m["p_holm_F6"])]
             out.append((f"{cs} {cfg}", cells, src))
     out.append(("n queries", [thou(d["pool"]["n_queries_scored"])], src))
     out.append(("pool", [thou(d["pool"]["n_flare23_records_pre_dedup"])], src))
@@ -822,13 +827,13 @@ def table_m3():
         for cfg, b in d["blocks"][name]["baseline"].items():
             v = d["blocks"][name]["variant"][cfg]
             c = d["contrasts_variant_vs_baseline"][f"{name} {cfg}"]
-            cells = [f(b["mAP"]), f(v["mAP"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), P(c["p_holm_FV"]),
+            cells = [f(b["mAP"]), f(v["mAP"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_FV"]),
                      g(b["ties"]["top_tie_width_median"]), g(v["ties"]["top_tie_width_median"]),
                      f(b["ties"]["cut10_in_tie_share"], 2), f(v["ties"]["cut10_in_tie_share"], 2)]
             out.append((f"{name} {cfg}", cells, src))
     for key, r in d.get("scan_identity", {}).get("rows", {}).items():
         c = r["dMRR"]
-        cells = [f(r["MRR_baseline"]), f(r["MRR_variant"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), P(c["p_holm_FS"]),
+        cells = [f(r["MRR_baseline"]), f(r["MRR_variant"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_FS"]),
                  g(r["tie_width_median_baseline"]), g(r["tie_width_median_variant"])]
         out.append((f"scan identity {key}", cells, src))
     return out
