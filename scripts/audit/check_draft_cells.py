@@ -868,6 +868,40 @@ def table_p4():
     return out
 
 
+SLICE_GATED = "results/kg/slice_gated_arm_113_2026-11-29.json"
+OPTIONAL["Table P.5"] = "text-prompted slice-gated arm through the pipeline (CMPB revision item 5; number provisional); checked once the table carries this caption name"
+
+
+@table("Table P.5")
+def table_p5():
+    """Fidelity per collection and pooled (organ r, MAPE, tumor r, MAPE, has_tumor, axis agreement, all axes), query-suite
+    rows (N_T/N_F/N_U, P, R, F1) and the primary retrieval block (P@5, P@10, mAP, nDCG, dmAP vs (ii) [CI], Holm) for
+    the slice-gated records, with the slice-gated minus semi-oracle contrasts."""
+    src = SLICE_GATED
+    if not os.path.exists(os.path.join(ROOT, src)):
+        return []
+    d = J(src)
+    out = []
+    for arm in ("slice_gated", "semi_oracle"):
+        for ds, fd in d["fidelity"][arm].items():
+            a = fd["axis_agreement"]
+            out.append((f"fidelity {arm} {ds}", [fd["n"], f(fd["organ_volume_r"]), f(fd["organ_volume_MAPE_pct"], 1), f(fd["tumor_volume_r"]), f(fd["tumor_volume_MAPE_pct"], 1),
+                                                 fd["n_tumor_both"], fd["has_tumor_concordance"], a["burden_cat"], a["multiplicity"], a["containment"], a["anatomic_location"], fd["all_axes_agree"]], src))
+    for arm in ("slice_gated", "semi_oracle"):
+        for r in d["query_suite"][arm]["rows"]:
+            cells = [r["N_T"], r["N_F"], r["N_U"]] + ([f(r["precision"]), f(r["recall"]), f(r["F1"])] if r["F1"] is not None else [])
+            out.append((f"query {arm} {r['family'][:20]}", cells, src))
+    for cfg, r in d["retrieval_primary"]["rows"].items():
+        cells = [f(r["P@5"]), f(r["P@10"]), f(r["mAP"]), f(r["nDCG"])]
+        c = r.get("dmAP_vs_ii")
+        if c:
+            cells += [s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_block"])]
+        out.append((f"retrieval {cfg}", cells, src))
+    for cfg, c in d["retrieval_primary"]["slice_gated_minus_semi_oracle"].items():
+        out.append((f"slice-gated minus semi-oracle {cfg}", [s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_arm"])], src))
+    return out
+
+
 # ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()

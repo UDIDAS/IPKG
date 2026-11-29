@@ -1,0 +1,1414 @@
+{
+ "dataset": "msd",
+ "n": 56,
+ "arm": "text-prompted, slice-gated (no box)",
+ "date": "2026-11-29",
+ "organ_ckpt": "sam3_organ_generic_kg.pth",
+ "tumor_ckpt": "sam3_tumor_generic.pth",
+ "burden_tertiles_voxels": [
+  1952,
+  4212
+ ],
+ "records": [
+  {
+   "case_id": "pancreas_015",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 89.1,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.22,
+     "tumor_voxels": 3896,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8315,
+     "dice_tumor_gt": 0.6844
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_019",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 87.38,
+     "has_tumor": true,
+     "tumor_volume_cm3": 6.25,
+     "tumor_voxels": 3236,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8377,
+     "dice_tumor_gt": 0.8984
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_041",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 101.29,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.65,
+     "tumor_voxels": 1720,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7738,
+     "dice_tumor_gt": 0.7855
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_045",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 55.61,
+     "has_tumor": true,
+     "tumor_volume_cm3": 10.16,
+     "tumor_voxels": 3048,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "tail",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.812,
+     "dice_tumor_gt": 0.8491
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_048",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 106.63,
+     "has_tumor": true,
+     "tumor_volume_cm3": 14.93,
+     "tumor_voxels": 6340,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7839,
+     "dice_tumor_gt": 0.7384
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_049",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 167.83,
+     "has_tumor": true,
+     "tumor_volume_cm3": 10.01,
+     "tumor_voxels": 6152,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.893,
+     "dice_tumor_gt": 0.8341
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_056",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 54.64,
+     "has_tumor": true,
+     "tumor_volume_cm3": 2.74,
+     "tumor_voxels": 1872,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8681,
+     "dice_tumor_gt": 0.5051
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_064",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 101.37,
+     "has_tumor": true,
+     "tumor_volume_cm3": 12.94,
+     "tumor_voxels": 6468,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7699,
+     "dice_tumor_gt": 0.776
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_078",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 83.95,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.49,
+     "tumor_voxels": 1184,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8754,
+     "dice_tumor_gt": 0.9151
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_083",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 118.57,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.34,
+     "tumor_voxels": 6312,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8403,
+     "dice_tumor_gt": 0.82
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_084",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 97.53,
+     "has_tumor": false,
+     "tumor_volume_cm3": 0.0,
+     "tumor_voxels": 0,
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "containment": "none",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): no tumor or no gland",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8903,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_096",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 125.44,
+     "has_tumor": true,
+     "tumor_volume_cm3": 22.09,
+     "tumor_voxels": 10308,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8614,
+     "dice_tumor_gt": 0.7134
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_101",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 140.96,
+     "has_tumor": true,
+     "tumor_volume_cm3": 6.79,
+     "tumor_voxels": 2388,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9069,
+     "dice_tumor_gt": 0.4471
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_107",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 78.27,
+     "has_tumor": true,
+     "tumor_volume_cm3": 2.55,
+     "tumor_voxels": 1668,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8591,
+     "dice_tumor_gt": 0.7985
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_110",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 91.11,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.72,
+     "tumor_voxels": 720,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): boundary case (LR/PCA thirds differ, |df| <= 0.1): LR used",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.6552,
+     "dice_tumor_gt": 0.2943
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_119",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 108.37,
+     "has_tumor": true,
+     "tumor_volume_cm3": 14.4,
+     "tumor_voxels": 7136,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8302,
+     "dice_tumor_gt": 0.9209
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_122",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 68.2,
+     "has_tumor": true,
+     "tumor_volume_cm3": 11.18,
+     "tumor_voxels": 7148,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7894,
+     "dice_tumor_gt": 0.6343
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_125",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 165.71,
+     "has_tumor": true,
+     "tumor_volume_cm3": 8.34,
+     "tumor_voxels": 3844,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8461,
+     "dice_tumor_gt": 0.7773
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_127",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 166.21,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.9,
+     "tumor_voxels": 5240,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8723,
+     "dice_tumor_gt": 0.7473
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_137",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 100.3,
+     "has_tumor": true,
+     "tumor_volume_cm3": 8.02,
+     "tumor_voxels": 4548,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8461,
+     "dice_tumor_gt": 0.8309
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_149",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 91.09,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.74,
+     "tumor_voxels": 6644,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8549,
+     "dice_tumor_gt": 0.8474
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_157",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 104.44,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.18,
+     "tumor_voxels": 2740,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9062,
+     "dice_tumor_gt": 0.8946
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_172",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 146.06,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.59,
+     "tumor_voxels": 1160,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8584,
+     "dice_tumor_gt": 0.3922
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_191",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 76.91,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.77,
+     "tumor_voxels": 3500,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.817,
+     "dice_tumor_gt": 0.2635
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_200",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 154.72,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.55,
+     "tumor_voxels": 2516,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.723,
+     "dice_tumor_gt": 0.8303
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_201",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 45.63,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.28,
+     "tumor_voxels": 5080,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8093,
+     "dice_tumor_gt": 0.8685
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_210",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 89.45,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.2,
+     "tumor_voxels": 2148,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8568,
+     "dice_tumor_gt": 0.6687
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_218",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 62.21,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.4,
+     "tumor_voxels": 984,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.87,
+     "dice_tumor_gt": 0.6623
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_226",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 73.1,
+     "has_tumor": true,
+     "tumor_volume_cm3": 8.09,
+     "tumor_voxels": 4720,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7639,
+     "dice_tumor_gt": 0.7545
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_235",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 83.35,
+     "has_tumor": true,
+     "tumor_volume_cm3": 2.24,
+     "tumor_voxels": 1484,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8813,
+     "dice_tumor_gt": 0.8267
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_239",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 60.59,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.62,
+     "tumor_voxels": 3740,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8881,
+     "dice_tumor_gt": 0.1843
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_241",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 65.27,
+     "has_tumor": true,
+     "tumor_volume_cm3": 6.72,
+     "tumor_voxels": 4212,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.862,
+     "dice_tumor_gt": 0.7493
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_242",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 72.3,
+     "has_tumor": false,
+     "tumor_volume_cm3": 0.0,
+     "tumor_voxels": 0,
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "containment": "none",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): no tumor or no gland",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8824,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_256",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 54.42,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.4,
+     "tumor_voxels": 2940,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.853,
+     "dice_tumor_gt": 0.7876
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_258",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 128.79,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.55,
+     "tumor_voxels": 3412,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.871,
+     "dice_tumor_gt": 0.1405
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_259",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 61.0,
+     "has_tumor": true,
+     "tumor_volume_cm3": 3.32,
+     "tumor_voxels": 1868,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): boundary case (LR/PCA thirds differ, |df| <= 0.1): LR used",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8091,
+     "dice_tumor_gt": 0.2384
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_275",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 76.22,
+     "has_tumor": true,
+     "tumor_volume_cm3": 14.05,
+     "tumor_voxels": 9988,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7843,
+     "dice_tumor_gt": 0.8096
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_285",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 65.23,
+     "has_tumor": true,
+     "tumor_volume_cm3": 2.51,
+     "tumor_voxels": 1452,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8123,
+     "dice_tumor_gt": 0.7096
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_289",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 89.94,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.68,
+     "tumor_voxels": 4808,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.6705,
+     "dice_tumor_gt": 0.8572
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_301",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 46.31,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.31,
+     "tumor_voxels": 756,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7678,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_315",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 81.99,
+     "has_tumor": true,
+     "tumor_volume_cm3": 3.27,
+     "tumor_voxels": 1788,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8059,
+     "dice_tumor_gt": 0.6689
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_327",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 125.09,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.65,
+     "tumor_voxels": 1952,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8311,
+     "dice_tumor_gt": 0.7567
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_330",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 60.75,
+     "has_tumor": true,
+     "tumor_volume_cm3": 7.57,
+     "tumor_voxels": 4584,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.6926,
+     "dice_tumor_gt": 0.8081
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_336",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 92.71,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.72,
+     "tumor_voxels": 3096,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7921,
+     "dice_tumor_gt": 0.6807
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_339",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 103.8,
+     "has_tumor": true,
+     "tumor_volume_cm3": 3.79,
+     "tumor_voxels": 1760,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.81,
+     "dice_tumor_gt": 0.8198
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_346",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 51.57,
+     "has_tumor": false,
+     "tumor_volume_cm3": 0.0,
+     "tumor_voxels": 0,
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "containment": "none",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): no tumor or no gland",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.5617,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_348",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 68.06,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.69,
+     "tumor_voxels": 1224,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): boundary case (LR/PCA thirds differ, |df| <= 0.1): LR used",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7292,
+     "dice_tumor_gt": 0.7382
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_356",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 130.52,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.16,
+     "tumor_voxels": 3988,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8699,
+     "dice_tumor_gt": 0.7018
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_366",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 135.55,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.22,
+     "tumor_voxels": 2168,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "tail",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9005,
+     "dice_tumor_gt": 0.519
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_369",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 132.11,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.07,
+     "tumor_voxels": 2128,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8626,
+     "dice_tumor_gt": 0.8418
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_377",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 120.0,
+     "has_tumor": true,
+     "tumor_volume_cm3": 49.26,
+     "tumor_voxels": 13220,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.4634,
+     "dice_tumor_gt": 0.5486
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_378",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 80.56,
+     "has_tumor": true,
+     "tumor_volume_cm3": 0.89,
+     "tumor_voxels": 652,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8628,
+     "dice_tumor_gt": 0.0895
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_393",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 111.03,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.04,
+     "tumor_voxels": 2116,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7965,
+     "dice_tumor_gt": 0.8568
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_399",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 78.36,
+     "has_tumor": true,
+     "tumor_volume_cm3": 50.75,
+     "tumor_voxels": 11548,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "head",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7472,
+     "dice_tumor_gt": 0.0084
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_404",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 63.33,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.4,
+     "tumor_voxels": 724,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): ok",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8502,
+     "dice_tumor_gt": 0.2044
+    }
+   }
+  },
+  {
+   "case_id": "pancreas_418",
+   "dataset": "msd",
+   "observed_organs": [
+    "pancreas"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "pancreas": {
+     "present": true,
+     "organ_volume_cm3": 103.8,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.52,
+     "tumor_voxels": 616,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "body",
+     "anatomic_location_rule": "pancreas_subsite (corrected rule): boundary case (LR/PCA thirds differ, |df| <= 0.1): LR used",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7246,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  }
+ ]
+}

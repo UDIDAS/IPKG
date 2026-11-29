@@ -1,0 +1,665 @@
+{
+ "dataset": "lits",
+ "n": 21,
+ "arm": "text-prompted, slice-gated (no box)",
+ "date": "2026-11-29",
+ "organ_ckpt": "sam3_organ_generic_kg.pth",
+ "tumor_ckpt": "sam3_tumor_generic.pth",
+ "burden_tertiles_voxels": [
+  2883,
+  23489
+ ],
+ "records": [
+  {
+   "case_id": "volume-101",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 2264.95,
+     "has_tumor": true,
+     "tumor_volume_cm3": 128.48,
+     "tumor_voxels": 92301,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.956,
+     "dice_tumor_gt": 0.8599
+    }
+   },
+   "spacing_mm": [
+    0.705078125,
+    0.705078125,
+    0.699999988079071
+   ],
+   "msd_task03_id": "liver_101"
+  },
+  {
+   "case_id": "volume-11",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1529.46,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.21,
+     "tumor_voxels": 2883,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9687,
+     "dice_tumor_gt": 0.7077
+    }
+   },
+   "spacing_mm": [
+    0.671875,
+    0.671875,
+    1.0
+   ],
+   "msd_task03_id": "liver_11"
+  },
+  {
+   "case_id": "volume-110",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1336.95,
+     "has_tumor": true,
+     "tumor_volume_cm3": 38.97,
+     "tumor_voxels": 23489,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9609,
+     "dice_tumor_gt": 0.7532
+    }
+   },
+   "spacing_mm": [
+    0.7200000286102295,
+    0.7200000286102295,
+    0.800000011920929
+   ],
+   "msd_task03_id": "liver_110"
+  },
+  {
+   "case_id": "volume-113",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1582.52,
+     "has_tumor": true,
+     "tumor_volume_cm3": 45.27,
+     "tumor_voxels": 23191,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9522,
+     "dice_tumor_gt": 0.7072
+    }
+   },
+   "spacing_mm": [
+    0.781000018119812,
+    0.781000018119812,
+    0.800000011920929
+   ],
+   "msd_task03_id": "liver_113"
+  },
+  {
+   "case_id": "volume-116",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1848.61,
+     "has_tumor": true,
+     "tumor_volume_cm3": 38.64,
+     "tumor_voxels": 22166,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8955,
+     "dice_tumor_gt": 0.1162
+    }
+   },
+   "spacing_mm": [
+    0.7890625,
+    0.7890625,
+    0.699999988079071
+   ],
+   "msd_task03_id": "liver_116"
+  },
+  {
+   "case_id": "volume-19",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1745.21,
+     "has_tumor": true,
+     "tumor_volume_cm3": 17.74,
+     "tumor_voxels": 9804,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9726,
+     "dice_tumor_gt": 0.5796
+    }
+   },
+   "spacing_mm": [
+    0.751953125,
+    0.751953125,
+    0.7999879717826843
+   ],
+   "msd_task03_id": "liver_19"
+  },
+  {
+   "case_id": "volume-21",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1823.74,
+     "has_tumor": true,
+     "tumor_volume_cm3": 18.49,
+     "tumor_voxels": 7845,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9715,
+     "dice_tumor_gt": 0.6079
+    }
+   },
+   "spacing_mm": [
+    0.767578125,
+    0.767578125,
+    1.0
+   ],
+   "msd_task03_id": "liver_21"
+  },
+  {
+   "case_id": "volume-24",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1408.04,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.02,
+     "tumor_voxels": 377,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.971,
+     "dice_tumor_gt": 0.7563
+    }
+   },
+   "spacing_mm": [
+    0.669921875,
+    0.669921875,
+    1.5
+   ],
+   "msd_task03_id": "liver_24"
+  },
+  {
+   "case_id": "volume-37",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1837.34,
+     "has_tumor": true,
+     "tumor_volume_cm3": 15.02,
+     "tumor_voxels": 3754,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.972,
+     "dice_tumor_gt": 0.8066
+    }
+   },
+   "spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "msd_task03_id": "liver_37"
+  },
+  {
+   "case_id": "volume-43",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 2730.41,
+     "has_tumor": true,
+     "tumor_volume_cm3": 7.78,
+     "tumor_voxels": 1945,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9654,
+     "dice_tumor_gt": 0.6277
+    }
+   },
+   "spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "msd_task03_id": "liver_43"
+  },
+  {
+   "case_id": "volume-44",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1981.29,
+     "has_tumor": true,
+     "tumor_volume_cm3": 156.57,
+     "tumor_voxels": 39142,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9491,
+     "dice_tumor_gt": 0.8784
+    }
+   },
+   "spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "msd_task03_id": "liver_44"
+  },
+  {
+   "case_id": "volume-49",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1626.17,
+     "has_tumor": true,
+     "tumor_volume_cm3": 15.62,
+     "tumor_voxels": 1712,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9396,
+     "dice_tumor_gt": 0.711
+    }
+   },
+   "spacing_mm": [
+    0.955078125,
+    0.955078125,
+    2.5
+   ],
+   "msd_task03_id": "liver_49"
+  },
+  {
+   "case_id": "volume-54",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1746.04,
+     "has_tumor": true,
+     "tumor_volume_cm3": 0.41,
+     "tumor_voxels": 30,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "contained",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9619,
+     "dice_tumor_gt": 0.355
+    }
+   },
+   "spacing_mm": [
+    0.828125,
+    0.828125,
+    5.0
+   ],
+   "msd_task03_id": "liver_54"
+  },
+  {
+   "case_id": "volume-68",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1374.13,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.88,
+     "tumor_voxels": 1326,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9503,
+     "dice_tumor_gt": 0.8558
+    }
+   },
+   "spacing_mm": [
+    0.6660159826278687,
+    0.6660159826278687,
+    2.49993896484375
+   ],
+   "msd_task03_id": "liver_68"
+  },
+  {
+   "case_id": "volume-70",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1000.18,
+     "has_tumor": true,
+     "tumor_volume_cm3": 54.3,
+     "tumor_voxels": 30404,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9379,
+     "dice_tumor_gt": 0.9106
+    }
+   },
+   "spacing_mm": [
+    0.5976560115814209,
+    0.5976560115814209,
+    1.25
+   ],
+   "msd_task03_id": "liver_70"
+  },
+  {
+   "case_id": "volume-75",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1710.32,
+     "has_tumor": true,
+     "tumor_volume_cm3": 7.32,
+     "tumor_voxels": 637,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9641,
+     "dice_tumor_gt": 0.7721
+    }
+   },
+   "spacing_mm": [
+    0.7578125,
+    0.7578125,
+    5.0
+   ],
+   "msd_task03_id": "liver_75"
+  },
+  {
+   "case_id": "volume-76",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1798.13,
+     "has_tumor": true,
+     "tumor_volume_cm3": 306.22,
+     "tumor_voxels": 55592,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9232,
+     "dice_tumor_gt": 0.8771
+    }
+   },
+   "spacing_mm": [
+    0.7421879768371582,
+    0.7421879768371582,
+    2.5
+   ],
+   "msd_task03_id": "liver_76"
+  },
+  {
+   "case_id": "volume-80",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1331.98,
+     "has_tumor": true,
+     "tumor_volume_cm3": 83.43,
+     "tumor_voxels": 22316,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9624,
+     "dice_tumor_gt": 0.9017
+    }
+   },
+   "spacing_mm": [
+    0.68359375,
+    0.68359375,
+    2.0
+   ],
+   "msd_task03_id": "liver_80"
+  },
+  {
+   "case_id": "volume-82",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1459.84,
+     "has_tumor": true,
+     "tumor_volume_cm3": 45.92,
+     "tumor_voxels": 36693,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9524,
+     "dice_tumor_gt": 0.9073
+    }
+   },
+   "spacing_mm": [
+    0.625,
+    0.625,
+    0.8009999990463257
+   ],
+   "msd_task03_id": "liver_82"
+  },
+  {
+   "case_id": "volume-93",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1541.26,
+     "has_tumor": true,
+     "tumor_volume_cm3": 161.89,
+     "tumor_voxels": 115442,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9395,
+     "dice_tumor_gt": 0.762
+    }
+   },
+   "spacing_mm": [
+    0.6620000004768372,
+    0.6620000004768372,
+    0.800000011920929
+   ],
+   "msd_task03_id": "liver_93"
+  },
+  {
+   "case_id": "volume-99",
+   "dataset": "lits",
+   "observed_organs": [
+    "liver"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "liver": {
+     "present": true,
+     "organ_volume_cm3": 1593.02,
+     "has_tumor": true,
+     "tumor_volume_cm3": 2.32,
+     "tumor_voxels": 1358,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9742,
+     "dice_tumor_gt": 0.4124
+    }
+   },
+   "spacing_mm": [
+    0.78125,
+    0.78125,
+    0.699984073638916
+   ],
+   "msd_task03_id": "liver_99"
+  }
+ ]
+}

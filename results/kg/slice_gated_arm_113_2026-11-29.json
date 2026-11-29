@@ -1,0 +1,597 @@
+{
+ "note": "The text-prompted, slice-gated mask setting carried through the pipeline (CMPB revision, study lead's item 5).\n\nMasks: scripts/segmentation/regen_predicted_masks_113.py --prompt text --tag slice_gated (class text only, no box,\nthe reference used solely for slice selection; checkpoints sam3_organ_generic_kg.pth and sam3_tumor_generic.pth, the\nall-four tumor stage, both hash-verified against the manifest).  Per-case Dice and voxel counts in the sidecars;\nhas_tumor concordance with the frozen semi-oracle records in results/segmentation/regen_masks_113_slice_gated_fidelity.json.\n\n1. Records.  Built from the slice-gated masks with the frozen corpus rules (scripts/kg/build_predicted_corpus.py):\n   organ / tumor voxel counts from the independent masks (sidecar), has_tumor = any tumor voxel, multiplicity =\n   ndimage.label components >= 2, containment = \"contained\" if >= 90% of the tumor lies inside the organ mask else\n   \"boundary\", burden = within-collection tertiles of the predicted tumor voxel count (the frozen tertile code),\n   volumes in cm3 from the NIfTI voxel volume (LiTS: the 256^2 slab grid, voxel volume x 4 as the frozen corpus),\n   pancreatic sub-site by the corrected patient-coordinate rule (scripts/kg/pancreas_subsite.py) on gland = organ |\n   tumor; \"na\" elsewhere.  -> corpora/slice_gated_2026-11-29/corpus_predicted_{kits,lits,msd}_slice_gated.json\n2. Graph fidelity vs the reference records (corpus_gt_* volumes; P reference records for the categorical axes):\n   organ-volume r / MAPE, tumor-volume r / MAPE (cases with a tumor on both sides), has_tumor concordance, per-axis\n   agreement (burden, multiplicity, containment, sub-site on the pancreas), all four axes agreeing; the semi-oracle\n   arm (the records behind Tables 2-3, corrected arm) is scored the same way beside it.\n3. Query suite (queries/query_suite_eval.score, the Table 2 families) on the slice-gated records vs the reference.\n4. Primary retrieval benchmark: the Table 3 block ((i)-(iv), corrected arm scorer = void fix, relevance = the\n   published corrected labels) with the slice-gated records ranking; comparators vs (ii) with Holm within the block;\n   and slice-gated (ii) vs semi-oracle (ii), paired on the 113 queries.\nStatistics as in the tables (paired query-level bootstrap 95% CI, B = 5,000; sign-flip permutation p, B = 20,000;\nseed 20261003).\n\n-> results/kg/slice_gated_arm_113_<date>.json, slice_gated_arm_113_rows_<date>.tex\n",
+ "date": "2026-11-29",
+ "seed": 20261003,
+ "masks": "/scratch/ud3d4/acm_data/masks_predicted_113_slice_gated",
+ "burden_tertiles_voxels": {
+  "kits": [
+   6396,
+   43264
+  ],
+  "lits": [
+   2883,
+   23489
+  ],
+  "msd": [
+   1952,
+   4212
+  ]
+ },
+ "fidelity": {
+  "slice_gated": {
+   "kits": {
+    "n": 36,
+    "organ_volume_r": 0.975,
+    "organ_volume_MAPE_pct": 3.5,
+    "n_tumor_both": 35,
+    "tumor_volume_r": 0.9992,
+    "tumor_volume_MAPE_pct": 12.3,
+    "has_tumor_concordance": 35,
+    "predicted_misses": [
+     "case_00165"
+    ],
+    "axis_agreement": {
+     "burden_cat": 33,
+     "multiplicity": 20,
+     "containment": 34,
+     "anatomic_location": 0
+    },
+    "n_pancreas": 0,
+    "all_axes_agree": 19,
+    "mean_dice_organ": 0.937,
+    "mean_dice_tumor": 0.8
+   },
+   "lits": {
+    "n": 21,
+    "organ_volume_r": 0.9834,
+    "organ_volume_MAPE_pct": 2.8,
+    "n_tumor_both": 21,
+    "tumor_volume_r": 0.7906,
+    "tumor_volume_MAPE_pct": 23.8,
+    "has_tumor_concordance": 21,
+    "predicted_misses": [],
+    "axis_agreement": {
+     "burden_cat": 17,
+     "multiplicity": 17,
+     "containment": 20,
+     "anatomic_location": 0
+    },
+    "n_pancreas": 0,
+    "all_axes_agree": 13,
+    "mean_dice_organ": 0.954,
+    "mean_dice_tumor": 0.708
+   },
+   "msd": {
+    "n": 56,
+    "organ_volume_r": 0.8262,
+    "organ_volume_MAPE_pct": 25.0,
+    "n_tumor_both": 53,
+    "tumor_volume_r": 0.7941,
+    "tumor_volume_MAPE_pct": 27.5,
+    "has_tumor_concordance": 53,
+    "predicted_misses": [
+     "pancreas_084",
+     "pancreas_242",
+     "pancreas_346"
+    ],
+    "axis_agreement": {
+     "burden_cat": 39,
+     "multiplicity": 30,
+     "containment": 24,
+     "anatomic_location": 37
+    },
+    "n_pancreas": 56,
+    "all_axes_agree": 6,
+    "mean_dice_organ": 0.812,
+    "mean_dice_tumor": 0.602
+   },
+   "all": {
+    "n": 113,
+    "organ_volume_r": 0.9983,
+    "organ_volume_MAPE_pct": 14.0,
+    "n_tumor_both": 109,
+    "tumor_volume_r": 0.994,
+    "tumor_volume_MAPE_pct": 21.9,
+    "has_tumor_concordance": 109,
+    "predicted_misses": [
+     "case_00165",
+     "pancreas_084",
+     "pancreas_242",
+     "pancreas_346"
+    ],
+    "axis_agreement": {
+     "burden_cat": 89,
+     "multiplicity": 67,
+     "containment": 78,
+     "anatomic_location": 37
+    },
+    "n_pancreas": 56,
+    "all_axes_agree": 38,
+    "mean_dice_organ": 0.878,
+    "mean_dice_tumor": 0.685
+   }
+  },
+  "semi_oracle": {
+   "kits": {
+    "n": 36,
+    "organ_volume_r": 0.9963,
+    "organ_volume_MAPE_pct": 1.8,
+    "n_tumor_both": 35,
+    "tumor_volume_r": 0.9999,
+    "tumor_volume_MAPE_pct": 5.0,
+    "has_tumor_concordance": 35,
+    "predicted_misses": [
+     "case_00165"
+    ],
+    "axis_agreement": {
+     "burden_cat": 35,
+     "multiplicity": 29,
+     "containment": 34,
+     "anatomic_location": 0
+    },
+    "n_pancreas": 0,
+    "all_axes_agree": 28,
+    "mean_dice_organ": null,
+    "mean_dice_tumor": null
+   },
+   "lits": {
+    "n": 21,
+    "organ_volume_r": 0.9816,
+    "organ_volume_MAPE_pct": 3.1,
+    "n_tumor_both": 21,
+    "tumor_volume_r": 0.9309,
+    "tumor_volume_MAPE_pct": 17.0,
+    "has_tumor_concordance": 21,
+    "predicted_misses": [],
+    "axis_agreement": {
+     "burden_cat": 19,
+     "multiplicity": 19,
+     "containment": 19,
+     "anatomic_location": 0
+    },
+    "n_pancreas": 0,
+    "all_axes_agree": 16,
+    "mean_dice_organ": null,
+    "mean_dice_tumor": null
+   },
+   "msd": {
+    "n": 56,
+    "organ_volume_r": 0.9841,
+    "organ_volume_MAPE_pct": 12.5,
+    "n_tumor_both": 53,
+    "tumor_volume_r": 0.9982,
+    "tumor_volume_MAPE_pct": 11.4,
+    "has_tumor_concordance": 53,
+    "predicted_misses": [
+     "pancreas_084",
+     "pancreas_242",
+     "pancreas_346"
+    ],
+    "axis_agreement": {
+     "burden_cat": 50,
+     "multiplicity": 53,
+     "containment": 39,
+     "anatomic_location": 56
+    },
+    "n_pancreas": 56,
+    "all_axes_agree": 37,
+    "mean_dice_organ": null,
+    "mean_dice_tumor": null
+   },
+   "all": {
+    "n": 113,
+    "organ_volume_r": 0.9987,
+    "organ_volume_MAPE_pct": 7.3,
+    "n_tumor_both": 109,
+    "tumor_volume_r": 0.998,
+    "tumor_volume_MAPE_pct": 10.4,
+    "has_tumor_concordance": 109,
+    "predicted_misses": [
+     "case_00165",
+     "pancreas_084",
+     "pancreas_242",
+     "pancreas_346"
+    ],
+    "axis_agreement": {
+     "burden_cat": 104,
+     "multiplicity": 101,
+     "containment": 92,
+     "anatomic_location": 56
+    },
+    "n_pancreas": 56,
+    "all_axes_agree": 81,
+    "mean_dice_organ": null,
+    "mean_dice_tumor": null
+   }
+  }
+ },
+ "query_suite": {
+  "slice_gated": {
+   "rows": [
+    {
+     "family": "Q2 organ-specific lookup (pooled liver/kidney/pancreas)",
+     "N_T": 109,
+     "N_F": 4,
+     "N_U": 226,
+     "precision": 1.0,
+     "recall": 0.965,
+     "F1": 0.982,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q3 phenotype retrieval: largest burden bin (pooled)",
+     "N_T": 37,
+     "N_F": 76,
+     "N_U": 226,
+     "precision": 0.892,
+     "recall": 0.868,
+     "F1": 0.88,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q4a compositional: hepatic>5cm AND renal lesion",
+     "N_T": 0,
+     "N_F": 17,
+     "N_U": 96,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 0.85,
+     "indet_rate_by_dataset": {
+      "kits": 0.972,
+      "lits": 0.238,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 15
+    },
+    {
+     "family": "Q4b compositional: hepatic>5cm AND splenic lesion",
+     "N_T": 0,
+     "N_F": 16,
+     "N_U": 97,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 0.858,
+     "indet_rate_by_dataset": {
+      "kits": 1.0,
+      "lits": 0.238,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 15
+    },
+    {
+     "family": "Q5 cross-organ involvement (>=2 organs)",
+     "N_T": 0,
+     "N_F": 0,
+     "N_U": 113,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 1.0,
+     "indet_rate_by_dataset": {
+      "kits": 1.0,
+      "lits": 1.0,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 0
+    },
+    {
+     "family": "Q7a high tumor burden (observed anatomy)",
+     "N_T": 37,
+     "N_F": 76,
+     "N_U": 0,
+     "precision": 0.892,
+     "recall": 0.868,
+     "F1": 0.88,
+     "indet_rate": 0.0,
+     "indet_rate_by_dataset": {
+      "kits": 0.0,
+      "lits": 0.0,
+      "msd": 0.0
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q7b multifocal disease in one organ (pooled)",
+     "N_T": 60,
+     "N_F": 53,
+     "N_U": 226,
+     "precision": 0.333,
+     "recall": 0.909,
+     "F1": 0.488,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    }
+   ],
+   "macro_over_evaluable": {
+    "macro_P": 0.779,
+    "macro_R": 0.903,
+    "macro_F1": 0.807,
+    "n_evaluable_families": 4
+   }
+  },
+  "semi_oracle": {
+   "rows": [
+    {
+     "family": "Q2 organ-specific lookup (pooled liver/kidney/pancreas)",
+     "N_T": 109,
+     "N_F": 4,
+     "N_U": 226,
+     "precision": 1.0,
+     "recall": 0.965,
+     "F1": 0.982,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q3 phenotype retrieval: largest burden bin (pooled)",
+     "N_T": 37,
+     "N_F": 76,
+     "N_U": 226,
+     "precision": 1.0,
+     "recall": 0.974,
+     "F1": 0.987,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q4a compositional: hepatic>5cm AND renal lesion",
+     "N_T": 0,
+     "N_F": 16,
+     "N_U": 97,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 0.858,
+     "indet_rate_by_dataset": {
+      "kits": 0.972,
+      "lits": 0.286,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 15
+    },
+    {
+     "family": "Q4b compositional: hepatic>5cm AND splenic lesion",
+     "N_T": 0,
+     "N_F": 15,
+     "N_U": 98,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 0.867,
+     "indet_rate_by_dataset": {
+      "kits": 1.0,
+      "lits": 0.286,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 15
+    },
+    {
+     "family": "Q5 cross-organ involvement (>=2 organs)",
+     "N_T": 0,
+     "N_F": 0,
+     "N_U": 113,
+     "precision": null,
+     "recall": null,
+     "F1": null,
+     "indet_rate": 1.0,
+     "indet_rate_by_dataset": {
+      "kits": 1.0,
+      "lits": 1.0,
+      "msd": 1.0
+     },
+     "n_scored_TF_pairs": 0
+    },
+    {
+     "family": "Q7a high tumor burden (observed anatomy)",
+     "N_T": 37,
+     "N_F": 76,
+     "N_U": 0,
+     "precision": 1.0,
+     "recall": 0.974,
+     "F1": 0.987,
+     "indet_rate": 0.0,
+     "indet_rate_by_dataset": {
+      "kits": 0.0,
+      "lits": 0.0,
+      "msd": 0.0
+     },
+     "n_scored_TF_pairs": 113
+    },
+    {
+     "family": "Q7b multifocal disease in one organ (pooled)",
+     "N_T": 16,
+     "N_F": 97,
+     "N_U": 226,
+     "precision": 0.938,
+     "recall": 0.682,
+     "F1": 0.789,
+     "indet_rate": 0.667,
+     "indet_rate_by_dataset": {
+      "kits": 0.667,
+      "lits": 0.667,
+      "msd": 0.667
+     },
+     "n_scored_TF_pairs": 113
+    }
+   ],
+   "macro_over_evaluable": {
+    "macro_P": 0.984,
+    "macro_R": 0.899,
+    "macro_F1": 0.936,
+    "n_evaluable_families": 4
+   }
+  },
+  "semi_oracle_reproduces_table2": true
+ },
+ "retrieval_primary": {
+  "rows": {
+   "(i)": {
+    "label": "Reference phenotypes, support-restricted (upper bound)",
+    "n_queries": 113,
+    "P@5": 1.0,
+    "P@10": 0.993,
+    "mAP": 1.0,
+    "nDCG": 1.0,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0,
+    "semi_oracle_mAP": 1.0,
+    "dmAP_vs_ii": {
+     "n_common": 113,
+     "delta": 0.067,
+     "ci95": [
+      0.049,
+      0.087
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_block": 0.0002
+    }
+   },
+   "(ii)": {
+    "label": "Slice-gated predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 113,
+    "P@5": 0.966,
+    "P@10": 0.914,
+    "mAP": 0.933,
+    "nDCG": 0.935,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0,
+    "semi_oracle_mAP": 0.967
+   },
+   "(iii)": {
+    "label": "Slice-gated predicted, coverage-blind",
+    "n_queries": 113,
+    "P@5": 0.95,
+    "P@10": 0.892,
+    "mAP": 0.9,
+    "nDCG": 0.918,
+    "spurious@10": 0.025,
+    "mismatch@10": 0.022,
+    "semi_oracle_mAP": 0.961,
+    "dmAP_vs_ii": {
+     "n_common": 113,
+     "delta": -0.033,
+     "ci95": [
+      -0.055,
+      -0.016
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_block": 0.0002
+    }
+   },
+   "(iii')": {
+    "label": "Slice-gated predicted, imputed absence",
+    "n_queries": 113,
+    "P@5": 0.936,
+    "P@10": 0.878,
+    "mAP": 0.873,
+    "nDCG": 0.901,
+    "spurious@10": 0.047,
+    "mismatch@10": 0.04,
+    "semi_oracle_mAP": 0.928,
+    "dmAP_vs_ii": {
+     "n_common": 113,
+     "delta": -0.061,
+     "ci95": [
+      -0.085,
+      -0.04
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_block": 0.0002
+    }
+   },
+   "(iv)": {
+    "label": "Slice-gated predicted, organ-agnostic baseline",
+    "n_queries": 113,
+    "P@5": 0.492,
+    "P@10": 0.389,
+    "mAP": 0.453,
+    "nDCG": 0.42,
+    "spurious@10": 0.602,
+    "mismatch@10": 0.536,
+    "semi_oracle_mAP": 0.503,
+    "dmAP_vs_ii": {
+     "n_common": 113,
+     "delta": -0.48,
+     "ci95": [
+      -0.513,
+      -0.447
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_block": 0.0002
+    }
+   }
+  },
+  "slice_gated_minus_semi_oracle": {
+   "(ii)": {
+    "n_common": 113,
+    "delta": -0.034,
+    "ci95": [
+     -0.048,
+     -0.022
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_arm": 0.0002
+   },
+   "(iii)": {
+    "n_common": 113,
+    "delta": -0.06,
+    "ci95": [
+     -0.082,
+     -0.042
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_arm": 0.0002
+   },
+   "(iii')": {
+    "n_common": 113,
+    "delta": -0.055,
+    "ci95": [
+     -0.066,
+     -0.045
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_arm": 0.0002
+   },
+   "(iv)": {
+    "n_common": 113,
+    "delta": -0.049,
+    "ci95": [
+     -0.079,
+     -0.02
+    ],
+    "p_raw": 0.001799910004499775,
+    "p_holm_arm": 0.0018
+   }
+  },
+  "families": "comparators vs (ii): four contrasts, Holm within the block (as Table 3); slice-gated minus semi-oracle: four contrasts, Holm once"
+ }
+}

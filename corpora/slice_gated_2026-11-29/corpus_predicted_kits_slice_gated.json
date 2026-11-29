@@ -1,0 +1,914 @@
+{
+ "dataset": "kits",
+ "n": 36,
+ "arm": "text-prompted, slice-gated (no box)",
+ "date": "2026-11-29",
+ "organ_ckpt": "sam3_organ_generic_kg.pth",
+ "tumor_ckpt": "sam3_tumor_generic.pth",
+ "burden_tertiles_voxels": [
+  6396,
+  43264
+ ],
+ "records": [
+  {
+   "case_id": "case_00006",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 381.87,
+     "has_tumor": true,
+     "tumor_volume_cm3": 12.0,
+     "tumor_voxels": 7260,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.953,
+     "dice_tumor_gt": 0.8551
+    }
+   }
+  },
+  {
+   "case_id": "case_00008",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 396.28,
+     "has_tumor": true,
+     "tumor_volume_cm3": 547.25,
+     "tumor_voxels": 273688,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8151,
+     "dice_tumor_gt": 0.954
+    }
+   }
+  },
+  {
+   "case_id": "case_00017",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 396.53,
+     "has_tumor": true,
+     "tumor_volume_cm3": 7.47,
+     "tumor_voxels": 3388,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.968,
+     "dice_tumor_gt": 0.6633
+    }
+   }
+  },
+  {
+   "case_id": "case_00018",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 443.86,
+     "has_tumor": true,
+     "tumor_volume_cm3": 14.59,
+     "tumor_voxels": 7864,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9478,
+     "dice_tumor_gt": 0.819
+    }
+   }
+  },
+  {
+   "case_id": "case_00021",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 329.42,
+     "has_tumor": true,
+     "tumor_volume_cm3": 28.53,
+     "tumor_voxels": 8440,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9522,
+     "dice_tumor_gt": 0.6673
+    }
+   }
+  },
+  {
+   "case_id": "case_00024",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 314.81,
+     "has_tumor": true,
+     "tumor_volume_cm3": 114.19,
+     "tumor_voxels": 51788,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9595,
+     "dice_tumor_gt": 0.9577
+    }
+   }
+  },
+  {
+   "case_id": "case_00030",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 214.49,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1389.17,
+     "tumor_voxels": 520692,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.7768,
+     "dice_tumor_gt": 0.9516
+    }
+   }
+  },
+  {
+   "case_id": "case_00035",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 483.58,
+     "has_tumor": true,
+     "tumor_volume_cm3": 25.06,
+     "tumor_voxels": 5384,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9539,
+     "dice_tumor_gt": 0.8215
+    }
+   }
+  },
+  {
+   "case_id": "case_00039",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 337.22,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.17,
+     "tumor_voxels": 2092,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9606,
+     "dice_tumor_gt": 0.8612
+    }
+   }
+  },
+  {
+   "case_id": "case_00042",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 383.4,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1362.99,
+     "tumor_voxels": 1845552,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9301,
+     "dice_tumor_gt": 0.9804
+    }
+   }
+  },
+  {
+   "case_id": "case_00043",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 349.17,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.49,
+     "tumor_voxels": 5808,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9648,
+     "dice_tumor_gt": 0.8437
+    }
+   }
+  },
+  {
+   "case_id": "case_00057",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 320.34,
+     "has_tumor": true,
+     "tumor_volume_cm3": 133.73,
+     "tumor_voxels": 65932,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8907,
+     "dice_tumor_gt": 0.8
+    }
+   }
+  },
+  {
+   "case_id": "case_00060",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 285.68,
+     "has_tumor": true,
+     "tumor_volume_cm3": 34.5,
+     "tumor_voxels": 16536,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9342,
+     "dice_tumor_gt": 0.8691
+    }
+   }
+  },
+  {
+   "case_id": "case_00067",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 274.19,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1043.38,
+     "tumor_voxels": 1798260,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9056,
+     "dice_tumor_gt": 0.9785
+    }
+   }
+  },
+  {
+   "case_id": "case_00075",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 330.14,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.08,
+     "tumor_voxels": 2032,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9607,
+     "dice_tumor_gt": 0.7952
+    }
+   }
+  },
+  {
+   "case_id": "case_00079",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 248.82,
+     "has_tumor": true,
+     "tumor_volume_cm3": 404.61,
+     "tumor_voxels": 194796,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.8788,
+     "dice_tumor_gt": 0.9287
+    }
+   }
+  },
+  {
+   "case_id": "case_00083",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 663.79,
+     "has_tumor": true,
+     "tumor_volume_cm3": 15.2,
+     "tumor_voxels": 5312,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9561,
+     "dice_tumor_gt": 0.7642
+    }
+   }
+  },
+  {
+   "case_id": "case_00086",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 497.97,
+     "has_tumor": true,
+     "tumor_volume_cm3": 22.15,
+     "tumor_voxels": 14232,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9615,
+     "dice_tumor_gt": 0.7948
+    }
+   }
+  },
+  {
+   "case_id": "case_00087",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 430.06,
+     "has_tumor": true,
+     "tumor_volume_cm3": 36.67,
+     "tumor_voxels": 15340,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9317,
+     "dice_tumor_gt": 0.755
+    }
+   }
+  },
+  {
+   "case_id": "case_00090",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 212.24,
+     "has_tumor": true,
+     "tumor_volume_cm3": 98.05,
+     "tumor_voxels": 55472,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9211,
+     "dice_tumor_gt": 0.9249
+    }
+   }
+  },
+  {
+   "case_id": "case_00092",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 419.23,
+     "has_tumor": true,
+     "tumor_volume_cm3": 454.07,
+     "tumor_voxels": 183692,
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9354,
+     "dice_tumor_gt": 0.9244
+    }
+   }
+  },
+  {
+   "case_id": "case_00095",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 354.56,
+     "has_tumor": true,
+     "tumor_volume_cm3": 56.56,
+     "tumor_voxels": 43264,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9472,
+     "dice_tumor_gt": 0.9061
+    }
+   }
+  },
+  {
+   "case_id": "case_00103",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 282.5,
+     "has_tumor": true,
+     "tumor_volume_cm3": 4.33,
+     "tumor_voxels": 12640,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9567,
+     "dice_tumor_gt": 0.2117
+    }
+   }
+  },
+  {
+   "case_id": "case_00105",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 292.92,
+     "has_tumor": true,
+     "tumor_volume_cm3": 50.5,
+     "tumor_voxels": 21128,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.943,
+     "dice_tumor_gt": 0.909
+    }
+   }
+  },
+  {
+   "case_id": "case_00120",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 232.54,
+     "has_tumor": true,
+     "tumor_volume_cm3": 1.19,
+     "tumor_voxels": 1724,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "contained",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9438,
+     "dice_tumor_gt": 0.289
+    }
+   }
+  },
+  {
+   "case_id": "case_00124",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 419.4,
+     "has_tumor": true,
+     "tumor_volume_cm3": 5.13,
+     "tumor_voxels": 4152,
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9536,
+     "dice_tumor_gt": 0.8811
+    }
+   }
+  },
+  {
+   "case_id": "case_00128",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 467.69,
+     "has_tumor": true,
+     "tumor_volume_cm3": 12.27,
+     "tumor_voxels": 6356,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9465,
+     "dice_tumor_gt": 0.8825
+    }
+   }
+  },
+  {
+   "case_id": "case_00146",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 439.9,
+     "has_tumor": true,
+     "tumor_volume_cm3": 9.47,
+     "tumor_voxels": 38316,
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.965,
+     "dice_tumor_gt": 0.805
+    }
+   }
+  },
+  {
+   "case_id": "case_00148",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 525.81,
+     "has_tumor": true,
+     "tumor_volume_cm3": 20.84,
+     "tumor_voxels": 5076,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9557,
+     "dice_tumor_gt": 0.8561
+    }
+   }
+  },
+  {
+   "case_id": "case_00149",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 559.77,
+     "has_tumor": true,
+     "tumor_volume_cm3": 213.13,
+     "tumor_voxels": 111880,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.953,
+     "dice_tumor_gt": 0.9458
+    }
+   }
+  },
+  {
+   "case_id": "case_00152",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 368.32,
+     "has_tumor": true,
+     "tumor_volume_cm3": 13.75,
+     "tumor_voxels": 5264,
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9599,
+     "dice_tumor_gt": 0.799
+    }
+   }
+  },
+  {
+   "case_id": "case_00154",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 351.77,
+     "has_tumor": true,
+     "tumor_volume_cm3": 15.55,
+     "tumor_voxels": 35384,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9409,
+     "dice_tumor_gt": 0.9175
+    }
+   }
+  },
+  {
+   "case_id": "case_00160",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 410.74,
+     "has_tumor": true,
+     "tumor_volume_cm3": 81.3,
+     "tumor_voxels": 399420,
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9268,
+     "dice_tumor_gt": 0.6954
+    }
+   }
+  },
+  {
+   "case_id": "case_00162",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 201.41,
+     "has_tumor": true,
+     "tumor_volume_cm3": 31.0,
+     "tumor_voxels": 20436,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9641,
+     "dice_tumor_gt": 0.9458
+    }
+   }
+  },
+  {
+   "case_id": "case_00165",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 333.53,
+     "has_tumor": false,
+     "tumor_volume_cm3": 0.0,
+     "tumor_voxels": 0,
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "containment": "none",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.9558,
+     "dice_tumor_gt": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "case_00175",
+   "dataset": "kits",
+   "observed_organs": [
+    "kidney"
+   ],
+   "granularity": "volume",
+   "organs": {
+    "kidney": {
+     "present": true,
+     "organ_volume_cm3": 427.17,
+     "has_tumor": true,
+     "tumor_volume_cm3": 17.06,
+     "tumor_voxels": 6396,
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "containment": "boundary",
+     "anatomic_location": "na",
+     "anatomic_location_rule": "not a pancreas entry: head/body/tail does not apply",
+     "size_cat": "unknown",
+     "dice_organ_gt": 0.945,
+     "dice_tumor_gt": 0.8322
+    }
+   }
+  }
+ ]
+}
