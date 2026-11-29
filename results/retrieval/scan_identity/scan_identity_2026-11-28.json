@@ -1,9 +1,11 @@
 {
- "note": "Scan-identity retrieval (CMPB revision, study lead's item 1, 2026-11-27).\n\nA relevance standard that does not depend on the ranker's own axes: on the pool BEFORE de-duplication\n(113 single-organ queries + the 1,312 FLARE23 KG records of corpora/corpus_flare23_kg.json), every query that\nhas a FLARE23 twin (the same scan re-shared; 112 of 113, results/audit/flare23_twin_census_complete_2026-10-03.json)\nis run with that twin as the ONLY relevant candidate.  Reported per configuration (ii), (iii), (iii'), (iv):\n\n  rank        1-based rank of the twin under the pipeline's ranking (stable sort on -score over the Table 5\n              candidate order, i.e. exactly the order the published tables use);\n  best/worst  the rank range the twin can take inside its tie: best = 1 + #(score > twin), worst = #(score >= twin);\n  tie width   #(candidates whose score equals the twin's score), the twin included;\n  MRR         mean reciprocal rank;  recall@10  fraction of queries whose twin is in the top 10.\n  MRR / recall@10 are also given at the tie midpoint (rank = best + (width - 1) / 2), the expectation under a\n  random tie-break, so the reader sees how much of the stable-sort number is tie order.\n\nTwo candidate sets: the full pre-dedup pool (1,424 candidates, the query itself excluded) and the FLARE23 records\nonly (1,312).  Two queries have two twins (case_00175, pancreas_107: both re-shares are in the corpus); the better\nranked twin is scored and the fact is recorded.  case_00146 has no twin and is not scored.\n\nScoring code is the shipped scorer (retrieval_core_local.similarity) under the Table 5 universe; nothing in the\nexisting tables is recomputed.  Stats as in the final rows: contrasts vs (ii) on per-query reciprocal rank\n(stable), paired query-level bootstrap 95% CI (B = 5,000), two-sided sign-flip permutation p (B = 20,000,\np = (k + 1) / (B + 1)), seed 20261003, Holm step-down once over the family of six contrasts\n(three comparators x two candidate sets).  recall@10 contrasts are reported raw.\n\n-> results/retrieval/scan_identity/scan_identity_<date>.json, scan_identity_rows_<date>.tex\n",
+ "note": "Scan-identity retrieval (CMPB revision, study lead's item 1, 2026-11-27).\n\nA relevance standard that does not depend on the ranker's own axes: on the pool BEFORE de-duplication\n(113 single-organ queries + the 1,312 FLARE23 KG records of corpora/corpus_flare23_kg.json), every query that\nhas a FLARE23 twin (the same scan re-shared; 112 of 113, results/audit/flare23_twin_census_complete_2026-10-03.json)\nis run with that twin as the ONLY relevant candidate.  Reported per configuration (ii), (iii), (iii'), (iv):\n\n  rank        1-based rank of the twin under the pipeline's ranking (stable sort on -score over the Table 5\n              candidate order, i.e. exactly the order the published tables use);\n  best/worst  the rank range the twin can take inside its tie: best = 1 + #(score > twin), worst = #(score >= twin);\n  tie width   #(candidates whose score equals the twin's score), the twin included;\n  MRR         mean reciprocal rank;  recall@10  fraction of queries whose twin is in the top 10.\n  MRR / recall@10 are also given at the tie midpoint (rank = best + (width - 1) / 2), the expectation under a\n  random tie-break, so the reader sees how much of the stable-sort number is tie order.\n\nTwo candidate sets: the full pre-dedup pool (1,424 candidates, the query itself excluded) and the FLARE23 records\nonly (1,312).  Two queries have two twins (case_00175, pancreas_107: both re-shares are in the corpus); the better\nranked twin is scored and the fact is recorded.  case_00146 has no twin and is not scored.\n\nScoring = the manuscript's corrected arm (the scorer every published table rests on): the 2026-10-01 re-issued\npredicted records with the P sub-site word on the predicted side (retrieval_core_variants.corrected_predicted_113,\nthe records that reproduce the exported corrected rows cell for cell) and the void fix (retrieval_core_variants,\nvoid_fix=True), under the Table 5 universe; nothing in the existing tables is recomputed.  (The 2026-11-28 first\nrun used the delivered scorer and the original corpora; the top-tie-group membership of the twins is the same under\nboth, since containment cannot agree either way and the void sub-site is dropped for every candidate alike.)\n\nTwo diagnostics the study lead asked for (2026-11-28), written to the JSON:\n  twin_miss_diagnosis    why a twin misses the top tie group within FLARE23: for every twinned query the axes on which\n                         the twin disagrees (burden, multiplicity), and for each disagreement its cause -\n                         cut-points: the query's own predicted tumor volume falls in the twin's burden class under\n                           the FLARE23 bins (5.44 / 19.2 cm3, corpus-wide), so the two sides disagree only because\n                           the single-organ corpora bin burden by within-collection voxel tertiles;\n                         predicted mask: the query's REFERENCE record (reference mask) agrees with the twin on the\n                           axis, the predicted record does not;\n                         annotation: reference and twin disagree too (the single-organ reference label and the\n                           FLARE23 label of the same scan differ on the axis; for burden the reference volume differs\n                           from the twin's by more than a bin).\n  flare23_containment    what the FLARE23 records carry on the containment and sub-site axes: the retrieval pool\n                         records (corpora/corpus_flare23_kg.json, reference-derived) against the 576-case predicted\n                         corpus of the reasoning suite (corpora/corpus_predicted_flare23.json).  Stats as in the final rows: contrasts vs (ii) on per-query reciprocal rank\n(stable), paired query-level bootstrap 95% CI (B = 5,000), two-sided sign-flip permutation p (B = 20,000,\np = (k + 1) / (B + 1)), seed 20261003, Holm step-down once over the family of six contrasts\n(three comparators x two candidate sets).  recall@10 contrasts are reported raw.\n\n-> results/retrieval/scan_identity/scan_identity_<date>.json, scan_identity_rows_<date>.tex\n",
  "date": "2026-11-28",
  "seed": 20261003,
  "B_boot": 5000,
  "B_perm": 20000,
+ "scorer": "similarity_v(void_fix=True, finding_weighted=False)",
+ "predicted_records": "reissue_2026-10-01 with the P sub-site word on the predicted side (56 pancreas entries), the corrected arm",
  "pool": {
   "n_queries_scored": 112,
   "query_without_twin": [
@@ -34,20 +36,20 @@
     "n_queries": 112,
     "MRR": 0.014,
     "recall@10": 0.0,
-    "MRR_tie_midpoint": 0.013,
+    "MRR_tie_midpoint": 0.014,
     "recall@10_tie_midpoint": 0.009,
-    "rank_median": 121.0,
+    "rank_median": 118.5,
     "rank_IQR": [
-     60.0,
+     56.0,
      156.0
     ],
     "rank_min": 12.0,
     "rank_max": 1299.0,
     "rank_eq_1": 0,
-    "tie_width_median": 125.5,
+    "tie_width_median": 129.0,
     "tie_width_IQR": [
      111.0,
-     163.0
+     166.0
     ],
     "tie_width_max": 1259.0,
     "tie_width_eq_1": 0,
@@ -60,15 +62,15 @@
     "recall@10": 0.0,
     "MRR_tie_midpoint": 0.01,
     "recall@10_tie_midpoint": 0.0,
-    "rank_median": 124.5,
+    "rank_median": 125.0,
     "rank_IQR": [
-     64.0,
+     66.0,
      165.0
     ],
     "rank_min": 16.0,
     "rank_max": 1376.0,
     "rank_eq_1": 0,
-    "tie_width_median": 123.5,
+    "tie_width_median": 124.0,
     "tie_width_IQR": [
      109.0,
      163.0
@@ -90,9 +92,9 @@
      133.0
     ],
     "rank_min": 4.0,
-    "rank_max": 1250.0,
+    "rank_max": 1051.0,
     "rank_eq_1": 0,
-    "tie_width_median": 121.5,
+    "tie_width_median": 127.0,
     "tie_width_IQR": [
      109.0,
      163.0
@@ -188,9 +190,9 @@
      124.0
     ],
     "rank_min": 1.0,
-    "rank_max": 1217.0,
+    "rank_max": 1048.0,
     "rank_eq_1": 1,
-    "tie_width_median": 121.5,
+    "tie_width_median": 123.5,
     "tie_width_IQR": [
      109.0,
      163.0
@@ -229,10 +231,10 @@
   "full_pool (iii)": {
    "dMRR": {
     "n_common": 112,
-    "delta": -0.002,
+    "delta": -0.003,
     "ci95": [
-     -0.003,
-     -0.001
+     -0.004,
+     -0.002
     ],
     "p_raw": 4.999750012499375e-05,
     "p_holm_F6": 0.0003
@@ -250,7 +252,7 @@
   "full_pool (iii')": {
    "dMRR": {
     "n_common": 112,
-    "delta": 0.011,
+    "delta": 0.01,
     "ci95": [
      0.007,
      0.015
@@ -273,8 +275,8 @@
     "n_common": 112,
     "delta": -0.011,
     "ci95": [
-     -0.013,
-     -0.008
+     -0.014,
+     -0.009
     ],
     "p_raw": 4.999750012499375e-05,
     "p_holm_F6": 0.0003
@@ -318,8 +320,8 @@
      0.0,
      0.0
     ],
-    "p_raw": 0.004549772511374431,
-    "p_holm_F6": 0.00455
+    "p_raw": 0.0024998750062496873,
+    "p_holm_F6": 0.0025
    },
    "dRecall@10_raw": {
     "n_common": 112,
@@ -861,93 +863,93 @@
    },
    "pancreas_015": {
     "rank": 108,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_019": {
-    "rank": 131,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 127,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_041": {
     "rank": 331,
-    "best": 171,
+    "best": 168,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 166,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_045": {
-    "rank": 47,
-    "best": 42,
-    "worst": 162,
-    "tie_width": 121,
+    "rank": 44,
+    "best": 15,
+    "worst": 159,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_048": {
     "rank": 223,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_049": {
     "rank": 179,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_056": {
-    "rank": 64,
-    "best": 49,
-    "worst": 183,
-    "tie_width": 135,
+    "rank": 63,
+    "best": 7,
+    "worst": 182,
+    "tie_width": 176,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_064": {
     "rank": 98,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_078": {
-    "rank": 149,
-    "best": 21,
-    "worst": 159,
-    "tie_width": 139,
+    "rank": 144,
+    "best": 12,
+    "worst": 154,
+    "tie_width": 143,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_083": {
     "rank": 324,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_084": {
     "rank": 1108,
@@ -956,196 +958,196 @@
     "tie_width": 281,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_096": {
-    "rank": 51,
-    "best": 40,
-    "worst": 71,
-    "tie_width": 32,
+    "rank": 46,
+    "best": 32,
+    "worst": 66,
+    "tie_width": 35,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_101": {
-    "rank": 101,
-    "best": 42,
-    "worst": 162,
-    "tie_width": 121,
+    "rank": 98,
+    "best": 15,
+    "worst": 159,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_107": {
-    "rank": 89,
-    "best": 49,
-    "worst": 184,
-    "tie_width": 136,
+    "rank": 87,
+    "best": 35,
+    "worst": 182,
+    "tie_width": 148,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_110": {
-    "rank": 30,
-    "best": 21,
-    "worst": 159,
-    "tie_width": 139,
+    "rank": 25,
+    "best": 10,
+    "worst": 154,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_119": {
     "rank": 153,
-    "best": 80,
+    "best": 67,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 265,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_122": {
     "rank": 200,
-    "best": 80,
+    "best": 67,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 265,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_125": {
     "rank": 225,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_127": {
     "rank": 117,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_137": {
-    "rank": 52,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 48,
+    "best": 15,
+    "worst": 159,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_149": {
     "rank": 183,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_157": {
     "rank": 226,
-    "best": 171,
+    "best": 169,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 165,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_172": {
-    "rank": 132,
-    "best": 21,
-    "worst": 165,
-    "tie_width": 145,
+    "rank": 121,
+    "best": 12,
+    "worst": 154,
+    "tie_width": 143,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_191": {
     "rank": 181,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_200": {
-    "rank": 141,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 137,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_201": {
     "rank": 276,
-    "best": 80,
+    "best": 77,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 255,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_210": {
-    "rank": 140,
-    "best": 21,
-    "worst": 165,
-    "tie_width": 145,
+    "rank": 129,
+    "best": 12,
+    "worst": 154,
+    "tie_width": 143,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_218": {
-    "rank": 69,
-    "best": 21,
-    "worst": 170,
-    "tie_width": 150,
+    "rank": 53,
+    "best": 18,
+    "worst": 154,
+    "tie_width": 137,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_226": {
-    "rank": 68,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 64,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_235": {
-    "rank": 101,
-    "best": 21,
-    "worst": 165,
-    "tie_width": 145,
+    "rank": 90,
+    "best": 18,
+    "worst": 154,
+    "tie_width": 137,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_239": {
-    "rank": 135,
-    "best": 49,
-    "worst": 183,
-    "tie_width": 135,
+    "rank": 134,
+    "best": 35,
+    "worst": 182,
+    "tie_width": 148,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_241": {
     "rank": 114,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_242": {
     "rank": 1159,
@@ -1154,115 +1156,115 @@
     "tie_width": 281,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_256": {
     "rank": 203,
-    "best": 171,
+    "best": 169,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 165,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_258": {
     "rank": 284,
-    "best": 171,
+    "best": 168,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 166,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_259": {
-    "rank": 74,
-    "best": 29,
-    "worst": 148,
-    "tie_width": 120,
+    "rank": 72,
+    "best": 6,
+    "worst": 146,
+    "tie_width": 141,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_275": {
     "rank": 147,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_285": {
-    "rank": 142,
-    "best": 49,
-    "worst": 183,
-    "tie_width": 135,
+    "rank": 141,
+    "best": 10,
+    "worst": 182,
+    "tie_width": 173,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_289": {
     "rank": 150,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_301": {
-    "rank": 132,
-    "best": 21,
-    "worst": 170,
-    "tie_width": 150,
+    "rank": 116,
+    "best": 18,
+    "worst": 154,
+    "tie_width": 137,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_315": {
-    "rank": 145,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 141,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_327": {
-    "rank": 62,
-    "best": 49,
-    "worst": 183,
-    "tie_width": 135,
+    "rank": 61,
+    "best": 35,
+    "worst": 182,
+    "tie_width": 148,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_330": {
     "rank": 149,
-    "best": 80,
+    "best": 78,
     "worst": 331,
-    "tie_width": 252,
+    "tie_width": 254,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_336": {
-    "rank": 51,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 47,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_339": {
-    "rank": 53,
-    "best": 49,
-    "worst": 184,
-    "tie_width": 136,
+    "rank": 51,
+    "best": 35,
+    "worst": 182,
+    "tie_width": 148,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_346": {
     "rank": 1177,
@@ -1271,97 +1273,97 @@
     "tie_width": 281,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_348": {
-    "rank": 101,
-    "best": 21,
-    "worst": 159,
-    "tie_width": 139,
+    "rank": 96,
+    "best": 10,
+    "worst": 154,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_356": {
     "rank": 197,
-    "best": 171,
+    "best": 169,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 165,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_366": {
     "rank": 176,
-    "best": 171,
+    "best": 169,
     "worst": 333,
-    "tie_width": 163,
+    "tie_width": 165,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_369": {
-    "rank": 62,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 58,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_377": {
-    "rank": 44,
-    "best": 40,
-    "worst": 70,
-    "tie_width": 31,
+    "rank": 40,
+    "best": 32,
+    "worst": 66,
+    "tie_width": 35,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_378": {
-    "rank": 74,
-    "best": 21,
-    "worst": 165,
+    "rank": 63,
+    "best": 10,
+    "worst": 154,
     "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_393": {
-    "rank": 112,
-    "best": 42,
-    "worst": 163,
-    "tie_width": 122,
+    "rank": 108,
+    "best": 37,
+    "worst": 159,
+    "tie_width": 123,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_399": {
-    "rank": 154,
-    "best": 42,
-    "worst": 162,
-    "tie_width": 121,
+    "rank": 151,
+    "best": 15,
+    "worst": 159,
+    "tie_width": 145,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_404": {
-    "rank": 145,
-    "best": 49,
-    "worst": 184,
-    "tie_width": 136,
+    "rank": 143,
+    "best": 35,
+    "worst": 182,
+    "tie_width": 148,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_418": {
-    "rank": 47,
-    "best": 21,
-    "worst": 170,
-    "tie_width": 150,
+    "rank": 31,
+    "best": 18,
+    "worst": 154,
+    "tie_width": 137,
     "n_ranked": 1366,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    }
   },
   "full_pool (iii)": {
@@ -1870,58 +1872,58 @@
     "twin_score": 0.166667
    },
    "pancreas_015": {
-    "rank": 109,
-    "best": 81,
-    "worst": 331,
+    "rank": 112,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_019": {
-    "rank": 139,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 142,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_041": {
-    "rank": 331,
-    "best": 171,
-    "worst": 333,
+    "rank": 334,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_045": {
-    "rank": 56,
+    "rank": 59,
     "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "worst": 173,
+    "tie_width": 120,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_048": {
-    "rank": 224,
-    "best": 81,
-    "worst": 331,
+    "rank": 227,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_049": {
-    "rank": 180,
-    "best": 81,
-    "worst": 331,
+    "rank": 183,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_056": {
     "rank": 67,
@@ -1930,52 +1932,52 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_064": {
-    "rank": 99,
-    "best": 81,
-    "worst": 331,
+    "rank": 102,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_078": {
-    "rank": 176,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 179,
+    "best": 55,
+    "worst": 189,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_083": {
-    "rank": 324,
-    "best": 81,
-    "worst": 331,
+    "rank": 327,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_084": {
-    "rank": 1109,
-    "best": 1034,
-    "worst": 1313,
+    "rank": 1155,
+    "best": 1080,
+    "worst": 1359,
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_096": {
-    "rank": 59,
-    "best": 53,
-    "worst": 79,
-    "tie_width": 27,
+    "rank": 62,
+    "best": 54,
+    "worst": 82,
+    "tie_width": 29,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_101": {
     "rank": 110,
@@ -1984,16 +1986,16 @@
     "tie_width": 117,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_107": {
-    "rank": 91,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 94,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_110": {
     "rank": 57,
@@ -2002,7 +2004,7 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_119": {
     "rank": 154,
@@ -2011,7 +2013,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_122": {
     "rank": 201,
@@ -2020,25 +2022,25 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_125": {
-    "rank": 226,
-    "best": 81,
-    "worst": 331,
+    "rank": 229,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_127": {
-    "rank": 118,
-    "best": 81,
-    "worst": 331,
+    "rank": 121,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_137": {
     "rank": 60,
@@ -2047,241 +2049,241 @@
     "tie_width": 117,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_149": {
-    "rank": 184,
-    "best": 81,
-    "worst": 331,
+    "rank": 187,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_157": {
-    "rank": 226,
-    "best": 171,
-    "worst": 333,
+    "rank": 229,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_172": {
-    "rank": 153,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 156,
+    "best": 55,
+    "worst": 189,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_191": {
-    "rank": 182,
-    "best": 81,
-    "worst": 331,
+    "rank": 185,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_200": {
-    "rank": 148,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 151,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_201": {
-    "rank": 276,
-    "best": 81,
-    "worst": 331,
+    "rank": 279,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_210": {
-    "rank": 161,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 164,
+    "best": 55,
+    "worst": 189,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_218": {
-    "rank": 85,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 88,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_226": {
-    "rank": 76,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 79,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_235": {
-    "rank": 122,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 125,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_239": {
-    "rank": 138,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 141,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_241": {
-    "rank": 115,
-    "best": 81,
-    "worst": 331,
+    "rank": 118,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_242": {
-    "rank": 1160,
-    "best": 1034,
-    "worst": 1313,
+    "rank": 1206,
+    "best": 1080,
+    "worst": 1359,
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_256": {
-    "rank": 203,
-    "best": 171,
-    "worst": 333,
+    "rank": 206,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_258": {
-    "rank": 284,
-    "best": 171,
-    "worst": 333,
+    "rank": 287,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_259": {
-    "rank": 97,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 100,
+    "best": 56,
+    "worst": 173,
+    "tie_width": 118,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_275": {
-    "rank": 148,
-    "best": 81,
-    "worst": 331,
+    "rank": 151,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_285": {
-    "rank": 145,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 148,
+    "best": 55,
+    "worst": 189,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_289": {
-    "rank": 151,
-    "best": 81,
-    "worst": 331,
+    "rank": 154,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_301": {
-    "rank": 148,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 151,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_315": {
-    "rank": 152,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 155,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_327": {
-    "rank": 65,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 68,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_330": {
-    "rank": 150,
-    "best": 81,
-    "worst": 331,
+    "rank": 153,
+    "best": 84,
+    "worst": 334,
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_336": {
-    "rank": 59,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 62,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_339": {
-    "rank": 55,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 58,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_346": {
-    "rank": 1178,
-    "best": 1034,
-    "worst": 1313,
+    "rank": 1224,
+    "best": 1080,
+    "worst": 1359,
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_348": {
     "rank": 128,
@@ -2290,88 +2292,88 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_356": {
-    "rank": 197,
-    "best": 171,
-    "worst": 333,
+    "rank": 200,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_366": {
-    "rank": 176,
-    "best": 171,
-    "worst": 333,
+    "rank": 179,
+    "best": 174,
+    "worst": 336,
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_369": {
-    "rank": 70,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 73,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_377": {
-    "rank": 53,
-    "best": 53,
-    "worst": 79,
-    "tie_width": 27,
+    "rank": 56,
+    "best": 54,
+    "worst": 82,
+    "tie_width": 29,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_378": {
-    "rank": 95,
+    "rank": 98,
     "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "worst": 189,
+    "tie_width": 137,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_393": {
-    "rank": 120,
-    "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "rank": 123,
+    "best": 55,
+    "worst": 173,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_399": {
-    "rank": 162,
+    "rank": 165,
     "best": 54,
-    "worst": 170,
-    "tie_width": 117,
+    "worst": 173,
+    "tie_width": 120,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_404": {
-    "rank": 147,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 150,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_418": {
-    "rank": 63,
-    "best": 53,
-    "worst": 186,
-    "tie_width": 134,
+    "rank": 66,
+    "best": 54,
+    "worst": 189,
+    "tie_width": 136,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    }
   },
   "full_pool (iii')": {
@@ -2382,7 +2384,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1816",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00008": {
     "rank": 132,
@@ -2391,7 +2393,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0883",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00017": {
     "rank": 97,
@@ -2400,7 +2402,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1051",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00018": {
     "rank": 123,
@@ -2409,7 +2411,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1125",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00021": {
     "rank": 127,
@@ -2418,7 +2420,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1274",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00024": {
     "rank": 127,
@@ -2427,7 +2429,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0802",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00030": {
     "rank": 199,
@@ -2436,7 +2438,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2068",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00035": {
     "rank": 878,
@@ -2445,7 +2447,7 @@
     "tie_width": 746,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2116",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00039": {
     "rank": 81,
@@ -2454,7 +2456,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0886",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00042": {
     "rank": 153,
@@ -2463,7 +2465,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1158",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00043": {
     "rank": 30,
@@ -2472,7 +2474,7 @@
     "tie_width": 50,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0922",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00057": {
     "rank": 122,
@@ -2481,7 +2483,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0628",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00060": {
     "rank": 141,
@@ -2490,7 +2492,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1630",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00067": {
     "rank": 101,
@@ -2499,7 +2501,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0286",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00075": {
     "rank": 83,
@@ -2508,7 +2510,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0910",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00079": {
     "rank": 25,
@@ -2517,7 +2519,7 @@
     "tie_width": 76,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0439",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00083": {
     "rank": 120,
@@ -2526,7 +2528,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1512",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00086": {
     "rank": 128,
@@ -2535,7 +2537,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1298",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00087": {
     "rank": 115,
@@ -2544,7 +2546,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0998",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00090": {
     "rank": 14,
@@ -2553,16 +2555,16 @@
     "tie_width": 76,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0126",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00092": {
-    "rank": 1250,
-    "best": 1219,
+    "rank": 1047,
+    "best": 939,
     "worst": 1342,
-    "tie_width": 124,
+    "tie_width": 404,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0617",
-    "twin_score": 0.520833
+    "twin_score": 0.583333
    },
    "case_00095": {
     "rank": 27,
@@ -2571,7 +2573,7 @@
     "tie_width": 41,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1609",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00103": {
     "rank": 101,
@@ -2580,7 +2582,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0740",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00105": {
     "rank": 212,
@@ -2589,7 +2591,7 @@
     "tie_width": 743,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0118",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00120": {
     "rank": 4,
@@ -2598,7 +2600,7 @@
     "tie_width": 28,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0146",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00124": {
     "rank": 124,
@@ -2607,7 +2609,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1589",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00128": {
     "rank": 200,
@@ -2616,7 +2618,7 @@
     "tie_width": 746,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0097",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00148": {
     "rank": 64,
@@ -2625,7 +2627,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0470",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00149": {
     "rank": 165,
@@ -2634,7 +2636,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1464",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00152": {
     "rank": 41,
@@ -2643,7 +2645,7 @@
     "tie_width": 128,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0062",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00154": {
     "rank": 57,
@@ -2652,7 +2654,7 @@
     "tie_width": 50,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2033",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00160": {
     "rank": 96,
@@ -2661,7 +2663,7 @@
     "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0141",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00162": {
     "rank": 132,
@@ -2670,7 +2672,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1364",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00165": {
     "rank": 1051,
@@ -2679,7 +2681,7 @@
     "tie_width": 326,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0444",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00175": {
     "rank": 170,
@@ -2688,7 +2690,7 @@
     "tie_width": 109,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2196",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-101": {
     "rank": 48,
@@ -2697,7 +2699,7 @@
     "tie_width": 51,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2100",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-11": {
     "rank": 37,
@@ -2706,7 +2708,7 @@
     "tie_width": 78,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0416",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-110": {
     "rank": 35,
@@ -2715,7 +2717,7 @@
     "tie_width": 51,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1524",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-113": {
     "rank": 101,
@@ -2724,7 +2726,7 @@
     "tie_width": 78,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2145",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-116": {
     "rank": 57,
@@ -2733,7 +2735,7 @@
     "tie_width": 47,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0101",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-19": {
     "rank": 23,
@@ -2742,7 +2744,7 @@
     "tie_width": 20,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1791",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-21": {
     "rank": 29,
@@ -2751,7 +2753,7 @@
     "tie_width": 78,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0120",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-24": {
     "rank": 19,
@@ -2760,7 +2762,7 @@
     "tie_width": 19,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1786",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-37": {
     "rank": 9,
@@ -2769,7 +2771,7 @@
     "tie_width": 20,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0119",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-43": {
     "rank": 53,
@@ -2778,7 +2780,7 @@
     "tie_width": 34,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1930",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-44": {
     "rank": 44,
@@ -2787,7 +2789,7 @@
     "tie_width": 51,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1960",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-49": {
     "rank": 28,
@@ -2796,7 +2798,7 @@
     "tie_width": 90,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0129",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-54": {
     "rank": 8,
@@ -2805,7 +2807,7 @@
     "tie_width": 19,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0917",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-68": {
     "rank": 15,
@@ -2814,7 +2816,7 @@
     "tie_width": 19,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1438",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-70": {
     "rank": 27,
@@ -2823,7 +2825,7 @@
     "tie_width": 78,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0037",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-75": {
     "rank": 79,
@@ -2832,7 +2834,7 @@
     "tie_width": 771,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0051",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "volume-76": {
     "rank": 24,
@@ -2841,7 +2843,7 @@
     "tie_width": 51,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1027",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-80": {
     "rank": 83,
@@ -2850,7 +2852,7 @@
     "tie_width": 78,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1622",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-82": {
     "rank": 6,
@@ -2859,7 +2861,7 @@
     "tie_width": 7,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1854",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-93": {
     "rank": 38,
@@ -2868,7 +2870,7 @@
     "tie_width": 51,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1575",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-99": {
     "rank": 18,
@@ -2877,7 +2879,7 @@
     "tie_width": 20,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1530",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "pancreas_015": {
     "rank": 72,
@@ -2886,16 +2888,16 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_019": {
     "rank": 100,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_041": {
     "rank": 281,
@@ -2904,16 +2906,16 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_045": {
     "rank": 17,
-    "best": 15,
+    "best": 6,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 126,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_048": {
     "rank": 187,
@@ -2922,7 +2924,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_049": {
     "rank": 143,
@@ -2931,7 +2933,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_056": {
     "rank": 21,
@@ -2940,7 +2942,7 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_064": {
     "rank": 62,
@@ -2949,16 +2951,16 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_078": {
     "rank": 133,
-    "best": 10,
+    "best": 5,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 139,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_083": {
     "rank": 287,
@@ -2967,7 +2969,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_084": {
     "rank": 783,
@@ -2976,7 +2978,7 @@
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_096": {
     "rank": 23,
@@ -2985,7 +2987,7 @@
     "tie_width": 27,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_101": {
     "rank": 71,
@@ -2994,16 +2996,16 @@
     "tie_width": 117,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_107": {
     "rank": 45,
-    "best": 7,
+    "best": 6,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_110": {
     "rank": 14,
@@ -3012,7 +3014,7 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_119": {
     "rank": 117,
@@ -3021,7 +3023,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_122": {
     "rank": 164,
@@ -3030,7 +3032,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_125": {
     "rank": 189,
@@ -3039,7 +3041,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_127": {
     "rank": 81,
@@ -3048,7 +3050,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_137": {
     "rank": 21,
@@ -3057,7 +3059,7 @@
     "tie_width": 117,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_149": {
     "rank": 147,
@@ -3066,7 +3068,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_157": {
     "rank": 188,
@@ -3075,16 +3077,16 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_172": {
     "rank": 110,
-    "best": 10,
+    "best": 5,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 139,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_191": {
     "rank": 145,
@@ -3093,16 +3095,16 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_200": {
     "rank": 109,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_201": {
     "rank": 223,
@@ -3111,52 +3113,52 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_210": {
     "rank": 118,
-    "best": 10,
+    "best": 5,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 139,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_218": {
     "rank": 42,
-    "best": 10,
+    "best": 6,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 138,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_226": {
     "rank": 37,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_235": {
     "rank": 79,
-    "best": 10,
+    "best": 6,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 138,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_239": {
     "rank": 92,
-    "best": 7,
+    "best": 6,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_241": {
     "rank": 78,
@@ -3165,7 +3167,7 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_242": {
     "rank": 834,
@@ -3174,7 +3176,7 @@
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_256": {
     "rank": 165,
@@ -3183,7 +3185,7 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_258": {
     "rank": 234,
@@ -3192,16 +3194,16 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_259": {
     "rank": 46,
-    "best": 3,
+    "best": 1,
     "worst": 119,
-    "tie_width": 117,
+    "tie_width": 119,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_275": {
     "rank": 111,
@@ -3210,16 +3212,16 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_285": {
     "rank": 99,
-    "best": 7,
+    "best": 2,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 139,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_289": {
     "rank": 114,
@@ -3228,34 +3230,34 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_301": {
     "rank": 105,
-    "best": 10,
+    "best": 6,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 138,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_315": {
     "rank": 113,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_327": {
     "rank": 19,
-    "best": 7,
+    "best": 6,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_330": {
     "rank": 113,
@@ -3264,25 +3266,25 @@
     "tie_width": 251,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_336": {
     "rank": 20,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_339": {
     "rank": 9,
-    "best": 7,
+    "best": 6,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_346": {
     "rank": 852,
@@ -3291,7 +3293,7 @@
     "tie_width": 280,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_348": {
     "rank": 85,
@@ -3300,7 +3302,7 @@
     "tie_width": 134,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_356": {
     "rank": 159,
@@ -3309,7 +3311,7 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_366": {
     "rank": 138,
@@ -3318,16 +3320,16 @@
     "tie_width": 163,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_369": {
     "rank": 31,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_377": {
     "rank": 17,
@@ -3336,52 +3338,52 @@
     "tie_width": 27,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_378": {
     "rank": 52,
-    "best": 10,
+    "best": 3,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 141,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_393": {
     "rank": 81,
-    "best": 15,
+    "best": 11,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 121,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_399": {
     "rank": 123,
-    "best": 15,
+    "best": 6,
     "worst": 131,
-    "tie_width": 117,
+    "tie_width": 126,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_404": {
     "rank": 101,
-    "best": 7,
+    "best": 6,
     "worst": 140,
-    "tie_width": 134,
+    "tie_width": 135,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_418": {
     "rank": 20,
-    "best": 10,
+    "best": 6,
     "worst": 143,
-    "tie_width": 134,
+    "tie_width": 138,
     "n_ranked": 1424,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    }
   },
   "full_pool (iv)": {
@@ -4906,7 +4908,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_019": {
     "rank": 86,
@@ -4915,7 +4917,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_041": {
     "rank": 279,
@@ -4924,7 +4926,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_045": {
     "rank": 3,
@@ -4933,7 +4935,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_048": {
     "rank": 171,
@@ -4942,7 +4944,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_049": {
     "rank": 127,
@@ -4951,7 +4953,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_056": {
     "rank": 15,
@@ -4960,7 +4962,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_064": {
     "rank": 46,
@@ -4969,7 +4971,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_078": {
     "rank": 124,
@@ -4978,7 +4980,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_083": {
     "rank": 272,
@@ -4987,7 +4989,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_084": {
     "rank": 1106,
@@ -4996,7 +4998,7 @@
     "tie_width": 281,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_096": {
     "rank": 7,
@@ -5005,7 +5007,7 @@
     "tie_width": 27,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_101": {
     "rank": 57,
@@ -5014,7 +5016,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_107": {
     "rank": 39,
@@ -5023,7 +5025,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_110": {
     "rank": 5,
@@ -5032,7 +5034,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_119": {
     "rank": 101,
@@ -5041,7 +5043,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_122": {
     "rank": 148,
@@ -5050,7 +5052,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_125": {
     "rank": 173,
@@ -5059,7 +5061,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_127": {
     "rank": 65,
@@ -5068,7 +5070,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_137": {
     "rank": 7,
@@ -5077,7 +5079,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_149": {
     "rank": 131,
@@ -5086,7 +5088,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_157": {
     "rank": 174,
@@ -5095,7 +5097,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_172": {
     "rank": 101,
@@ -5104,7 +5106,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_191": {
     "rank": 129,
@@ -5113,7 +5115,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_200": {
     "rank": 96,
@@ -5122,7 +5124,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_201": {
     "rank": 224,
@@ -5131,7 +5133,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_210": {
     "rank": 109,
@@ -5140,7 +5142,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_218": {
     "rank": 33,
@@ -5149,7 +5151,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_226": {
     "rank": 23,
@@ -5158,7 +5160,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_235": {
     "rank": 70,
@@ -5167,7 +5169,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_239": {
     "rank": 86,
@@ -5176,7 +5178,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_241": {
     "rank": 62,
@@ -5185,7 +5187,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_242": {
     "rank": 1157,
@@ -5194,7 +5196,7 @@
     "tie_width": 281,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_256": {
     "rank": 151,
@@ -5203,7 +5205,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_258": {
     "rank": 232,
@@ -5212,7 +5214,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_259": {
     "rank": 44,
@@ -5221,7 +5223,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_275": {
     "rank": 95,
@@ -5230,7 +5232,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_285": {
     "rank": 93,
@@ -5239,7 +5241,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_289": {
     "rank": 98,
@@ -5248,7 +5250,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_301": {
     "rank": 96,
@@ -5257,7 +5259,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_315": {
     "rank": 100,
@@ -5266,7 +5268,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_327": {
     "rank": 13,
@@ -5275,7 +5277,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_330": {
     "rank": 97,
@@ -5284,7 +5286,7 @@
     "tie_width": 252,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_336": {
     "rank": 6,
@@ -5293,7 +5295,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_339": {
     "rank": 3,
@@ -5302,7 +5304,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_346": {
     "rank": 1175,
@@ -5311,7 +5313,7 @@
     "tie_width": 281,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_348": {
     "rank": 76,
@@ -5320,7 +5322,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_356": {
     "rank": 145,
@@ -5329,7 +5331,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_366": {
     "rank": 124,
@@ -5338,7 +5340,7 @@
     "tie_width": 163,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.25
+    "twin_score": 0.333333
    },
    "pancreas_369": {
     "rank": 17,
@@ -5347,7 +5349,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_377": {
     "rank": 1,
@@ -5356,7 +5358,7 @@
     "tie_width": 27,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_378": {
     "rank": 43,
@@ -5365,7 +5367,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_393": {
     "rank": 67,
@@ -5374,7 +5376,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_399": {
     "rank": 110,
@@ -5383,7 +5385,7 @@
     "tie_width": 118,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_404": {
     "rank": 95,
@@ -5392,7 +5394,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    },
    "pancreas_418": {
     "rank": 11,
@@ -5401,7 +5403,7 @@
     "tie_width": 134,
     "n_ranked": 1311,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.5
+    "twin_score": 0.666667
    }
   },
   "flare23_only (iii)": {
@@ -5916,7 +5918,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_019": {
     "rank": 87,
@@ -5925,7 +5927,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_041": {
     "rank": 279,
@@ -5934,7 +5936,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_045": {
     "rank": 4,
@@ -5943,7 +5945,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_048": {
     "rank": 172,
@@ -5952,7 +5954,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_049": {
     "rank": 128,
@@ -5961,7 +5963,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_056": {
     "rank": 15,
@@ -5970,7 +5972,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_064": {
     "rank": 47,
@@ -5979,7 +5981,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_078": {
     "rank": 124,
@@ -5988,7 +5990,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_083": {
     "rank": 272,
@@ -5997,7 +5999,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_084": {
     "rank": 1107,
@@ -6006,7 +6008,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_096": {
     "rank": 7,
@@ -6015,7 +6017,7 @@
     "tie_width": 27,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_101": {
     "rank": 58,
@@ -6024,7 +6026,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_107": {
     "rank": 39,
@@ -6033,7 +6035,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_110": {
     "rank": 5,
@@ -6042,7 +6044,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_119": {
     "rank": 102,
@@ -6051,7 +6053,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_122": {
     "rank": 149,
@@ -6060,7 +6062,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_125": {
     "rank": 174,
@@ -6069,7 +6071,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_127": {
     "rank": 66,
@@ -6078,7 +6080,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_137": {
     "rank": 8,
@@ -6087,7 +6089,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_149": {
     "rank": 132,
@@ -6096,7 +6098,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_157": {
     "rank": 174,
@@ -6105,7 +6107,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_172": {
     "rank": 101,
@@ -6114,7 +6116,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_191": {
     "rank": 130,
@@ -6123,7 +6125,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_200": {
     "rank": 96,
@@ -6132,7 +6134,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_201": {
     "rank": 224,
@@ -6141,7 +6143,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_210": {
     "rank": 109,
@@ -6150,7 +6152,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_218": {
     "rank": 33,
@@ -6159,7 +6161,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_226": {
     "rank": 24,
@@ -6168,7 +6170,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_235": {
     "rank": 70,
@@ -6177,7 +6179,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_239": {
     "rank": 86,
@@ -6186,7 +6188,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_241": {
     "rank": 63,
@@ -6195,7 +6197,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_242": {
     "rank": 1158,
@@ -6204,7 +6206,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_256": {
     "rank": 151,
@@ -6213,7 +6215,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_258": {
     "rank": 232,
@@ -6222,7 +6224,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_259": {
     "rank": 45,
@@ -6231,7 +6233,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_275": {
     "rank": 96,
@@ -6240,7 +6242,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_285": {
     "rank": 93,
@@ -6249,7 +6251,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_289": {
     "rank": 99,
@@ -6258,7 +6260,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_301": {
     "rank": 96,
@@ -6267,7 +6269,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_315": {
     "rank": 100,
@@ -6276,7 +6278,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_327": {
     "rank": 13,
@@ -6285,7 +6287,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_330": {
     "rank": 98,
@@ -6294,7 +6296,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_336": {
     "rank": 7,
@@ -6303,7 +6305,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_339": {
     "rank": 3,
@@ -6312,7 +6314,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_346": {
     "rank": 1176,
@@ -6321,7 +6323,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_348": {
     "rank": 76,
@@ -6330,7 +6332,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_356": {
     "rank": 145,
@@ -6339,7 +6341,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_366": {
     "rank": 124,
@@ -6348,7 +6350,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.0625
+    "twin_score": 0.083333
    },
    "pancreas_369": {
     "rank": 18,
@@ -6357,7 +6359,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_377": {
     "rank": 1,
@@ -6366,7 +6368,7 @@
     "tie_width": 27,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_378": {
     "rank": 43,
@@ -6375,7 +6377,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_393": {
     "rank": 68,
@@ -6384,7 +6386,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_399": {
     "rank": 110,
@@ -6393,7 +6395,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_404": {
     "rank": 95,
@@ -6402,7 +6404,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    },
    "pancreas_418": {
     "rank": 11,
@@ -6411,7 +6413,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.125
+    "twin_score": 0.166667
    }
   },
   "flare23_only (iii')": {
@@ -6422,7 +6424,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1816",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00008": {
     "rank": 122,
@@ -6431,7 +6433,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0883",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00017": {
     "rank": 88,
@@ -6440,7 +6442,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1051",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00018": {
     "rank": 112,
@@ -6449,7 +6451,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1125",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00021": {
     "rank": 116,
@@ -6458,7 +6460,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1274",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00024": {
     "rank": 117,
@@ -6467,7 +6469,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0802",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00030": {
     "rank": 189,
@@ -6476,7 +6478,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2068",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00035": {
     "rank": 869,
@@ -6485,7 +6487,7 @@
     "tie_width": 746,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2116",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00039": {
     "rank": 72,
@@ -6494,7 +6496,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0886",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00042": {
     "rank": 143,
@@ -6503,7 +6505,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1158",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00043": {
     "rank": 19,
@@ -6512,7 +6514,7 @@
     "tie_width": 50,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0922",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00057": {
     "rank": 112,
@@ -6521,7 +6523,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0628",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00060": {
     "rank": 130,
@@ -6530,7 +6532,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1630",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00067": {
     "rank": 91,
@@ -6539,7 +6541,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0286",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00075": {
     "rank": 74,
@@ -6548,7 +6550,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0910",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00079": {
     "rank": 15,
@@ -6557,7 +6559,7 @@
     "tie_width": 76,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0439",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00083": {
     "rank": 111,
@@ -6566,7 +6568,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1512",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00086": {
     "rank": 117,
@@ -6575,7 +6577,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1298",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00087": {
     "rank": 104,
@@ -6584,7 +6586,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0998",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00090": {
     "rank": 4,
@@ -6593,16 +6595,16 @@
     "tie_width": 76,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0126",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00092": {
-    "rank": 1217,
-    "best": 1186,
+    "rank": 1014,
+    "best": 906,
     "worst": 1309,
-    "tie_width": 124,
+    "tie_width": 404,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0617",
-    "twin_score": 0.520833
+    "twin_score": 0.583333
    },
    "case_00095": {
     "rank": 27,
@@ -6611,7 +6613,7 @@
     "tie_width": 41,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1609",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00103": {
     "rank": 90,
@@ -6620,7 +6622,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0740",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00105": {
     "rank": 201,
@@ -6629,7 +6631,7 @@
     "tie_width": 743,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0118",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00120": {
     "rank": 4,
@@ -6638,7 +6640,7 @@
     "tie_width": 28,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0146",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00124": {
     "rank": 115,
@@ -6647,7 +6649,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1589",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00128": {
     "rank": 191,
@@ -6656,7 +6658,7 @@
     "tie_width": 746,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0097",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "case_00148": {
     "rank": 55,
@@ -6665,7 +6667,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0470",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00149": {
     "rank": 155,
@@ -6674,7 +6676,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1464",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00152": {
     "rank": 32,
@@ -6683,7 +6685,7 @@
     "tie_width": 128,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0062",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00154": {
     "rank": 46,
@@ -6692,7 +6694,7 @@
     "tie_width": 50,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2033",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "case_00160": {
     "rank": 86,
@@ -6701,7 +6703,7 @@
     "tie_width": 119,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0141",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00162": {
     "rank": 121,
@@ -6710,7 +6712,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1364",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00165": {
     "rank": 1048,
@@ -6719,7 +6721,7 @@
     "tie_width": 326,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0444",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "case_00175": {
     "rank": 159,
@@ -6728,7 +6730,7 @@
     "tie_width": 109,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2196",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-101": {
     "rank": 44,
@@ -6737,7 +6739,7 @@
     "tie_width": 51,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2100",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-11": {
     "rank": 31,
@@ -6746,7 +6748,7 @@
     "tie_width": 78,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0416",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-110": {
     "rank": 31,
@@ -6755,7 +6757,7 @@
     "tie_width": 51,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1524",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-113": {
     "rank": 95,
@@ -6764,7 +6766,7 @@
     "tie_width": 78,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2145",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-116": {
     "rank": 57,
@@ -6773,7 +6775,7 @@
     "tie_width": 47,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0101",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-19": {
     "rank": 17,
@@ -6782,7 +6784,7 @@
     "tie_width": 20,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1791",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-21": {
     "rank": 23,
@@ -6791,7 +6793,7 @@
     "tie_width": 78,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0120",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-24": {
     "rank": 16,
@@ -6800,7 +6802,7 @@
     "tie_width": 19,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1786",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-37": {
     "rank": 3,
@@ -6809,7 +6811,7 @@
     "tie_width": 20,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0119",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-43": {
     "rank": 50,
@@ -6818,7 +6820,7 @@
     "tie_width": 34,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1930",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-44": {
     "rank": 40,
@@ -6827,7 +6829,7 @@
     "tie_width": 51,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1960",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-49": {
     "rank": 27,
@@ -6836,7 +6838,7 @@
     "tie_width": 90,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0129",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-54": {
     "rank": 8,
@@ -6845,7 +6847,7 @@
     "tie_width": 19,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0917",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-68": {
     "rank": 12,
@@ -6854,7 +6856,7 @@
     "tie_width": 19,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1438",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-70": {
     "rank": 21,
@@ -6863,7 +6865,7 @@
     "tie_width": 78,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0037",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-75": {
     "rank": 76,
@@ -6872,7 +6874,7 @@
     "tie_width": 771,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0051",
-    "twin_score": 0.6875
+    "twin_score": 0.75
    },
    "volume-76": {
     "rank": 20,
@@ -6881,7 +6883,7 @@
     "tie_width": 51,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1027",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-80": {
     "rank": 77,
@@ -6890,7 +6892,7 @@
     "tie_width": 78,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1622",
-    "twin_score": 0.770833
+    "twin_score": 0.833333
    },
    "volume-82": {
     "rank": 6,
@@ -6899,7 +6901,7 @@
     "tie_width": 7,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1854",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-93": {
     "rank": 34,
@@ -6908,7 +6910,7 @@
     "tie_width": 51,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1575",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "volume-99": {
     "rank": 17,
@@ -6917,7 +6919,7 @@
     "tie_width": 20,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1530",
-    "twin_score": 0.854167
+    "twin_score": 0.916667
    },
    "pancreas_015": {
     "rank": 56,
@@ -6926,7 +6928,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0284",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_019": {
     "rank": 86,
@@ -6935,7 +6937,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1639",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_041": {
     "rank": 279,
@@ -6944,7 +6946,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2125",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_045": {
     "rank": 3,
@@ -6953,7 +6955,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0040",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_048": {
     "rank": 171,
@@ -6962,7 +6964,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1309",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_049": {
     "rank": 127,
@@ -6971,7 +6973,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0951",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_056": {
     "rank": 15,
@@ -6980,7 +6982,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0350",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_064": {
     "rank": 46,
@@ -6989,7 +6991,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0191",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_078": {
     "rank": 124,
@@ -6998,7 +7000,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2015",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_083": {
     "rank": 271,
@@ -7007,7 +7009,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2119",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_084": {
     "rank": 780,
@@ -7016,7 +7018,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0593",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_096": {
     "rank": 7,
@@ -7025,7 +7027,7 @@
     "tie_width": 27,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0624",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_101": {
     "rank": 57,
@@ -7034,7 +7036,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1039",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_107": {
     "rank": 39,
@@ -7043,7 +7045,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0819",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_110": {
     "rank": 5,
@@ -7052,7 +7054,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0096",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_119": {
     "rank": 101,
@@ -7061,7 +7063,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0674",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_122": {
     "rank": 148,
@@ -7070,7 +7072,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1144",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_125": {
     "rank": 173,
@@ -7079,7 +7081,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1312",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_127": {
     "rank": 65,
@@ -7088,7 +7090,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0346",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_137": {
     "rank": 7,
@@ -7097,7 +7099,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0156",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_149": {
     "rank": 131,
@@ -7106,7 +7108,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1014",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_157": {
     "rank": 174,
@@ -7115,7 +7117,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0889",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_172": {
     "rank": 101,
@@ -7124,7 +7126,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1723",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_191": {
     "rank": 129,
@@ -7133,7 +7135,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0971",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_200": {
     "rank": 95,
@@ -7142,7 +7144,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1826",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_201": {
     "rank": 223,
@@ -7151,7 +7153,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1764",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_210": {
     "rank": 109,
@@ -7160,7 +7162,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1842",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_218": {
     "rank": 33,
@@ -7169,7 +7171,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0751",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_226": {
     "rank": 23,
@@ -7178,7 +7180,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0332",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_235": {
     "rank": 70,
@@ -7187,7 +7189,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1236",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_239": {
     "rank": 86,
@@ -7196,7 +7198,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1552",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_241": {
     "rank": 62,
@@ -7205,7 +7207,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0312",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_242": {
     "rank": 831,
@@ -7214,7 +7216,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1081",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_256": {
     "rank": 151,
@@ -7223,7 +7225,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0521",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_258": {
     "rank": 232,
@@ -7232,7 +7234,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1638",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_259": {
     "rank": 44,
@@ -7241,7 +7243,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0698",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_275": {
     "rank": 95,
@@ -7250,7 +7252,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0592",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_285": {
     "rank": 93,
@@ -7259,7 +7261,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1629",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_289": {
     "rank": 98,
@@ -7268,7 +7270,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0641",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_301": {
     "rank": 96,
@@ -7277,7 +7279,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1651",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_315": {
     "rank": 99,
@@ -7286,7 +7288,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1867",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_327": {
     "rank": 13,
@@ -7295,7 +7297,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0283",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_330": {
     "rank": 97,
@@ -7304,7 +7306,7 @@
     "tie_width": 251,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0612",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_336": {
     "rank": 6,
@@ -7313,7 +7315,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0151",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_339": {
     "rank": 3,
@@ -7322,7 +7324,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0070",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_346": {
     "rank": 849,
@@ -7331,7 +7333,7 @@
     "tie_width": 280,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1215",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_348": {
     "rank": 76,
@@ -7340,7 +7342,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1327",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_356": {
     "rank": 145,
@@ -7349,7 +7351,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0448",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_366": {
     "rank": 124,
@@ -7358,7 +7360,7 @@
     "tie_width": 163,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0071",
-    "twin_score": 0.8125
+    "twin_score": 0.833333
    },
    "pancreas_369": {
     "rank": 17,
@@ -7367,7 +7369,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0285",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_377": {
     "rank": 1,
@@ -7376,7 +7378,7 @@
     "tie_width": 27,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0054",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_378": {
     "rank": 43,
@@ -7385,7 +7387,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0860",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_393": {
     "rank": 67,
@@ -7394,7 +7396,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1256",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_399": {
     "rank": 109,
@@ -7403,7 +7405,7 @@
     "tie_width": 117,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_2051",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_404": {
     "rank": 95,
@@ -7412,7 +7414,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_1643",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    },
    "pancreas_418": {
     "rank": 11,
@@ -7421,7 +7423,7 @@
     "tie_width": 134,
     "n_ranked": 1312,
     "twin": "flare23_FLARE23_0237",
-    "twin_score": 0.875
+    "twin_score": 0.916667
    }
   },
   "flare23_only (iv)": {
@@ -8444,7 +8446,7 @@
   },
   "twin_score_ceiling": {
    "liver_kidney": "2/3 (containment cannot agree)",
-   "pancreas": "1/2 (containment and sub-site cannot agree)"
+   "pancreas": "2/3 under the corrected arm (the void sub-site is dropped by the void fix; containment cannot agree); 1/2 under the delivered scorer (sub-site 'unknown' vs a word scores 0)"
   },
   "queries_twin_agrees_on_burden": 58,
   "queries_twin_agrees_on_multiplicity": 94,
@@ -9070,6 +9072,2862 @@
     "anatomic_location": false
    }
   }
+ },
+ "twin_miss_diagnosis": {
+  "n_twinned": 112,
+  "n_in_top_tie_group": 49,
+  "n_miss_top_tie_group": 63,
+  "miss_by_disagreeing_axes": {
+   "burden": 45,
+   "multiplicity": 9,
+   "burden+multiplicity": 9
+  },
+  "burden_disagreements": 54,
+  "burden_cause": {
+   "cut-points": 45,
+   "cut-points | kits": 15,
+   "annotation": 4,
+   "annotation | kits": 4,
+   "predicted mask": 5,
+   "predicted mask | kits": 2,
+   "cut-points | lits": 8,
+   "cut-points | msd": 22,
+   "predicted mask | msd": 3
+  },
+  "multiplicity_disagreements": 18,
+  "multiplicity_cause": {
+   "annotation": 6,
+   "annotation | kits": 6,
+   "predicted mask": 12,
+   "predicted mask | kits": 7,
+   "predicted mask | lits": 2,
+   "predicted mask | msd": 3
+  },
+  "flare23_burden_bins_cm3": {
+   "medium": [
+    5.45,
+    18.99,
+    202
+   ],
+   "high": [
+    19.43,
+    1484.66,
+    203
+   ],
+   "low": [
+    0.04,
+    5.42,
+    203
+   ]
+  },
+  "flare23_cutpoints_cm3": [
+   5.44,
+   19.2
+  ],
+  "single_organ_burden_rule": "within-collection voxel-count tertiles of the predicted tumor masks (scripts/kg/build_predicted_corpus.py)",
+  "reference_tumor_volume_within_5pct_of_twin": 98,
+  "per_query": {
+   "case_00006": {
+    "twin": "flare23_FLARE23_1816",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 10.41,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.3,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 12.07,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00008": {
+    "twin": "flare23_FLARE23_0883",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 569.86,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 565.69,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 584.01,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00017": {
+    "twin": "flare23_FLARE23_1051",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.01,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.39,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.98,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00018": {
+    "twin": "flare23_FLARE23_1125",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 17.46,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 18.37,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 20.0,
+     "has_tumor": true
+    },
+    "burden_cause": "annotation"
+   },
+   "case_00021": {
+    "twin": "flare23_FLARE23_1274",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 24.75,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 26.49,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 28.31,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00024": {
+    "twin": "flare23_FLARE23_0802",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 116.19,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 120.4,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 123.37,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00030": {
+    "twin": "flare23_FLARE23_2068",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1420.27,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1447.01,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1484.66,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00035": {
+    "twin": "flare23_FLARE23_2116",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 22.75,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 23.78,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 24.81,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00039": {
+    "twin": "flare23_FLARE23_0886",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.76,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.53,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.95,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00042": {
+    "twin": "flare23_FLARE23_1158",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1363.65,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1364.8,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1387.27,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00043": {
+    "twin": "flare23_FLARE23_0922",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.16,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.73,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 12.15,
+     "has_tumor": true
+    }
+   },
+   "case_00057": {
+    "twin": "flare23_FLARE23_0628",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 111.58,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 115.12,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 119.04,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00060": {
+    "twin": "flare23_FLARE23_1630",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 34.08,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 35.19,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 36.92,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00067": {
+    "twin": "flare23_FLARE23_0286",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1040.2,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1053.84,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 1076.53,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00075": {
+    "twin": "flare23_FLARE23_0910",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.06,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.07,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.51,
+     "has_tumor": true
+    },
+    "burden_cause": "annotation"
+   },
+   "case_00079": {
+    "twin": "flare23_FLARE23_0439",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 358.24,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 356.08,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 366.82,
+     "has_tumor": true
+    }
+   },
+   "case_00083": {
+    "twin": "flare23_FLARE23_1512",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 12.27,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 12.95,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 13.59,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00086": {
+    "twin": "flare23_FLARE23_1298",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 29.55,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 29.35,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 31.04,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00087": {
+    "twin": "flare23_FLARE23_0998",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 36.41,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 36.64,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 38.32,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00090": {
+    "twin": "flare23_FLARE23_0126",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 94.42,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 92.4,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 96.39,
+     "has_tumor": true
+    }
+   },
+   "case_00092": {
+    "twin": "flare23_FLARE23_0617",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 488.54,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 489.7,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "tumor_volume_cm3": 0.0,
+     "has_tumor": false
+    },
+    "burden_cause": "annotation",
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> none"
+   },
+   "case_00095": {
+    "twin": "flare23_FLARE23_1609",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 61.05,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 62.26,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 63.8,
+     "has_tumor": true
+    }
+   },
+   "case_00103": {
+    "twin": "flare23_FLARE23_0740",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.07,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.66,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.17,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00105": {
+    "twin": "flare23_FLARE23_0118",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 55.25,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 55.62,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 57.26,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00120": {
+    "twin": "flare23_FLARE23_0146",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.72,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.52,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.82,
+     "has_tumor": true
+    }
+   },
+   "case_00124": {
+    "twin": "flare23_FLARE23_1589",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.91,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.32,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.73,
+     "has_tumor": true
+    },
+    "burden_cause": "annotation"
+   },
+   "case_00128": {
+    "twin": "flare23_FLARE23_0097",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.76,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 12.89,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 13.92,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points",
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00148": {
+    "twin": "flare23_FLARE23_0470",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 24.26,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 25.47,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 26.38,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00149": {
+    "twin": "flare23_FLARE23_1464",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 211.76,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 216.62,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 223.72,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00152": {
+    "twin": "flare23_FLARE23_0062",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 10.65,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.05,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.87,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00154": {
+    "twin": "flare23_FLARE23_2033",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 16.33,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 17.09,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 17.89,
+     "has_tumor": true
+    }
+   },
+   "case_00160": {
+    "twin": "flare23_FLARE23_0141",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 49.02,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 49.09,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 51.76,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "annotation",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "case_00162": {
+    "twin": "flare23_FLARE23_1364",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 29.69,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 30.19,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 31.22,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "case_00165": {
+    "twin": "flare23_FLARE23_0444",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "tumor_volume_cm3": 0.0,
+     "has_tumor": false
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.15,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.21,
+     "has_tumor": true
+    },
+    "burden_cause": "predicted mask",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "none -> solitary"
+   },
+   "case_00175": {
+    "twin": "flare23_FLARE23_2196",
+    "organ": "kidney",
+    "dataset": "kits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 18.93,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 20.0,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 20.95,
+     "has_tumor": true
+    },
+    "burden_cause": "predicted mask"
+   },
+   "volume-101": {
+    "twin": "flare23_FLARE23_2100",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 147.94,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 131.69,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 131.69,
+     "has_tumor": true
+    }
+   },
+   "volume-11": {
+    "twin": "flare23_FLARE23_0416",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 4.99,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 4.76,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 4.76,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-110": {
+    "twin": "flare23_FLARE23_1524",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 51.59,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 51.59,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 51.59,
+     "has_tumor": true
+    }
+   },
+   "volume-113": {
+    "twin": "flare23_FLARE23_2145",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 44.43,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 41.12,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 41.12,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-116": {
+    "twin": "flare23_FLARE23_0101",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 130.93,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 266.35,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 266.35,
+     "has_tumor": true
+    },
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "multifocal -> solitary"
+   },
+   "volume-19": {
+    "twin": "flare23_FLARE23_1791",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 12.13,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 8.38,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 8.38,
+     "has_tumor": true
+    }
+   },
+   "volume-21": {
+    "twin": "flare23_FLARE23_0120",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 23.1,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 21.37,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 21.37,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-24": {
+    "twin": "flare23_FLARE23_1786",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.97,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.96,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.96,
+     "has_tumor": true
+    }
+   },
+   "volume-37": {
+    "twin": "flare23_FLARE23_0119",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 11.93,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 14.98,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 14.98,
+     "has_tumor": true
+    }
+   },
+   "volume-43": {
+    "twin": "flare23_FLARE23_1930",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.34,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.34,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.34,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-44": {
+    "twin": "flare23_FLARE23_1960",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 129.45,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 185.99,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 185.99,
+     "has_tumor": true
+    }
+   },
+   "volume-49": {
+    "twin": "flare23_FLARE23_0129",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 15.52,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 18.28,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 18.28,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-54": {
+    "twin": "flare23_FLARE23_0917",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.55,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.76,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.76,
+     "has_tumor": true
+    }
+   },
+   "volume-68": {
+    "twin": "flare23_FLARE23_1438",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.29,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.42,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.42,
+     "has_tumor": true
+    }
+   },
+   "volume-70": {
+    "twin": "flare23_FLARE23_0037",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 50.35,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 53.88,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 53.88,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-75": {
+    "twin": "flare23_FLARE23_0051",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.52,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 7.76,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 7.76,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "solitary -> multifocal"
+   },
+   "volume-76": {
+    "twin": "flare23_FLARE23_1027",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 266.4,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 266.48,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 266.48,
+     "has_tumor": true
+    }
+   },
+   "volume-80": {
+    "twin": "flare23_FLARE23_1622",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 78.42,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 82.5,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 82.5,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "volume-82": {
+    "twin": "flare23_FLARE23_1854",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 43.33,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 44.31,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 44.31,
+     "has_tumor": true
+    }
+   },
+   "volume-93": {
+    "twin": "flare23_FLARE23_1575",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 127.25,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 122.04,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 122.04,
+     "has_tumor": true
+    }
+   },
+   "volume-99": {
+    "twin": "flare23_FLARE23_1530",
+    "organ": "liver",
+    "dataset": "lits",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 3.01,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 5.23,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "multifocal",
+     "tumor_volume_cm3": 5.23,
+     "has_tumor": true
+    }
+   },
+   "pancreas_015": {
+    "twin": "flare23_FLARE23_0284",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.45,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.2,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.2,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_019": {
+    "twin": "flare23_FLARE23_1639",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.2,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.35,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.35,
+     "has_tumor": true
+    }
+   },
+   "pancreas_041": {
+    "twin": "flare23_FLARE23_2125",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.87,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.02,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.02,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_045": {
+    "twin": "flare23_FLARE23_0040",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.94,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.74,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.74,
+     "has_tumor": true
+    }
+   },
+   "pancreas_048": {
+    "twin": "flare23_FLARE23_1309",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 13.88,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 14.12,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 14.12,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_049": {
+    "twin": "flare23_FLARE23_0951",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.37,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.72,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.72,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_056": {
+    "twin": "flare23_FLARE23_0350",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.72,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.47,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.47,
+     "has_tumor": true
+    }
+   },
+   "pancreas_064": {
+    "twin": "flare23_FLARE23_0191",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 17.54,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 18.09,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 18.09,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_078": {
+    "twin": "flare23_FLARE23_2015",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.51,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.53,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.53,
+     "has_tumor": true
+    }
+   },
+   "pancreas_083": {
+    "twin": "flare23_FLARE23_2119",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 10.58,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 10.27,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 10.27,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_084": {
+    "twin": "flare23_FLARE23_0593",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "tumor_volume_cm3": 0.0,
+     "has_tumor": false
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.29,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.29,
+     "has_tumor": true
+    },
+    "burden_cause": "predicted mask",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "none -> solitary"
+   },
+   "pancreas_096": {
+    "twin": "flare23_FLARE23_0624",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 30.53,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 30.28,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 30.28,
+     "has_tumor": true
+    }
+   },
+   "pancreas_101": {
+    "twin": "flare23_FLARE23_1039",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.42,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.88,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.88,
+     "has_tumor": true
+    }
+   },
+   "pancreas_107": {
+    "twin": "flare23_FLARE23_0819",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.59,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.18,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.18,
+     "has_tumor": true
+    }
+   },
+   "pancreas_110": {
+    "twin": "flare23_FLARE23_0096",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.47,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.56,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.56,
+     "has_tumor": true
+    }
+   },
+   "pancreas_119": {
+    "twin": "flare23_FLARE23_0674",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 14.84,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 15.28,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 15.28,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_122": {
+    "twin": "flare23_FLARE23_1144",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.7,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.06,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.06,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_125": {
+    "twin": "flare23_FLARE23_1312",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.59,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.84,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.84,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_127": {
+    "twin": "flare23_FLARE23_0346",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.67,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.58,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.58,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_137": {
+    "twin": "flare23_FLARE23_0156",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.84,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.25,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.25,
+     "has_tumor": true
+    }
+   },
+   "pancreas_149": {
+    "twin": "flare23_FLARE23_1014",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.16,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.94,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.94,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_157": {
+    "twin": "flare23_FLARE23_0889",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.87,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.1,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.1,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_172": {
+    "twin": "flare23_FLARE23_1723",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.53,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.78,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.78,
+     "has_tumor": true
+    }
+   },
+   "pancreas_191": {
+    "twin": "flare23_FLARE23_0971",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.76,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.01,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.01,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_200": {
+    "twin": "flare23_FLARE23_1826",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.03,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.97,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.97,
+     "has_tumor": true
+    }
+   },
+   "pancreas_201": {
+    "twin": "flare23_FLARE23_1764",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.61,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.87,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.87,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_210": {
+    "twin": "flare23_FLARE23_1842",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.69,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.48,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.48,
+     "has_tumor": true
+    }
+   },
+   "pancreas_218": {
+    "twin": "flare23_FLARE23_0751",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.56,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.27,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.27,
+     "has_tumor": true
+    }
+   },
+   "pancreas_226": {
+    "twin": "flare23_FLARE23_0332",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.65,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.73,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.73,
+     "has_tumor": true
+    }
+   },
+   "pancreas_235": {
+    "twin": "flare23_FLARE23_1236",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.07,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.75,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.75,
+     "has_tumor": true
+    }
+   },
+   "pancreas_239": {
+    "twin": "flare23_FLARE23_1552",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.71,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.99,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.99,
+     "has_tumor": true
+    }
+   },
+   "pancreas_241": {
+    "twin": "flare23_FLARE23_0312",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 8.09,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.23,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.23,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_242": {
+    "twin": "flare23_FLARE23_1081",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "tumor_volume_cm3": 0.0,
+     "has_tumor": false
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.77,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.77,
+     "has_tumor": true
+    },
+    "burden_cause": "predicted mask",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "none -> solitary"
+   },
+   "pancreas_256": {
+    "twin": "flare23_FLARE23_0521",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.17,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.36,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.36,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_258": {
+    "twin": "flare23_FLARE23_1638",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.13,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.49,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.49,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_259": {
+    "twin": "flare23_FLARE23_0698",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.12,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.39,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.39,
+     "has_tumor": true
+    }
+   },
+   "pancreas_275": {
+    "twin": "flare23_FLARE23_0592",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 16.06,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 15.41,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 15.41,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_285": {
+    "twin": "flare23_FLARE23_1629",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.85,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.4,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.4,
+     "has_tumor": true
+    }
+   },
+   "pancreas_289": {
+    "twin": "flare23_FLARE23_0641",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.81,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.38,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.38,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_301": {
+    "twin": "flare23_FLARE23_1651",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 0.7,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.78,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.78,
+     "has_tumor": true
+    }
+   },
+   "pancreas_315": {
+    "twin": "flare23_FLARE23_1867",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.41,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.97,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.97,
+     "has_tumor": true
+    }
+   },
+   "pancreas_327": {
+    "twin": "flare23_FLARE23_0283",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.87,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.58,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.58,
+     "has_tumor": true
+    }
+   },
+   "pancreas_330": {
+    "twin": "flare23_FLARE23_0612",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.98,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.51,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 7.51,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_336": {
+    "twin": "flare23_FLARE23_0151",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.15,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.51,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.51,
+     "has_tumor": true
+    }
+   },
+   "pancreas_339": {
+    "twin": "flare23_FLARE23_0070",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.37,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.76,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 3.76,
+     "has_tumor": true
+    }
+   },
+   "pancreas_346": {
+    "twin": "flare23_FLARE23_1215",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "none",
+     "multiplicity": "none",
+     "tumor_volume_cm3": 0.0,
+     "has_tumor": false
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.28,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.28,
+     "has_tumor": true
+    },
+    "burden_cause": "predicted mask",
+    "multiplicity_cause": "predicted mask",
+    "multiplicity_change": "none -> solitary"
+   },
+   "pancreas_348": {
+    "twin": "flare23_FLARE23_1327",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.65,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.64,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.64,
+     "has_tumor": true
+    }
+   },
+   "pancreas_356": {
+    "twin": "flare23_FLARE23_0448",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.59,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.06,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.06,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_366": {
+    "twin": "flare23_FLARE23_0071",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": false,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.13,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.85,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 4.85,
+     "has_tumor": true
+    },
+    "burden_cause": "cut-points"
+   },
+   "pancreas_369": {
+    "twin": "flare23_FLARE23_0285",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.25,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.82,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.82,
+     "has_tumor": true
+    }
+   },
+   "pancreas_377": {
+    "twin": "flare23_FLARE23_0054",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 49.38,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 48.2,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "high",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 48.2,
+     "has_tumor": true
+    }
+   },
+   "pancreas_378": {
+    "twin": "flare23_FLARE23_0860",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.18,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.19,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.19,
+     "has_tumor": true
+    }
+   },
+   "pancreas_393": {
+    "twin": "flare23_FLARE23_1256",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 5.06,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.13,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 6.13,
+     "has_tumor": true
+    }
+   },
+   "pancreas_399": {
+    "twin": "flare23_FLARE23_2051",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 9.95,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.79,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "medium",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 11.79,
+     "has_tumor": true
+    }
+   },
+   "pancreas_404": {
+    "twin": "flare23_FLARE23_1643",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.9,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.46,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.46,
+     "has_tumor": true
+    }
+   },
+   "pancreas_418": {
+    "twin": "flare23_FLARE23_0237",
+    "organ": "pancreas",
+    "dataset": "msd",
+    "in_top_tie_group": true,
+    "predicted": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 1.61,
+     "has_tumor": true
+    },
+    "reference": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.72,
+     "has_tumor": true
+    },
+    "twin_record": {
+     "burden_cat": "low",
+     "multiplicity": "solitary",
+     "tumor_volume_cm3": 2.72,
+     "has_tumor": true
+    }
+   }
+  }
+ },
+ "flare23_containment": {
+  "retrieval_pool_pre_dedup (corpora/corpus_flare23_kg.json, reference-derived)": {
+   "n_records": 1312,
+   "containment=none": 608,
+   "tumor_bearing_organ_entries": 608,
+   "pancreas_subsite=unknown": 281
+  },
+  "retrieval_pool_1311 (corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json)": {
+   "n_records": 1198,
+   "containment=none": 494,
+   "tumor_bearing_organ_entries": 494,
+   "pancreas_subsite=unknown": 224
+  },
+  "reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)": {
+   "n_records": 576,
+   "containment=boundary": 260,
+   "tumor_bearing_organ_entries": 260,
+   "pancreas_subsite=unknown": 118
+  },
+  "rule": "containment = 'contained' if >= 90% of the tumor voxels lie inside the organ mask, 'boundary' otherwise, 'none' when the organ has no tumor (scripts/kg/build_predicted_corpus.py); on the retrieval-pool FLARE23 records the axis was never derived and reads 'none' on every tumor-bearing entry, the no-finding value, so it can never agree with a single-organ record's 'contained' / 'boundary'",
+  "summary": "retrieval pool: containment 'none' on 608 of 608 tumor-bearing organ entries, sub-site 'unknown' on 281 of 281 pancreas entries; predicted 576-case corpus: 260 'boundary' / 0 'contained' / 0 'none' on 260 tumor-bearing entries"
  },
  "family_F6": "six dMRR contrasts vs (ii): (iii), (iii'), (iv) on the full pool and on FLARE23-only; one step-down Holm"
 }

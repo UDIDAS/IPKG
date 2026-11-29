@@ -108,6 +108,48 @@ def similarity_v(A, B, mode, void_fix=False, finding_weighted=False, weights=Non
     return float(np.average(sims, weights=wts))
 
 
+def corrected_predicted_113(root):
+    """The 113 predicted records of the manuscript's corrected arm (P vocabulary on the PREDICTED side).
+
+    The exported corrected rows were computed by the co-author's build (ipkg-v2/build_retrieval_tables.py, arm
+    "corrected" = P + V1) with ipkg_scorer_fixed.resolve_record() applied to BOTH sides of every pair.  That module is
+    not in this repository, but its effect on the predicted side is fully determined by the public files: the sub-site
+    overlay is a per-case word applied to the predicted and the reference record of a case alike (Supplementary
+    Appendix, "the corrected sub-site itself is a per-case overlay applied to both the predicted and the reference
+    record of a case"), so the predicted record takes its pancreas sub-site from the P reference record of the same
+    case.  Every other field is the 2026-10-01 re-issue as shipped.  With these records and the void fix, every row of
+    the exported corrected primary benchmark, stress test and strata reproduces cell for cell (asserted by
+    finding_weighted_rerun.py); with the re-issue's own "unknown" sub-site on the predicted side the primary (iii),
+    (iii') and stress (iii), (iii'), (iv) rows differ (0.934 vs 0.961, 0.917 vs 0.928, 0.900 vs 0.916, 0.753 vs 0.749,
+    0.330 vs 0.334), because a pancreas query whose predicted record carries a word lifts its same-organ candidates
+    above the S = 0 tie with the cross-organ candidates.
+
+    Returns (records in kits, lits, msd order, query_order, P reference records, n_grafted)."""
+    import copy
+    import json
+    pred = {}
+    for ds in ("kits", "lits", "msd"):
+        for r in json.load(open(os.path.join(root, "corpora", "reissue_2026-10-01", f"corpus_predicted_{ds}.json")))["records"]:
+            pred[r["case_id"]] = r
+    inp = os.path.join(root, "results", "retrieval", "inputs")
+    P = json.load(open(os.path.join(inp, "reference_records_published_corrected_113.json")))["records"]["P"]
+    q113 = json.load(open(os.path.join(inp, "relevance_labels_published_corrected_113.json")))["query_order"]
+    assert q113 == list(pred) and set(q113) == set(P)
+    n = 0
+    out = {}
+    for q in q113:
+        r = copy.deepcopy(pred[q])
+        for o, ph in r["organs"].items():
+            if "anatomic_location" in core.organ_cats(o):
+                w = P[q]["organs"][o].get("anatomic_location")
+                if ph.get("anatomic_location") != w:
+                    ph["anatomic_location_reissue"] = ph.get("anatomic_location")
+                    ph["anatomic_location"] = w
+                    n += 1
+        out[q] = r
+    return out, q113, P, n
+
+
 def make_scorer(void_fix=False, finding_weighted=False):
     def sim(A, B, mode, weights=None, gamma_min=1):
         return similarity_v(A, B, mode, void_fix=void_fix, finding_weighted=finding_weighted, weights=weights, gamma_min=gamma_min)

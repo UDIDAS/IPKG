@@ -10,15 +10,15 @@ agreements, and S = 0 when the two records agree only on absence.  The manuscrip
 S = 1".
 
 Baseline = the corrected arm of the manuscript's tables, reproduced here from the public files: system records =
-corpora/reissue_2026-10-01 predicted records (the re-issued sub-site vocabulary), reference records =
-results/retrieval/inputs/reference_records_published_corrected_113.json (P, precedence-resolved), void fix on,
-stress pool = the 113 + corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json (1,198; 1,311 cases), Table 5
-universe, candidate order = pool order with a stable sort (retrieval_tables_789).  Reproduction status against the
-exported corrected rows is written to the JSON and asserted where exact: primary (i), (ii), (iv) and stress (ii)
-reproduce cell for cell; primary (iii), (iii') and stress (iii), (iii'), (iv) differ by the order in which candidates
-tied at S = 0 are broken (the co-author's build_retrieval_tables.py is not in this repository; its tie order among
-the zero-scoring predicted misses and the cross-organ candidates is not the pool order), so the variant is reported
-against the baseline computed by this script, and the manuscript's values are listed beside it.
+corpora/reissue_2026-10-01 predicted records with the P sub-site word on the predicted side
+(retrieval_core_variants.corrected_predicted_113: the per-case overlay the corrected arm applies to both sides),
+reference records = results/retrieval/inputs/reference_records_published_corrected_113.json (P), void fix on, stress
+pool = the 113 + corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json (1,198; 1,311 cases), Table 4 (stress test)
+universe, candidate order = pool order with a stable sort (retrieval_tables_789).  Every exported corrected row of the
+primary benchmark, the stress test and the three strata reproduces cell for cell (P@5, P@10, mAP, nDCG, spurious@10,
+mismatch@10, n); the script asserts it and the status is written to the JSON.  (The 2026-11-28 first run used the
+re-issue's own "unknown" sub-site on the predicted side and differed on the (iii), (iii') and stress (iv) rows; that
+was the vocabulary, not the tie order.)
 
 Blocks: primary (113 queries, relevance = the corrected labels, which equal relevant() on the P reference records),
 stress (113 queries vs the 1,311 pool, construction-defined relevance), strata (a) within-dataset, (b) single-organ
@@ -59,13 +59,6 @@ LABEL = {"(i)": "Reference phenotypes, support-restricted (upper bound)",
          "(iii)": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
          "(iii')": "Predicted, imputed absence (one-sided organs may agree)",
          "(iv)": "Predicted, organ-agnostic baseline"}
-
-
-def load_reissue(kind):
-    d = {}
-    for ds in ("kits", "lits", "msd"):
-        d.update({r["case_id"]: r for r in json.load(open(os.path.join(ROOT, "corpora", "reissue_2026-10-01", f"corpus_{kind}_{ds}.json")))["records"]})
-    return d
 
 
 def tie_stats(sim, qids, cids, mode):
@@ -121,11 +114,10 @@ def holm_stepdown(raw):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     core.ORGAN_UNIVERSE = T.UNIVERSE
-    pred = load_reissue("predicted")
-    P = json.load(open(os.path.join(INP, "reference_records_published_corrected_113.json")))["records"]["P"]
+    pred, q113, P, n_graft = V.corrected_predicted_113(ROOT)
     L = json.load(open(os.path.join(INP, "relevance_labels_published_corrected_113.json")))
-    q113 = L["query_order"]
     assert set(q113) == set(pred) == set(P)
+    print(f"predicted records: re-issue 2026-10-01 with the P sub-site word grafted on {n_graft} pancreas entries")
     # gate: the corrected labels equal relevant() on the P reference records
     for qi in q113:
         for bi in q113:
@@ -143,7 +135,7 @@ def main():
     arms = {"baseline": V.make_scorer(void_fix=True, finding_weighted=False),
             "variant": V.make_scorer(void_fix=True, finding_weighted=True)}
     out = {"note": __doc__, "date": DATE, "seed": SEED, "B_boot": B_BOOT, "B_perm": B_PERM,
-           "pool": {"n_queries": len(q113), "n_flare23": len(flare), "n_pool": len(cids)},
+           "pool": {"n_queries": len(q113), "n_flare23": len(flare), "n_pool": len(cids), "predicted_records": "reissue_2026-10-01 + P sub-site on the predicted side", "n_subsite_grafted": n_graft},
            "blocks": {}, "reproduction": {}, "contrasts_variant_vs_baseline": {}, "ladder_under_variant": {}}
     rng = np.random.default_rng(SEED)
     pq_store = {}
@@ -173,6 +165,8 @@ def main():
             same = all(abs(float(mine[k]) - float(e[k])) < 5e-4 for k in keys if mine.get(k) is not None)
             rep[cfg] = {"exact": same, "mine_mAP": mine["mAP"], "exported_mAP": e["mAP"]}
         out["reproduction"][name] = rep
+        for cfg, r in rep.items():
+            assert r["exact"], (name, cfg, r)                  # the baseline IS the exported corrected arm
         for cfg in specs:
             print(f"{name:8s} {cfg:6s} baseline mAP={res['baseline'][cfg]['mAP']}  variant mAP={res['variant'][cfg]['mAP']}  "
                   f"top-tie median {res['baseline'][cfg]['ties']['top_tie_width_median']:.0f} -> {res['variant'][cfg]['ties']['top_tie_width_median']:.0f}  "
@@ -215,6 +209,7 @@ def main():
     ea = exp_strata["(a) within-dataset control"]["pooled"]
     out["reproduction"]["strata_a"] = {cfg: {"exact": abs(res_a["baseline"][cfg]["mAP"] - ea[m]["mAP"]) < 5e-4, "mine_mAP": res_a["baseline"][cfg]["mAP"], "exported_mAP": ea[m]["mAP"]}
                                        for cfg, m in (("(ii)", "proposed"), ("(iii)", "coverage_blind"), ("(iii')", "imputed_absent"))}
+    assert all(r["exact"] for r in out["reproduction"]["strata_a"].values()), out["reproduction"]["strata_a"]
     for cfg in res_a["baseline"]:
         print(f"strata_a {cfg:6s} baseline mAP={res_a['baseline'][cfg]['mAP']}  variant mAP={res_a['variant'][cfg]['mAP']}  [exported {out['reproduction']['strata_a'][cfg]['exported_mAP']}]")
     block("strata_b", {"(ii)": (pool, pool, q113, fids, "proposed", False),

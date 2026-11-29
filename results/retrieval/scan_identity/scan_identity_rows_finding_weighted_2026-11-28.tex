@@ -1,15 +1,15 @@
 % Scan-identity retrieval on the pre-de-duplication pool (113 + 1312 FLARE23 records); the query's FLARE23 twin is
 % the only relevant candidate; 112 queries. Rank/tie width under the pipeline's stable sort; MRR and R@10 at the stable
 % rank with the tie-midpoint value in parentheses. dMRR vs (ii): paired bootstrap 95% CI, sign-flip permutation p, Holm
-% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, 2026-11-28; scorer similarity_v(void_fix=False, finding_weighted=True).
+% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, 2026-11-28; scorer similarity_v(void_fix=True, finding_weighted=True).
 % Columns: twin rank median [IQR] & tie width median [IQR] & MRR (mid) & R@10 (mid) & dMRR [95% CI] & p (Holm, F6)
 \multicolumn{7}{l}{\emph{Full pre-dedup pool (1,424 candidates)}} \\
- (ii)    & Predicted phenotypes, support-restricted (proposed) & 116 [56, 151] & 125.5 [111, 163] & 0.014 (0.014) & 0.000 (0.009) & --- & --- \\
- (iii)   & Predicted, coverage-blind (one-sided organs $=$ mismatch) & 118.5 [56, 153] & 125.5 [111, 163] & 0.014 (0.014) & 0.000 (0.009) & $-0.000$ [$-0.000$, $-0.000$] & 0.125 \\
- (iii')  & Predicted, imputed absence (one-sided organs may agree) & 121 [60, 156] & 123.5 [111, 163] & 0.014 (0.013) & 0.000 (0.009) & $-0.000$ [$-0.001$, $-0.000$] & 0.044 \\
+ (ii)    & Predicted phenotypes, support-restricted (proposed) & 115.5 [53, 151] & 129 [111, 166] & 0.014 (0.014) & 0.000 (0.009) & --- & --- \\
+ (iii)   & Predicted, coverage-blind (one-sided organs $=$ mismatch) & 116.5 [53, 151] & 129 [111, 166] & 0.014 (0.014) & 0.000 (0.009) & $-0.000$ [$-0.000$, $-0.000$] & 0.125 \\
+ (iii')  & Predicted, imputed absence (one-sided organs may agree) & 118.5 [56, 156] & 129 [111, 166] & 0.014 (0.014) & 0.000 (0.009) & $-0.000$ [$-0.001$, $-0.000$] & 0.044 \\
  (iv)    & Predicted, organ-agnostic baseline & 498 [251, 963] & 1158 [145, 1173] & 0.003 (0.003) & 0.000 (0.000) & $-0.011$ [$-0.014$, $-0.009$] & $3\times10^{-4}$ \\
 \multicolumn{7}{l}{\emph{FLARE23 candidates only (1,312)}} \\
  (ii)    & Predicted phenotypes, support-restricted (proposed) & 85 [31, 121] & 123.5 [109, 163] & 0.048 (0.021) & 0.107 (0.036) & --- & --- \\
  (iii)   & Predicted, coverage-blind (one-sided organs $=$ mismatch) & 85 [31, 121] & 123.5 [109, 163] & 0.048 (0.021) & 0.107 (0.036) & $+0.000$ [$+0.000$, $+0.000$] & 1.000 \\
- (iii')  & Predicted, imputed absence (one-sided organs may agree) & 86 [31, 124] & 122 [109, 163] & 0.048 (0.021) & 0.107 (0.036) & $-0.000$ [$-0.001$, $-0.000$] & 0.044 \\
+ (iii')  & Predicted, imputed absence (one-sided organs may agree) & 87 [31, 124] & 123.5 [109, 163] & 0.048 (0.021) & 0.107 (0.036) & $-0.000$ [$-0.001$, $-0.000$] & 0.044 \\
  (iv)    & Predicted, organ-agnostic baseline & 386 [143, 851] & 1153 [128, 1156] & 0.010 (0.005) & 0.018 (0.000) & $-0.038$ [$-0.062$, $-0.021$] & $3\times10^{-4}$ \\

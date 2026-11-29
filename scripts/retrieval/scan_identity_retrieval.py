@@ -6,7 +6,7 @@ A relevance standard that does not depend on the ranker's own axes: on the pool 
 has a FLARE23 twin (the same scan re-shared; 112 of 113, results/audit/flare23_twin_census_complete_2026-10-03.json)
 is run with that twin as the ONLY relevant candidate.  Reported per configuration (ii), (iii), (iii'), (iv):
 
-  rank        1-based rank of the twin under the pipeline's ranking (stable sort on -score over the Table 5
+  rank        1-based rank of the twin under the pipeline's ranking (stable sort on -score over the Table 4 (stress test)
               candidate order, i.e. exactly the order the published tables use);
   best/worst  the rank range the twin can take inside its tie: best = 1 + #(score > twin), worst = #(score >= twin);
   tie width   #(candidates whose score equals the twin's score), the twin included;
@@ -18,8 +18,27 @@ Two candidate sets: the full pre-dedup pool (1,424 candidates, the query itself 
 only (1,312).  Two queries have two twins (case_00175, pancreas_107: both re-shares are in the corpus); the better
 ranked twin is scored and the fact is recorded.  case_00146 has no twin and is not scored.
 
-Scoring code is the shipped scorer (retrieval_core_local.similarity) under the Table 5 universe; nothing in the
-existing tables is recomputed.  Stats as in the final rows: contrasts vs (ii) on per-query reciprocal rank
+Scoring = the manuscript's corrected arm (the scorer every published table rests on): the 2026-10-01 re-issued
+predicted records with the P sub-site word on the predicted side (retrieval_core_variants.corrected_predicted_113,
+the records that reproduce the exported corrected rows cell for cell) and the void fix (retrieval_core_variants,
+void_fix=True), under the Table 4 (stress test) universe; nothing in the existing tables is recomputed.  (The 2026-11-28 first
+run used the delivered scorer and the original corpora; the top-tie-group membership of the twins is the same under
+both, since containment cannot agree either way and the void sub-site is dropped for every candidate alike.)
+
+Two diagnostics the study lead asked for (2026-11-28), written to the JSON:
+  twin_miss_diagnosis    why a twin misses the top tie group within FLARE23: for every twinned query the axes on which
+                         the twin disagrees (burden, multiplicity), and for each disagreement its cause -
+                         cut-points: the query's own predicted tumor volume falls in the twin's burden class under
+                           the FLARE23 bins (5.44 / 19.2 cm3, corpus-wide), so the two sides disagree only because
+                           the single-organ corpora bin burden by within-collection voxel tertiles;
+                         predicted mask: the query's REFERENCE record (reference mask) agrees with the twin on the
+                           axis, the predicted record does not;
+                         annotation: reference and twin disagree too (the single-organ reference label and the
+                           FLARE23 label of the same scan differ on the axis; for burden the reference volume differs
+                           from the twin's by more than a bin).
+  flare23_containment    what the FLARE23 records carry on the containment and sub-site axes: the retrieval pool
+                         records (corpora/corpus_flare23_kg.json, reference-derived) against the 576-case predicted
+                         corpus of the reasoning suite (corpora/corpus_predicted_flare23.json).  Stats as in the final rows: contrasts vs (ii) on per-query reciprocal rank
 (stable), paired query-level bootstrap 95% CI (B = 5,000), two-sided sign-flip permutation p (B = 20,000,
 p = (k + 1) / (B + 1)), seed 20261003, Holm step-down once over the family of six contrasts
 (three comparators x two candidate sets).  recall@10 contrasts are reported raw.
@@ -115,20 +134,16 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--finding-weighted", action="store_true",
-                    help="score with the finding-weighted variant (retrieval_core_variants, void fix off, as the delivered "
-                         "item-1 run); outputs carry the suffix _finding_weighted")
+                    help="score with the finding-weighted variant on top of the corrected arm (void fix on); outputs carry "
+                         "the suffix _finding_weighted")
     args = ap.parse_args()
-    suffix = ""
-    if args.finding_weighted:
-        import retrieval_core_variants as V
-        core.similarity = V.make_scorer(void_fix=False, finding_weighted=True)
-        suffix = "_finding_weighted"
+    import retrieval_core_variants as V
+    core.similarity = V.make_scorer(void_fix=True, finding_weighted=args.finding_weighted)
+    suffix = "_finding_weighted" if args.finding_weighted else ""
     os.makedirs(OUT_DIR, exist_ok=True)
     core.ORGAN_UNIVERSE = T.UNIVERSE
-    pred = core.load_corpus("predicted", datasets=["kits", "lits", "msd"])
-    gt = core.load_corpus("gt", datasets=["kits", "lits", "msd"])
+    pred, q113, P, n_graft = V.corrected_predicted_113(ROOT)
     flare = {r["case_id"]: r for r in json.load(open(FLARE))["records"]}
-    q113 = [i for i in pred if i in gt]
     census = json.load(open(CENSUS))
     tw = collections.defaultdict(set)
     for p in census["pairs"]:
@@ -140,6 +155,7 @@ def main():
 
     out = {"note": __doc__, "date": DATE, "seed": SEED, "B_boot": B_BOOT, "B_perm": B_PERM,
            "scorer": core.similarity.__name__,
+           "predicted_records": f"reissue_2026-10-01 with the P sub-site word on the predicted side ({n_graft} pancreas entries), the corrected arm",
            "pool": {"n_queries_scored": len(twins), "query_without_twin": sorted(set(q113) - set(twins)),
                     "queries_with_two_twins": {k: v for k, v in twins.items() if len(v) > 1},
                     "n_flare23_records_pre_dedup": len(flare), "n_full_pool": len(q113) + len(flare),
@@ -147,9 +163,9 @@ def main():
            "candidate_sets": {}, "contrasts_vs_ii": {}, "per_query": {}}
     # Record-schema ceiling: the FLARE23 KG records carry containment = "none" and, for the pancreas, sub-site =
     # "unknown" on every tumor-bearing organ, while the single-organ predicted records carry containment and sub-site.
-    # Two of the three (pancreas: four) scored axes therefore cannot agree between a query and its twin, so the twin's
-    # score is capped at 2/3 (liver, kidney) or 1/2 (pancreas) and every FLARE23 record that shares the query's burden
-    # and multiplicity ties with it.  Reported so the reader can separate the ranker from the record schema.
+    # Containment therefore cannot agree between a query and its twin, and the void sub-site is dropped from the mean
+    # (void fix), so the twin's score is capped at 2/3 for every organ and every FLARE23 record that shares the query's
+    # burden and multiplicity ties with it.  Reported so the reader can separate the ranker from the record schema.
     axes = collections.Counter()
     for r in flare.values():
         for o, p in r["organs"].items():
@@ -173,7 +189,9 @@ def main():
     n_cats = {qi: len(core.organ_cats(pred[qi]["observed_organs"][0])) for qi in twins}
     out["record_schema_ceiling"] = {
         "flare23_axes": dict(axes),
-        "twin_score_ceiling": {"liver_kidney": "2/3 (containment cannot agree)", "pancreas": "1/2 (containment and sub-site cannot agree)"},
+        "twin_score_ceiling": {"liver_kidney": "2/3 (containment cannot agree)",
+                               "pancreas": "2/3 under the corrected arm (the void sub-site is dropped by the void fix; containment cannot agree); "
+                                           "1/2 under the delivered scorer (sub-site 'unknown' vs a word scores 0)"},
         "queries_twin_agrees_on_burden": sum(a["burden_cat"] for a in agree.values()),
         "queries_twin_agrees_on_multiplicity": sum(a["multiplicity"] for a in agree.values()),
         "queries_twin_agrees_on_both": sum(a["burden_cat"] and a["multiplicity"] for a in agree.values()),
@@ -182,6 +200,10 @@ def main():
         "queries_twin_agrees_on_subsite": sum(a.get("anatomic_location", False) for a in agree.values()),
         "per_query_axis_agreement": agree}
     print("schema ceiling:", {k: v for k, v in out["record_schema_ceiling"].items() if k != "per_query_axis_agreement"})
+    out["twin_miss_diagnosis"] = twin_miss_diagnosis(pred, P, flare, twins, agree)
+    out["flare23_containment"] = flare23_containment(flare)
+    print("twin misses:", {k: v for k, v in out["twin_miss_diagnosis"].items() if k != "per_query"})
+    print("FLARE23 containment:", out["flare23_containment"]["summary"])
     rng = np.random.default_rng(SEED)
     raw_p, rr_store = {}, {}
     for cs, cids in cand_sets.items():
@@ -231,6 +253,98 @@ def main():
     tp = os.path.join(OUT_DIR, f"scan_identity_rows{suffix}_{DATE}.tex")
     open(tp, "w").write("\n".join(tex) + "\n")
     print(f"-> {jp}\n-> {tp}")
+
+
+FLARE_T1, FLARE_T2 = 5.44, 19.2      # cm3 burden terciles of the FLARE23 reference corpus (scripts/kg/build_predicted_corpus_flare23.py)
+
+
+def flare_bin(p):
+    if not p.get("has_tumor"):
+        return "none"
+    v = p["tumor_volume_cm3"]
+    return "low" if v < FLARE_T1 else ("high" if v >= FLARE_T2 else "medium")
+
+
+def twin_miss_diagnosis(pred, P, flare, twins, agree):
+    """Cause of every burden / multiplicity disagreement between a query's predicted record and its twin."""
+    per_q, cause_b, cause_m, axes = {}, collections.Counter(), collections.Counter(), collections.Counter()
+    vols = collections.defaultdict(list)
+    for r in flare.values():
+        for ph in r["organs"].values():
+            if ph.get("has_tumor"):
+                vols[ph["burden_cat"]].append(ph["tumor_volume_cm3"])
+    bins = {k: [min(v), max(v), len(v)] for k, v in vols.items()}
+    for qi, a in agree.items():
+        o = pred[qi]["observed_organs"][0]
+        qp, rp = pred[qi]["organs"][o], P[qi]["organs"][o]
+        t = max(twins[qi], key=lambda x: sum(qp.get(k) == flare[x]["organs"].get(o, {}).get(k) for k in core.organ_cats(o)))
+        tp = flare[t]["organs"][o]
+        at_top = a["burden_cat"] and a["multiplicity"]
+        d = {"twin": t, "organ": o, "dataset": pred[qi]["dataset"], "in_top_tie_group": bool(at_top),
+             "predicted": {k: qp.get(k) for k in ("burden_cat", "multiplicity", "tumor_volume_cm3", "has_tumor")},
+             "reference": {k: rp.get(k) for k in ("burden_cat", "multiplicity", "tumor_volume_cm3", "has_tumor")},
+             "twin_record": {k: tp.get(k) for k in ("burden_cat", "multiplicity", "tumor_volume_cm3", "has_tumor")}}
+        if not at_top:
+            key = ("burden" if not a["burden_cat"] else "") + ("+" if not a["burden_cat"] and not a["multiplicity"] else "") + ("multiplicity" if not a["multiplicity"] else "")
+            axes[key] += 1
+        if not a["burden_cat"]:
+            if flare_bin(qp) == tp["burden_cat"]:
+                c = "cut-points"
+            elif flare_bin(rp) == tp["burden_cat"]:
+                c = "predicted mask"
+            else:
+                c = "annotation"
+            d["burden_cause"] = c
+            cause_b[c] += 1
+            cause_b[f"{c} | {pred[qi]['dataset']}"] += 1
+        if not a["multiplicity"]:
+            c = "predicted mask" if rp.get("multiplicity") == tp.get("multiplicity") else "annotation"
+            d["multiplicity_cause"] = c
+            d["multiplicity_change"] = f"{qp.get('multiplicity')} -> {tp.get('multiplicity')}"
+            cause_m[c] += 1
+            cause_m[f"{c} | {pred[qi]['dataset']}"] += 1
+        per_q[qi] = d
+    n_miss = sum(1 for d in per_q.values() if not d["in_top_tie_group"])
+    ref_close = sum(1 for d in per_q.values()
+                    if abs(d["reference"]["tumor_volume_cm3"] - d["twin_record"]["tumor_volume_cm3"]) <= 0.05 * max(d["twin_record"]["tumor_volume_cm3"], 1e-6))
+    return {"n_twinned": len(per_q), "n_in_top_tie_group": len(per_q) - n_miss, "n_miss_top_tie_group": n_miss,
+            "miss_by_disagreeing_axes": dict(axes),
+            "burden_disagreements": sum(1 for d in per_q.values() if "burden_cause" in d), "burden_cause": dict(cause_b),
+            "multiplicity_disagreements": sum(1 for d in per_q.values() if "multiplicity_cause" in d), "multiplicity_cause": dict(cause_m),
+            "flare23_burden_bins_cm3": bins, "flare23_cutpoints_cm3": [FLARE_T1, FLARE_T2],
+            "single_organ_burden_rule": "within-collection voxel-count tertiles of the predicted tumor masks (scripts/kg/build_predicted_corpus.py)",
+            "reference_tumor_volume_within_5pct_of_twin": ref_close,
+            "per_query": per_q}
+
+
+def flare23_containment(flare):
+    """Containment and sub-site on the FLARE23 records: retrieval pool (reference-derived) vs the 576-case predicted corpus."""
+    def census(recs):
+        c = collections.Counter()
+        for r in recs:
+            for o, ph in r["organs"].items():
+                if ph.get("has_tumor"):
+                    c[f"containment={ph.get('containment')}"] += 1
+                    c["tumor_bearing_organ_entries"] += 1
+                    if o == "pancreas":
+                        c[f"pancreas_subsite={ph.get('anatomic_location')}"] += 1
+        return dict(c)
+    dedup = json.load(open(os.path.join(ROOT, "corpora", "reissue_2026-10-03", "corpus_flare23_kg_dedup_1311.json")))["records"]
+    predf = json.load(open(os.path.join(ROOT, "corpora", "corpus_predicted_flare23.json")))["records"]
+    out = {"retrieval_pool_pre_dedup (corpora/corpus_flare23_kg.json, reference-derived)": {"n_records": len(flare), **census(flare.values())},
+           "retrieval_pool_1311 (corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json)": {"n_records": len(dedup), **census(dedup)},
+           "reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)": {"n_records": len(predf), **census(predf)},
+           "rule": "containment = 'contained' if >= 90% of the tumor voxels lie inside the organ mask, 'boundary' otherwise, 'none' when the organ has no tumor "
+                   "(scripts/kg/build_predicted_corpus.py); on the retrieval-pool FLARE23 records the axis was never derived and reads 'none' on every "
+                   "tumor-bearing entry, the no-finding value, so it can never agree with a single-organ record's 'contained' / 'boundary'"}
+    pool = out["retrieval_pool_pre_dedup (corpora/corpus_flare23_kg.json, reference-derived)"]
+    out["summary"] = (f"retrieval pool: containment 'none' on {pool.get('containment=none', 0)} of {pool['tumor_bearing_organ_entries']} tumor-bearing organ entries, "
+                      f"sub-site 'unknown' on {pool.get('pancreas_subsite=unknown', 0)} of {sum(v for k, v in pool.items() if k.startswith('pancreas_subsite='))} pancreas entries; "
+                      f"predicted 576-case corpus: {out['reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)'].get('containment=boundary', 0)} 'boundary' / "
+                      f"{out['reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)'].get('containment=contained', 0)} 'contained' / "
+                      f"{out['reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)'].get('containment=none', 0)} 'none' on "
+                      f"{out['reasoning_suite_predicted (corpora/corpus_predicted_flare23.json)']['tumor_bearing_organ_entries']} tumor-bearing entries")
+    return out
 
 
 def fmt_p(p):
