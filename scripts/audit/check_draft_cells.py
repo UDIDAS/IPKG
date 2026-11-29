@@ -746,6 +746,34 @@ def table_e5():
     return out
 
 
+# ---------------------------------------------------------------- CMPB revision tables (checked once their caption is in a draft)
+SCAN_IDENTITY = "results/retrieval/scan_identity/scan_identity_2026-11-28.json"
+OPTIONAL["Table M.1"] = "scan-identity retrieval, CMPB revision item 1; checked once the table carries this caption name"
+
+
+@table("Table M.1")
+def table_m1():
+    """Scan-identity retrieval on the pre-de-duplication pool: per candidate set and configuration, twin rank median
+    [IQR], tie width median [IQR], MRR (tie-midpoint), recall@10 (tie-midpoint), dMRR vs (ii) [95% CI], Holm p (F6)."""
+    src = SCAN_IDENTITY
+    d = J(src)
+    out = []
+    for cs in ("full_pool", "flare23_only"):
+        for cfg, r in d["candidate_sets"][cs].items():
+            g = lambda v: f"{v:g}"                    # 121 or 125.5, as the rows file prints them
+            cells = [g(r["rank_median"]), g(r["rank_IQR"][0]), g(r["rank_IQR"][1]),
+                     g(r["tie_width_median"]), g(r["tie_width_IQR"][0]), g(r["tie_width_IQR"][1]),
+                     f(r["MRR"]), f(r["MRR_tie_midpoint"]), f(r["recall@10"]), f(r["recall@10_tie_midpoint"])]
+            c = d["contrasts_vs_ii"].get(f"{cs} {cfg}")
+            if c:
+                m = c["dMRR"]
+                cells += [s(m["delta"]), s(m["ci95"][0]), s(m["ci95"][1]), P(m["p_holm_F6"])]
+            out.append((f"{cs} {cfg}", cells, src))
+    out.append(("n queries", [thou(d["pool"]["n_queries_scored"])], src))
+    out.append(("pool", [thou(d["pool"]["n_flare23_records_pre_dedup"])], src))
+    return out
+
+
 # ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()

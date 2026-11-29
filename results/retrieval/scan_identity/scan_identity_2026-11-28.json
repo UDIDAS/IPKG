@@ -1,0 +1,9075 @@
+{
+ "note": "Scan-identity retrieval (CMPB revision, study lead's item 1, 2026-11-27).\n\nA relevance standard that does not depend on the ranker's own axes: on the pool BEFORE de-duplication\n(113 single-organ queries + the 1,312 FLARE23 KG records of corpora/corpus_flare23_kg.json), every query that\nhas a FLARE23 twin (the same scan re-shared; 112 of 113, results/audit/flare23_twin_census_complete_2026-10-03.json)\nis run with that twin as the ONLY relevant candidate.  Reported per configuration (ii), (iii), (iii'), (iv):\n\n  rank        1-based rank of the twin under the pipeline's ranking (stable sort on -score over the Table 5\n              candidate order, i.e. exactly the order the published tables use);\n  best/worst  the rank range the twin can take inside its tie: best = 1 + #(score > twin), worst = #(score >= twin);\n  tie width   #(candidates whose score equals the twin's score), the twin included;\n  MRR         mean reciprocal rank;  recall@10  fraction of queries whose twin is in the top 10.\n  MRR / recall@10 are also given at the tie midpoint (rank = best + (width - 1) / 2), the expectation under a\n  random tie-break, so the reader sees how much of the stable-sort number is tie order.\n\nTwo candidate sets: the full pre-dedup pool (1,424 candidates, the query itself excluded) and the FLARE23 records\nonly (1,312).  Two queries have two twins (case_00175, pancreas_107: both re-shares are in the corpus); the better\nranked twin is scored and the fact is recorded.  case_00146 has no twin and is not scored.\n\nScoring code is the shipped scorer (retrieval_core_local.similarity) under the Table 5 universe; nothing in the\nexisting tables is recomputed.  Stats as in the final rows: contrasts vs (ii) on per-query reciprocal rank\n(stable), paired query-level bootstrap 95% CI (B = 5,000), two-sided sign-flip permutation p (B = 20,000,\np = (k + 1) / (B + 1)), seed 20261003, Holm step-down once over the family of six contrasts\n(three comparators x two candidate sets).  recall@10 contrasts are reported raw.\n\n-> results/retrieval/scan_identity/scan_identity_<date>.json, scan_identity_rows_<date>.tex\n",
+ "date": "2026-11-28",
+ "seed": 20261003,
+ "B_boot": 5000,
+ "B_perm": 20000,
+ "pool": {
+  "n_queries_scored": 112,
+  "query_without_twin": [
+   "case_00146"
+  ],
+  "queries_with_two_twins": {
+   "case_00175": [
+    "flare23_FLARE23_0939",
+    "flare23_FLARE23_2196"
+   ],
+   "pancreas_107": [
+    "flare23_FLARE23_0819",
+    "flare23_FLARE23_1774"
+   ]
+  },
+  "n_flare23_records_pre_dedup": 1312,
+  "n_full_pool": 1425,
+  "by_dataset": {
+   "kits": 35,
+   "lits": 21,
+   "msd": 56
+  }
+ },
+ "candidate_sets": {
+  "full_pool": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 112,
+    "MRR": 0.014,
+    "recall@10": 0.0,
+    "MRR_tie_midpoint": 0.013,
+    "recall@10_tie_midpoint": 0.009,
+    "rank_median": 121.0,
+    "rank_IQR": [
+     60.0,
+     156.0
+    ],
+    "rank_min": 12.0,
+    "rank_max": 1299.0,
+    "rank_eq_1": 0,
+    "tie_width_median": 125.5,
+    "tie_width_IQR": [
+     111.0,
+     163.0
+    ],
+    "tie_width_max": 1259.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 112,
+    "MRR": 0.011,
+    "recall@10": 0.0,
+    "MRR_tie_midpoint": 0.01,
+    "recall@10_tie_midpoint": 0.0,
+    "rank_median": 124.5,
+    "rank_IQR": [
+     64.0,
+     165.0
+    ],
+    "rank_min": 16.0,
+    "rank_max": 1376.0,
+    "rank_eq_1": 0,
+    "tie_width_median": 123.5,
+    "tie_width_IQR": [
+     109.0,
+     163.0
+    ],
+    "tie_width_max": 1352.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 112,
+    "MRR": 0.024,
+    "recall@10": 0.045,
+    "MRR_tie_midpoint": 0.018,
+    "recall@10_tie_midpoint": 0.018,
+    "rank_median": 96.5,
+    "rank_IQR": [
+     37.0,
+     133.0
+    ],
+    "rank_min": 4.0,
+    "rank_max": 1250.0,
+    "rank_eq_1": 0,
+    "tie_width_median": 121.5,
+    "tie_width_IQR": [
+     109.0,
+     163.0
+    ],
+    "tie_width_max": 771.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iv)": {
+    "label": "Predicted, organ-agnostic baseline",
+    "n_queries": 112,
+    "MRR": 0.003,
+    "recall@10": 0.0,
+    "MRR_tie_midpoint": 0.003,
+    "recall@10_tie_midpoint": 0.0,
+    "rank_median": 498.0,
+    "rank_IQR": [
+     263.0,
+     1007.0
+    ],
+    "rank_min": 40.0,
+    "rank_max": 1391.0,
+    "rank_eq_1": 0,
+    "tie_width_median": 1158.0,
+    "tie_width_IQR": [
+     145.0,
+     1165.0
+    ],
+    "tie_width_max": 1244.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   }
+  },
+  "flare23_only": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 112,
+    "MRR": 0.048,
+    "recall@10": 0.107,
+    "MRR_tie_midpoint": 0.021,
+    "recall@10_tie_midpoint": 0.036,
+    "rank_median": 86.0,
+    "rank_IQR": [
+     31.0,
+     124.0
+    ],
+    "rank_min": 1.0,
+    "rank_max": 1264.0,
+    "rank_eq_1": 1,
+    "tie_width_median": 123.5,
+    "tie_width_IQR": [
+     109.0,
+     163.0
+    ],
+    "tie_width_max": 1258.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 112,
+    "MRR": 0.046,
+    "recall@10": 0.107,
+    "MRR_tie_midpoint": 0.021,
+    "recall@10_tie_midpoint": 0.036,
+    "rank_median": 86.5,
+    "rank_IQR": [
+     32.0,
+     124.0
+    ],
+    "rank_min": 1.0,
+    "rank_max": 1264.0,
+    "rank_eq_1": 1,
+    "tie_width_median": 123.5,
+    "tie_width_IQR": [
+     109.0,
+     163.0
+    ],
+    "tie_width_max": 1259.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 112,
+    "MRR": 0.048,
+    "recall@10": 0.107,
+    "MRR_tie_midpoint": 0.021,
+    "recall@10_tie_midpoint": 0.036,
+    "rank_median": 86.0,
+    "rank_IQR": [
+     31.0,
+     124.0
+    ],
+    "rank_min": 1.0,
+    "rank_max": 1217.0,
+    "rank_eq_1": 1,
+    "tie_width_median": 121.5,
+    "tie_width_IQR": [
+     109.0,
+     163.0
+    ],
+    "tie_width_max": 771.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   },
+   "(iv)": {
+    "label": "Predicted, organ-agnostic baseline",
+    "n_queries": 112,
+    "MRR": 0.01,
+    "recall@10": 0.018,
+    "MRR_tie_midpoint": 0.005,
+    "recall@10_tie_midpoint": 0.0,
+    "rank_median": 386.0,
+    "rank_IQR": [
+     152.0,
+     895.0
+    ],
+    "rank_min": 4.0,
+    "rank_max": 1279.0,
+    "rank_eq_1": 0,
+    "tie_width_median": 1153.0,
+    "tie_width_IQR": [
+     128.0,
+     1156.0
+    ],
+    "tie_width_max": 1236.0,
+    "tie_width_eq_1": 0,
+    "n_twin_unranked": 0
+   }
+  }
+ },
+ "contrasts_vs_ii": {
+  "full_pool (iii)": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": -0.002,
+    "ci95": [
+     -0.003,
+     -0.001
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_F6": 0.0003
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 1.0
+   }
+  },
+  "full_pool (iii')": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": 0.011,
+    "ci95": [
+     0.007,
+     0.015
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_F6": 0.0003
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": 0.045,
+    "ci95": [
+     0.009,
+     0.089
+    ],
+    "p_raw": 0.0648467576621169
+   }
+  },
+  "full_pool (iv)": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": -0.011,
+    "ci95": [
+     -0.013,
+     -0.008
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_F6": 0.0003
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 1.0
+   }
+  },
+  "flare23_only (iii)": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": -0.001,
+    "ci95": [
+     -0.003,
+     -0.0
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_F6": 0.0003
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 1.0
+   }
+  },
+  "flare23_only (iii')": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 0.004549772511374431,
+    "p_holm_F6": 0.00455
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 1.0
+   }
+  },
+  "flare23_only (iv)": {
+   "dMRR": {
+    "n_common": 112,
+    "delta": -0.038,
+    "ci95": [
+     -0.061,
+     -0.021
+    ],
+    "p_raw": 4.999750012499375e-05,
+    "p_holm_F6": 0.0003
+   },
+   "dRecall@10_raw": {
+    "n_common": 112,
+    "delta": -0.089,
+    "ci95": [
+     -0.152,
+     -0.045
+    ],
+    "p_raw": 0.00199990000499975
+   }
+  }
+ },
+ "per_query": {
+  "full_pool (ii)": {
+   "case_00006": {
+    "rank": 165,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.333333
+   },
+   "case_00008": {
+    "rank": 156,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.333333
+   },
+   "case_00017": {
+    "rank": 122,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.333333
+   },
+   "case_00018": {
+    "rank": 146,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.333333
+   },
+   "case_00021": {
+    "rank": 150,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.333333
+   },
+   "case_00024": {
+    "rank": 151,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.333333
+   },
+   "case_00030": {
+    "rank": 223,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.333333
+   },
+   "case_00035": {
+    "rank": 1299,
+    "best": 191,
+    "worst": 1347,
+    "tie_width": 1157,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 106,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.333333
+   },
+   "case_00042": {
+    "rank": 177,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.333333
+   },
+   "case_00043": {
+    "rank": 51,
+    "best": 12,
+    "worst": 82,
+    "tie_width": 71,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.666667
+   },
+   "case_00057": {
+    "rank": 146,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.333333
+   },
+   "case_00060": {
+    "rank": 164,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.333333
+   },
+   "case_00067": {
+    "rank": 125,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.333333
+   },
+   "case_00075": {
+    "rank": 108,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.333333
+   },
+   "case_00079": {
+    "rank": 48,
+    "best": 11,
+    "worst": 109,
+    "tie_width": 99,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.666667
+   },
+   "case_00083": {
+    "rank": 145,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.333333
+   },
+   "case_00086": {
+    "rank": 151,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.333333
+   },
+   "case_00087": {
+    "rank": 138,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.333333
+   },
+   "case_00090": {
+    "rank": 37,
+    "best": 11,
+    "worst": 109,
+    "tie_width": 99,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.666667
+   },
+   "case_00092": {
+    "rank": 542,
+    "best": 230,
+    "worst": 1347,
+    "tie_width": 1118,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 38,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.666667
+   },
+   "case_00103": {
+    "rank": 124,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.333333
+   },
+   "case_00105": {
+    "rank": 256,
+    "best": 194,
+    "worst": 1347,
+    "tie_width": 1154,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 14,
+    "best": 1,
+    "worst": 38,
+    "tie_width": 38,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.666667
+   },
+   "case_00124": {
+    "rank": 149,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.333333
+   },
+   "case_00128": {
+    "rank": 241,
+    "best": 191,
+    "worst": 1347,
+    "tie_width": 1157,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 89,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.333333
+   },
+   "case_00149": {
+    "rank": 189,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.333333
+   },
+   "case_00152": {
+    "rank": 66,
+    "best": 62,
+    "worst": 190,
+    "tie_width": 129,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.333333
+   },
+   "case_00154": {
+    "rank": 78,
+    "best": 12,
+    "worst": 82,
+    "tie_width": 71,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.666667
+   },
+   "case_00160": {
+    "rank": 120,
+    "best": 110,
+    "worst": 229,
+    "tie_width": 120,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.333333
+   },
+   "case_00162": {
+    "rank": 155,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.333333
+   },
+   "case_00165": {
+    "rank": 1150,
+    "best": 1111,
+    "worst": 1312,
+    "tie_width": 202,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.333333
+   },
+   "case_00175": {
+    "rank": 193,
+    "best": 83,
+    "worst": 193,
+    "tie_width": 111,
+    "n_ranked": 1347,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.333333
+   },
+   "volume-101": {
+    "rank": 60,
+    "best": 5,
+    "worst": 67,
+    "tie_width": 63,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.666667
+   },
+   "volume-11": {
+    "rank": 50,
+    "best": 34,
+    "worst": 118,
+    "tie_width": 85,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.333333
+   },
+   "volume-110": {
+    "rank": 47,
+    "best": 5,
+    "worst": 67,
+    "tie_width": 63,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.666667
+   },
+   "volume-113": {
+    "rank": 115,
+    "best": 34,
+    "worst": 118,
+    "tie_width": 85,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.333333
+   },
+   "volume-116": {
+    "rank": 73,
+    "best": 58,
+    "worst": 115,
+    "tie_width": 58,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.333333
+   },
+   "volume-19": {
+    "rank": 30,
+    "best": 7,
+    "worst": 33,
+    "tie_width": 27,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.666667
+   },
+   "volume-21": {
+    "rank": 42,
+    "best": 34,
+    "worst": 118,
+    "tie_width": 85,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.333333
+   },
+   "volume-24": {
+    "rank": 23,
+    "best": 4,
+    "worst": 26,
+    "tie_width": 23,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.666667
+   },
+   "volume-37": {
+    "rank": 16,
+    "best": 7,
+    "worst": 33,
+    "tie_width": 27,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.666667
+   },
+   "volume-43": {
+    "rank": 69,
+    "best": 27,
+    "worst": 72,
+    "tie_width": 46,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.333333
+   },
+   "volume-44": {
+    "rank": 56,
+    "best": 5,
+    "worst": 67,
+    "tie_width": 63,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.666667
+   },
+   "volume-49": {
+    "rank": 47,
+    "best": 38,
+    "worst": 131,
+    "tie_width": 94,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.333333
+   },
+   "volume-54": {
+    "rank": 12,
+    "best": 1,
+    "worst": 23,
+    "tie_width": 23,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.666667
+   },
+   "volume-68": {
+    "rank": 19,
+    "best": 4,
+    "worst": 26,
+    "tie_width": 23,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.666667
+   },
+   "volume-70": {
+    "rank": 40,
+    "best": 34,
+    "worst": 118,
+    "tie_width": 85,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.333333
+   },
+   "volume-75": {
+    "rank": 104,
+    "best": 73,
+    "worst": 1331,
+    "tie_width": 1259,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 36,
+    "best": 5,
+    "worst": 67,
+    "tie_width": 63,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.666667
+   },
+   "volume-80": {
+    "rank": 97,
+    "best": 34,
+    "worst": 118,
+    "tie_width": 85,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.333333
+   },
+   "volume-82": {
+    "rank": 15,
+    "best": 1,
+    "worst": 16,
+    "tie_width": 16,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.666667
+   },
+   "volume-93": {
+    "rank": 50,
+    "best": 5,
+    "worst": 67,
+    "tie_width": 63,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.666667
+   },
+   "volume-99": {
+    "rank": 34,
+    "best": 2,
+    "worst": 37,
+    "tie_width": 36,
+    "n_ranked": 1331,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.666667
+   },
+   "pancreas_015": {
+    "rank": 108,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.25
+   },
+   "pancreas_019": {
+    "rank": 131,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.5
+   },
+   "pancreas_041": {
+    "rank": 331,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.25
+   },
+   "pancreas_045": {
+    "rank": 47,
+    "best": 42,
+    "worst": 162,
+    "tie_width": 121,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.5
+   },
+   "pancreas_048": {
+    "rank": 223,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.25
+   },
+   "pancreas_049": {
+    "rank": 179,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.25
+   },
+   "pancreas_056": {
+    "rank": 64,
+    "best": 49,
+    "worst": 183,
+    "tie_width": 135,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.5
+   },
+   "pancreas_064": {
+    "rank": 98,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.25
+   },
+   "pancreas_078": {
+    "rank": 149,
+    "best": 21,
+    "worst": 159,
+    "tie_width": 139,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.5
+   },
+   "pancreas_083": {
+    "rank": 324,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.25
+   },
+   "pancreas_084": {
+    "rank": 1108,
+    "best": 1033,
+    "worst": 1313,
+    "tie_width": 281,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.25
+   },
+   "pancreas_096": {
+    "rank": 51,
+    "best": 40,
+    "worst": 71,
+    "tie_width": 32,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.5
+   },
+   "pancreas_101": {
+    "rank": 101,
+    "best": 42,
+    "worst": 162,
+    "tie_width": 121,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.5
+   },
+   "pancreas_107": {
+    "rank": 89,
+    "best": 49,
+    "worst": 184,
+    "tie_width": 136,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.5
+   },
+   "pancreas_110": {
+    "rank": 30,
+    "best": 21,
+    "worst": 159,
+    "tie_width": 139,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.5
+   },
+   "pancreas_119": {
+    "rank": 153,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.25
+   },
+   "pancreas_122": {
+    "rank": 200,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.25
+   },
+   "pancreas_125": {
+    "rank": 225,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.25
+   },
+   "pancreas_127": {
+    "rank": 117,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.25
+   },
+   "pancreas_137": {
+    "rank": 52,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.5
+   },
+   "pancreas_149": {
+    "rank": 183,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.25
+   },
+   "pancreas_157": {
+    "rank": 226,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.25
+   },
+   "pancreas_172": {
+    "rank": 132,
+    "best": 21,
+    "worst": 165,
+    "tie_width": 145,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.5
+   },
+   "pancreas_191": {
+    "rank": 181,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.25
+   },
+   "pancreas_200": {
+    "rank": 141,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.5
+   },
+   "pancreas_201": {
+    "rank": 276,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.25
+   },
+   "pancreas_210": {
+    "rank": 140,
+    "best": 21,
+    "worst": 165,
+    "tie_width": 145,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.5
+   },
+   "pancreas_218": {
+    "rank": 69,
+    "best": 21,
+    "worst": 170,
+    "tie_width": 150,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.5
+   },
+   "pancreas_226": {
+    "rank": 68,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.5
+   },
+   "pancreas_235": {
+    "rank": 101,
+    "best": 21,
+    "worst": 165,
+    "tie_width": 145,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.5
+   },
+   "pancreas_239": {
+    "rank": 135,
+    "best": 49,
+    "worst": 183,
+    "tie_width": 135,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.5
+   },
+   "pancreas_241": {
+    "rank": 114,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.25
+   },
+   "pancreas_242": {
+    "rank": 1159,
+    "best": 1033,
+    "worst": 1313,
+    "tie_width": 281,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.25
+   },
+   "pancreas_256": {
+    "rank": 203,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.25
+   },
+   "pancreas_258": {
+    "rank": 284,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.25
+   },
+   "pancreas_259": {
+    "rank": 74,
+    "best": 29,
+    "worst": 148,
+    "tie_width": 120,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.5
+   },
+   "pancreas_275": {
+    "rank": 147,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.25
+   },
+   "pancreas_285": {
+    "rank": 142,
+    "best": 49,
+    "worst": 183,
+    "tie_width": 135,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.5
+   },
+   "pancreas_289": {
+    "rank": 150,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.25
+   },
+   "pancreas_301": {
+    "rank": 132,
+    "best": 21,
+    "worst": 170,
+    "tie_width": 150,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.5
+   },
+   "pancreas_315": {
+    "rank": 145,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.5
+   },
+   "pancreas_327": {
+    "rank": 62,
+    "best": 49,
+    "worst": 183,
+    "tie_width": 135,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.5
+   },
+   "pancreas_330": {
+    "rank": 149,
+    "best": 80,
+    "worst": 331,
+    "tie_width": 252,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.25
+   },
+   "pancreas_336": {
+    "rank": 51,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.5
+   },
+   "pancreas_339": {
+    "rank": 53,
+    "best": 49,
+    "worst": 184,
+    "tie_width": 136,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.5
+   },
+   "pancreas_346": {
+    "rank": 1177,
+    "best": 1033,
+    "worst": 1313,
+    "tie_width": 281,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.25
+   },
+   "pancreas_348": {
+    "rank": 101,
+    "best": 21,
+    "worst": 159,
+    "tie_width": 139,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.5
+   },
+   "pancreas_356": {
+    "rank": 197,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.25
+   },
+   "pancreas_366": {
+    "rank": 176,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.25
+   },
+   "pancreas_369": {
+    "rank": 62,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.5
+   },
+   "pancreas_377": {
+    "rank": 44,
+    "best": 40,
+    "worst": 70,
+    "tie_width": 31,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.5
+   },
+   "pancreas_378": {
+    "rank": 74,
+    "best": 21,
+    "worst": 165,
+    "tie_width": 145,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.5
+   },
+   "pancreas_393": {
+    "rank": 112,
+    "best": 42,
+    "worst": 163,
+    "tie_width": 122,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.5
+   },
+   "pancreas_399": {
+    "rank": 154,
+    "best": 42,
+    "worst": 162,
+    "tie_width": 121,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.5
+   },
+   "pancreas_404": {
+    "rank": 145,
+    "best": 49,
+    "worst": 184,
+    "tie_width": 136,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.5
+   },
+   "pancreas_418": {
+    "rank": 47,
+    "best": 21,
+    "worst": 170,
+    "tie_width": 150,
+    "n_ranked": 1366,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.5
+   }
+  },
+  "full_pool (iii)": {
+   "case_00006": {
+    "rank": 165,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.083333
+   },
+   "case_00008": {
+    "rank": 156,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.083333
+   },
+   "case_00017": {
+    "rank": 122,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.083333
+   },
+   "case_00018": {
+    "rank": 146,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.083333
+   },
+   "case_00021": {
+    "rank": 150,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.083333
+   },
+   "case_00024": {
+    "rank": 151,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.083333
+   },
+   "case_00030": {
+    "rank": 223,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.083333
+   },
+   "case_00035": {
+    "rank": 1376,
+    "best": 191,
+    "worst": 1424,
+    "tie_width": 1234,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 106,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.083333
+   },
+   "case_00042": {
+    "rank": 177,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.083333
+   },
+   "case_00043": {
+    "rank": 53,
+    "best": 35,
+    "worst": 84,
+    "tie_width": 50,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.166667
+   },
+   "case_00057": {
+    "rank": 146,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.083333
+   },
+   "case_00060": {
+    "rank": 164,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.083333
+   },
+   "case_00067": {
+    "rank": 125,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.083333
+   },
+   "case_00075": {
+    "rank": 108,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.083333
+   },
+   "case_00079": {
+    "rank": 49,
+    "best": 35,
+    "worst": 110,
+    "tie_width": 76,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.166667
+   },
+   "case_00083": {
+    "rank": 145,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.083333
+   },
+   "case_00086": {
+    "rank": 151,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.083333
+   },
+   "case_00087": {
+    "rank": 138,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.083333
+   },
+   "case_00090": {
+    "rank": 38,
+    "best": 35,
+    "worst": 110,
+    "tie_width": 76,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.166667
+   },
+   "case_00092": {
+    "rank": 619,
+    "best": 230,
+    "worst": 1424,
+    "tie_width": 1195,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 60,
+    "best": 34,
+    "worst": 74,
+    "tie_width": 41,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.166667
+   },
+   "case_00103": {
+    "rank": 124,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.083333
+   },
+   "case_00105": {
+    "rank": 333,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 37,
+    "best": 34,
+    "worst": 61,
+    "tie_width": 28,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.166667
+   },
+   "case_00124": {
+    "rank": 149,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.083333
+   },
+   "case_00128": {
+    "rank": 318,
+    "best": 191,
+    "worst": 1424,
+    "tie_width": 1234,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 89,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.083333
+   },
+   "case_00149": {
+    "rank": 189,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.083333
+   },
+   "case_00152": {
+    "rank": 66,
+    "best": 63,
+    "worst": 190,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.083333
+   },
+   "case_00154": {
+    "rank": 80,
+    "best": 35,
+    "worst": 84,
+    "tie_width": 50,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.166667
+   },
+   "case_00160": {
+    "rank": 120,
+    "best": 111,
+    "worst": 229,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.083333
+   },
+   "case_00162": {
+    "rank": 155,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.083333
+   },
+   "case_00165": {
+    "rank": 1150,
+    "best": 1111,
+    "worst": 1312,
+    "tie_width": 202,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.083333
+   },
+   "case_00175": {
+    "rank": 193,
+    "best": 85,
+    "worst": 193,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.083333
+   },
+   "volume-101": {
+    "rank": 64,
+    "best": 21,
+    "worst": 71,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.166667
+   },
+   "volume-11": {
+    "rank": 51,
+    "best": 41,
+    "worst": 118,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.083333
+   },
+   "volume-110": {
+    "rank": 51,
+    "best": 21,
+    "worst": 71,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.166667
+   },
+   "volume-113": {
+    "rank": 115,
+    "best": 41,
+    "worst": 118,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.083333
+   },
+   "volume-116": {
+    "rank": 73,
+    "best": 69,
+    "worst": 115,
+    "tie_width": 47,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.083333
+   },
+   "volume-19": {
+    "rank": 36,
+    "best": 20,
+    "worst": 39,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.166667
+   },
+   "volume-21": {
+    "rank": 43,
+    "best": 41,
+    "worst": 118,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.083333
+   },
+   "volume-24": {
+    "rank": 35,
+    "best": 20,
+    "worst": 38,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.166667
+   },
+   "volume-37": {
+    "rank": 22,
+    "best": 20,
+    "worst": 39,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.166667
+   },
+   "volume-43": {
+    "rank": 69,
+    "best": 39,
+    "worst": 72,
+    "tie_width": 34,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.083333
+   },
+   "volume-44": {
+    "rank": 60,
+    "best": 21,
+    "worst": 71,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.166667
+   },
+   "volume-49": {
+    "rank": 48,
+    "best": 42,
+    "worst": 131,
+    "tie_width": 90,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.083333
+   },
+   "volume-54": {
+    "rank": 16,
+    "best": 9,
+    "worst": 27,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.166667
+   },
+   "volume-68": {
+    "rank": 31,
+    "best": 20,
+    "worst": 38,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.166667
+   },
+   "volume-70": {
+    "rank": 41,
+    "best": 41,
+    "worst": 118,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.083333
+   },
+   "volume-75": {
+    "rank": 196,
+    "best": 73,
+    "worst": 1424,
+    "tie_width": 1352,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 40,
+    "best": 21,
+    "worst": 71,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.166667
+   },
+   "volume-80": {
+    "rank": 97,
+    "best": 41,
+    "worst": 118,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.083333
+   },
+   "volume-82": {
+    "rank": 26,
+    "best": 21,
+    "worst": 27,
+    "tie_width": 7,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.166667
+   },
+   "volume-93": {
+    "rank": 54,
+    "best": 21,
+    "worst": 71,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.166667
+   },
+   "volume-99": {
+    "rank": 37,
+    "best": 21,
+    "worst": 40,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.166667
+   },
+   "pancreas_015": {
+    "rank": 109,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.0625
+   },
+   "pancreas_019": {
+    "rank": 139,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.125
+   },
+   "pancreas_041": {
+    "rank": 331,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.0625
+   },
+   "pancreas_045": {
+    "rank": 56,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.125
+   },
+   "pancreas_048": {
+    "rank": 224,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.0625
+   },
+   "pancreas_049": {
+    "rank": 180,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.0625
+   },
+   "pancreas_056": {
+    "rank": 67,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.125
+   },
+   "pancreas_064": {
+    "rank": 99,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.0625
+   },
+   "pancreas_078": {
+    "rank": 176,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.125
+   },
+   "pancreas_083": {
+    "rank": 324,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.0625
+   },
+   "pancreas_084": {
+    "rank": 1109,
+    "best": 1034,
+    "worst": 1313,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.0625
+   },
+   "pancreas_096": {
+    "rank": 59,
+    "best": 53,
+    "worst": 79,
+    "tie_width": 27,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.125
+   },
+   "pancreas_101": {
+    "rank": 110,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.125
+   },
+   "pancreas_107": {
+    "rank": 91,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.125
+   },
+   "pancreas_110": {
+    "rank": 57,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.125
+   },
+   "pancreas_119": {
+    "rank": 154,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.0625
+   },
+   "pancreas_122": {
+    "rank": 201,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.0625
+   },
+   "pancreas_125": {
+    "rank": 226,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.0625
+   },
+   "pancreas_127": {
+    "rank": 118,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.0625
+   },
+   "pancreas_137": {
+    "rank": 60,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.125
+   },
+   "pancreas_149": {
+    "rank": 184,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.0625
+   },
+   "pancreas_157": {
+    "rank": 226,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.0625
+   },
+   "pancreas_172": {
+    "rank": 153,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.125
+   },
+   "pancreas_191": {
+    "rank": 182,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.0625
+   },
+   "pancreas_200": {
+    "rank": 148,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.125
+   },
+   "pancreas_201": {
+    "rank": 276,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.0625
+   },
+   "pancreas_210": {
+    "rank": 161,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.125
+   },
+   "pancreas_218": {
+    "rank": 85,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.125
+   },
+   "pancreas_226": {
+    "rank": 76,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.125
+   },
+   "pancreas_235": {
+    "rank": 122,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.125
+   },
+   "pancreas_239": {
+    "rank": 138,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.125
+   },
+   "pancreas_241": {
+    "rank": 115,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.0625
+   },
+   "pancreas_242": {
+    "rank": 1160,
+    "best": 1034,
+    "worst": 1313,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.0625
+   },
+   "pancreas_256": {
+    "rank": 203,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.0625
+   },
+   "pancreas_258": {
+    "rank": 284,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.0625
+   },
+   "pancreas_259": {
+    "rank": 97,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.125
+   },
+   "pancreas_275": {
+    "rank": 148,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.0625
+   },
+   "pancreas_285": {
+    "rank": 145,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.125
+   },
+   "pancreas_289": {
+    "rank": 151,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.0625
+   },
+   "pancreas_301": {
+    "rank": 148,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.125
+   },
+   "pancreas_315": {
+    "rank": 152,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.125
+   },
+   "pancreas_327": {
+    "rank": 65,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.125
+   },
+   "pancreas_330": {
+    "rank": 150,
+    "best": 81,
+    "worst": 331,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.0625
+   },
+   "pancreas_336": {
+    "rank": 59,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.125
+   },
+   "pancreas_339": {
+    "rank": 55,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.125
+   },
+   "pancreas_346": {
+    "rank": 1178,
+    "best": 1034,
+    "worst": 1313,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.0625
+   },
+   "pancreas_348": {
+    "rank": 128,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.125
+   },
+   "pancreas_356": {
+    "rank": 197,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.0625
+   },
+   "pancreas_366": {
+    "rank": 176,
+    "best": 171,
+    "worst": 333,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.0625
+   },
+   "pancreas_369": {
+    "rank": 70,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.125
+   },
+   "pancreas_377": {
+    "rank": 53,
+    "best": 53,
+    "worst": 79,
+    "tie_width": 27,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.125
+   },
+   "pancreas_378": {
+    "rank": 95,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.125
+   },
+   "pancreas_393": {
+    "rank": 120,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.125
+   },
+   "pancreas_399": {
+    "rank": 162,
+    "best": 54,
+    "worst": 170,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.125
+   },
+   "pancreas_404": {
+    "rank": 147,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.125
+   },
+   "pancreas_418": {
+    "rank": 63,
+    "best": 53,
+    "worst": 186,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.125
+   }
+  },
+  "full_pool (iii')": {
+   "case_00006": {
+    "rank": 140,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.770833
+   },
+   "case_00008": {
+    "rank": 132,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.770833
+   },
+   "case_00017": {
+    "rank": 97,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.770833
+   },
+   "case_00018": {
+    "rank": 123,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.770833
+   },
+   "case_00021": {
+    "rank": 127,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.770833
+   },
+   "case_00024": {
+    "rank": 127,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.770833
+   },
+   "case_00030": {
+    "rank": 199,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.770833
+   },
+   "case_00035": {
+    "rank": 878,
+    "best": 166,
+    "worst": 911,
+    "tie_width": 746,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.6875
+   },
+   "case_00039": {
+    "rank": 81,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.770833
+   },
+   "case_00042": {
+    "rank": 153,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.770833
+   },
+   "case_00043": {
+    "rank": 30,
+    "best": 12,
+    "worst": 61,
+    "tie_width": 50,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.854167
+   },
+   "case_00057": {
+    "rank": 122,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.770833
+   },
+   "case_00060": {
+    "rank": 141,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.770833
+   },
+   "case_00067": {
+    "rank": 101,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.770833
+   },
+   "case_00075": {
+    "rank": 83,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.770833
+   },
+   "case_00079": {
+    "rank": 25,
+    "best": 11,
+    "worst": 86,
+    "tie_width": 76,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.854167
+   },
+   "case_00083": {
+    "rank": 120,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.770833
+   },
+   "case_00086": {
+    "rank": 128,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.770833
+   },
+   "case_00087": {
+    "rank": 115,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.770833
+   },
+   "case_00090": {
+    "rank": 14,
+    "best": 11,
+    "worst": 86,
+    "tie_width": 76,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.854167
+   },
+   "case_00092": {
+    "rank": 1250,
+    "best": 1219,
+    "worst": 1342,
+    "tie_width": 124,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.520833
+   },
+   "case_00095": {
+    "rank": 27,
+    "best": 1,
+    "worst": 41,
+    "tie_width": 41,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.854167
+   },
+   "case_00103": {
+    "rank": 101,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.770833
+   },
+   "case_00105": {
+    "rank": 212,
+    "best": 171,
+    "worst": 913,
+    "tie_width": 743,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.6875
+   },
+   "case_00120": {
+    "rank": 4,
+    "best": 1,
+    "worst": 28,
+    "tie_width": 28,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.854167
+   },
+   "case_00124": {
+    "rank": 124,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.770833
+   },
+   "case_00128": {
+    "rank": 200,
+    "best": 166,
+    "worst": 911,
+    "tie_width": 746,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.6875
+   },
+   "case_00148": {
+    "rank": 64,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.770833
+   },
+   "case_00149": {
+    "rank": 165,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.770833
+   },
+   "case_00152": {
+    "rank": 41,
+    "best": 38,
+    "worst": 165,
+    "tie_width": 128,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.770833
+   },
+   "case_00154": {
+    "rank": 57,
+    "best": 12,
+    "worst": 61,
+    "tie_width": 50,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.854167
+   },
+   "case_00160": {
+    "rank": 96,
+    "best": 87,
+    "worst": 205,
+    "tie_width": 119,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.770833
+   },
+   "case_00162": {
+    "rank": 132,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.770833
+   },
+   "case_00165": {
+    "rank": 1051,
+    "best": 988,
+    "worst": 1313,
+    "tie_width": 326,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.770833
+   },
+   "case_00175": {
+    "rank": 170,
+    "best": 62,
+    "worst": 170,
+    "tie_width": 109,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.770833
+   },
+   "volume-101": {
+    "rank": 48,
+    "best": 5,
+    "worst": 55,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.854167
+   },
+   "volume-11": {
+    "rank": 37,
+    "best": 27,
+    "worst": 104,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.770833
+   },
+   "volume-110": {
+    "rank": 35,
+    "best": 5,
+    "worst": 55,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.854167
+   },
+   "volume-113": {
+    "rank": 101,
+    "best": 27,
+    "worst": 104,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.770833
+   },
+   "volume-116": {
+    "rank": 57,
+    "best": 53,
+    "worst": 99,
+    "tie_width": 47,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.770833
+   },
+   "volume-19": {
+    "rank": 23,
+    "best": 7,
+    "worst": 26,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.854167
+   },
+   "volume-21": {
+    "rank": 29,
+    "best": 27,
+    "worst": 104,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.770833
+   },
+   "volume-24": {
+    "rank": 19,
+    "best": 4,
+    "worst": 22,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.854167
+   },
+   "volume-37": {
+    "rank": 9,
+    "best": 7,
+    "worst": 26,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.854167
+   },
+   "volume-43": {
+    "rank": 53,
+    "best": 23,
+    "worst": 56,
+    "tie_width": 34,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.770833
+   },
+   "volume-44": {
+    "rank": 44,
+    "best": 5,
+    "worst": 55,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.854167
+   },
+   "volume-49": {
+    "rank": 28,
+    "best": 22,
+    "worst": 111,
+    "tie_width": 90,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.770833
+   },
+   "volume-54": {
+    "rank": 8,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.854167
+   },
+   "volume-68": {
+    "rank": 15,
+    "best": 4,
+    "worst": 22,
+    "tie_width": 19,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.854167
+   },
+   "volume-70": {
+    "rank": 27,
+    "best": 27,
+    "worst": 104,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.770833
+   },
+   "volume-75": {
+    "rank": 79,
+    "best": 57,
+    "worst": 827,
+    "tie_width": 771,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.6875
+   },
+   "volume-76": {
+    "rank": 24,
+    "best": 5,
+    "worst": 55,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.854167
+   },
+   "volume-80": {
+    "rank": 83,
+    "best": 27,
+    "worst": 104,
+    "tie_width": 78,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.770833
+   },
+   "volume-82": {
+    "rank": 6,
+    "best": 1,
+    "worst": 7,
+    "tie_width": 7,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.854167
+   },
+   "volume-93": {
+    "rank": 38,
+    "best": 5,
+    "worst": 55,
+    "tie_width": 51,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.854167
+   },
+   "volume-99": {
+    "rank": 18,
+    "best": 2,
+    "worst": 21,
+    "tie_width": 20,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.854167
+   },
+   "pancreas_015": {
+    "rank": 72,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.8125
+   },
+   "pancreas_019": {
+    "rank": 100,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.875
+   },
+   "pancreas_041": {
+    "rank": 281,
+    "best": 121,
+    "worst": 283,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.8125
+   },
+   "pancreas_045": {
+    "rank": 17,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.875
+   },
+   "pancreas_048": {
+    "rank": 187,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.8125
+   },
+   "pancreas_049": {
+    "rank": 143,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.8125
+   },
+   "pancreas_056": {
+    "rank": 21,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.875
+   },
+   "pancreas_064": {
+    "rank": 62,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.8125
+   },
+   "pancreas_078": {
+    "rank": 133,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.875
+   },
+   "pancreas_083": {
+    "rank": 287,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.8125
+   },
+   "pancreas_084": {
+    "rank": 783,
+    "best": 708,
+    "worst": 987,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.8125
+   },
+   "pancreas_096": {
+    "rank": 23,
+    "best": 17,
+    "worst": 43,
+    "tie_width": 27,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.875
+   },
+   "pancreas_101": {
+    "rank": 71,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.875
+   },
+   "pancreas_107": {
+    "rank": 45,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.875
+   },
+   "pancreas_110": {
+    "rank": 14,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.875
+   },
+   "pancreas_119": {
+    "rank": 117,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.8125
+   },
+   "pancreas_122": {
+    "rank": 164,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.8125
+   },
+   "pancreas_125": {
+    "rank": 189,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.8125
+   },
+   "pancreas_127": {
+    "rank": 81,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.8125
+   },
+   "pancreas_137": {
+    "rank": 21,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.875
+   },
+   "pancreas_149": {
+    "rank": 147,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.8125
+   },
+   "pancreas_157": {
+    "rank": 188,
+    "best": 133,
+    "worst": 295,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.8125
+   },
+   "pancreas_172": {
+    "rank": 110,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.875
+   },
+   "pancreas_191": {
+    "rank": 145,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.8125
+   },
+   "pancreas_200": {
+    "rank": 109,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.875
+   },
+   "pancreas_201": {
+    "rank": 223,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.8125
+   },
+   "pancreas_210": {
+    "rank": 118,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.875
+   },
+   "pancreas_218": {
+    "rank": 42,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.875
+   },
+   "pancreas_226": {
+    "rank": 37,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.875
+   },
+   "pancreas_235": {
+    "rank": 79,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.875
+   },
+   "pancreas_239": {
+    "rank": 92,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.875
+   },
+   "pancreas_241": {
+    "rank": 78,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.8125
+   },
+   "pancreas_242": {
+    "rank": 834,
+    "best": 708,
+    "worst": 987,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.8125
+   },
+   "pancreas_256": {
+    "rank": 165,
+    "best": 133,
+    "worst": 295,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.8125
+   },
+   "pancreas_258": {
+    "rank": 234,
+    "best": 121,
+    "worst": 283,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.8125
+   },
+   "pancreas_259": {
+    "rank": 46,
+    "best": 3,
+    "worst": 119,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.875
+   },
+   "pancreas_275": {
+    "rank": 111,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.8125
+   },
+   "pancreas_285": {
+    "rank": 99,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.875
+   },
+   "pancreas_289": {
+    "rank": 114,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.8125
+   },
+   "pancreas_301": {
+    "rank": 105,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.875
+   },
+   "pancreas_315": {
+    "rank": 113,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.875
+   },
+   "pancreas_327": {
+    "rank": 19,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.875
+   },
+   "pancreas_330": {
+    "rank": 113,
+    "best": 44,
+    "worst": 294,
+    "tie_width": 251,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.8125
+   },
+   "pancreas_336": {
+    "rank": 20,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.875
+   },
+   "pancreas_339": {
+    "rank": 9,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.875
+   },
+   "pancreas_346": {
+    "rank": 852,
+    "best": 708,
+    "worst": 987,
+    "tie_width": 280,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.8125
+   },
+   "pancreas_348": {
+    "rank": 85,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.875
+   },
+   "pancreas_356": {
+    "rank": 159,
+    "best": 133,
+    "worst": 295,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.8125
+   },
+   "pancreas_366": {
+    "rank": 138,
+    "best": 133,
+    "worst": 295,
+    "tie_width": 163,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.8125
+   },
+   "pancreas_369": {
+    "rank": 31,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.875
+   },
+   "pancreas_377": {
+    "rank": 17,
+    "best": 17,
+    "worst": 43,
+    "tie_width": 27,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.875
+   },
+   "pancreas_378": {
+    "rank": 52,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.875
+   },
+   "pancreas_393": {
+    "rank": 81,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.875
+   },
+   "pancreas_399": {
+    "rank": 123,
+    "best": 15,
+    "worst": 131,
+    "tie_width": 117,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.875
+   },
+   "pancreas_404": {
+    "rank": 101,
+    "best": 7,
+    "worst": 140,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.875
+   },
+   "pancreas_418": {
+    "rank": 20,
+    "best": 10,
+    "worst": 143,
+    "tie_width": 134,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.875
+   }
+  },
+  "full_pool (iv)": {
+   "case_00006": {
+    "rank": 238,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.333333
+   },
+   "case_00008": {
+    "rank": 230,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.333333
+   },
+   "case_00017": {
+    "rank": 195,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.333333
+   },
+   "case_00018": {
+    "rank": 219,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.333333
+   },
+   "case_00021": {
+    "rank": 223,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.333333
+   },
+   "case_00024": {
+    "rank": 225,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.333333
+   },
+   "case_00030": {
+    "rank": 297,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.333333
+   },
+   "case_00035": {
+    "rank": 1376,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 179,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.333333
+   },
+   "case_00042": {
+    "rank": 251,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.333333
+   },
+   "case_00043": {
+    "rank": 105,
+    "best": 27,
+    "worst": 136,
+    "tie_width": 110,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.666667
+   },
+   "case_00057": {
+    "rank": 220,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.333333
+   },
+   "case_00060": {
+    "rank": 237,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.333333
+   },
+   "case_00067": {
+    "rank": 199,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.333333
+   },
+   "case_00075": {
+    "rank": 181,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.333333
+   },
+   "case_00079": {
+    "rank": 98,
+    "best": 29,
+    "worst": 159,
+    "tie_width": 131,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.666667
+   },
+   "case_00083": {
+    "rank": 218,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.333333
+   },
+   "case_00086": {
+    "rank": 224,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.333333
+   },
+   "case_00087": {
+    "rank": 211,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.333333
+   },
+   "case_00090": {
+    "rank": 87,
+    "best": 29,
+    "worst": 159,
+    "tie_width": 131,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.666667
+   },
+   "case_00092": {
+    "rank": 619,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 71,
+    "best": 6,
+    "worst": 85,
+    "tie_width": 80,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.666667
+   },
+   "case_00103": {
+    "rank": 197,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.333333
+   },
+   "case_00105": {
+    "rank": 333,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 40,
+    "best": 12,
+    "worst": 64,
+    "tie_width": 53,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.666667
+   },
+   "case_00124": {
+    "rank": 222,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.333333
+   },
+   "case_00128": {
+    "rank": 318,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 162,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.333333
+   },
+   "case_00149": {
+    "rank": 263,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.333333
+   },
+   "case_00152": {
+    "rank": 139,
+    "best": 119,
+    "worst": 263,
+    "tie_width": 145,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.333333
+   },
+   "case_00154": {
+    "rank": 132,
+    "best": 27,
+    "worst": 136,
+    "tie_width": 110,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.666667
+   },
+   "case_00160": {
+    "rank": 194,
+    "best": 160,
+    "worst": 303,
+    "tie_width": 144,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.333333
+   },
+   "case_00162": {
+    "rank": 228,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.333333
+   },
+   "case_00165": {
+    "rank": 1153,
+    "best": 1114,
+    "worst": 1315,
+    "tie_width": 202,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.333333
+   },
+   "case_00175": {
+    "rank": 266,
+    "best": 137,
+    "worst": 266,
+    "tie_width": 130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.333333
+   },
+   "volume-101": {
+    "rank": 1367,
+    "best": 218,
+    "worst": 1424,
+    "tie_width": 1207,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.0
+   },
+   "volume-11": {
+    "rank": 439,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.0
+   },
+   "volume-110": {
+    "rank": 1049,
+    "best": 218,
+    "worst": 1424,
+    "tie_width": 1207,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.0
+   },
+   "volume-113": {
+    "rank": 1391,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.0
+   },
+   "volume-116": {
+    "rank": 295,
+    "best": 185,
+    "worst": 1424,
+    "tie_width": 1240,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.0
+   },
+   "volume-19": {
+    "rank": 1182,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.0
+   },
+   "volume-21": {
+    "rank": 277,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.0
+   },
+   "volume-24": {
+    "rank": 1194,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.0
+   },
+   "volume-37": {
+    "rank": 276,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.0
+   },
+   "volume-43": {
+    "rank": 1269,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.0
+   },
+   "volume-44": {
+    "rank": 1287,
+    "best": 218,
+    "worst": 1424,
+    "tie_width": 1207,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.0
+   },
+   "volume-49": {
+    "rank": 264,
+    "best": 181,
+    "worst": 1424,
+    "tie_width": 1244,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.0
+   },
+   "volume-54": {
+    "rank": 741,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.0
+   },
+   "volume-68": {
+    "rank": 1007,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.0
+   },
+   "volume-70": {
+    "rank": 230,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.0
+   },
+   "volume-75": {
+    "rank": 296,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 778,
+    "best": 218,
+    "worst": 1424,
+    "tie_width": 1207,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.0
+   },
+   "volume-80": {
+    "rank": 1085,
+    "best": 194,
+    "worst": 1424,
+    "tie_width": 1231,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.0
+   },
+   "volume-82": {
+    "rank": 1233,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.0
+   },
+   "volume-93": {
+    "rank": 1072,
+    "best": 218,
+    "worst": 1424,
+    "tie_width": 1207,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.0
+   },
+   "volume-99": {
+    "rank": 1025,
+    "best": 181,
+    "worst": 1424,
+    "tie_width": 1244,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.0
+   },
+   "pancreas_015": {
+    "rank": 458,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.0
+   },
+   "pancreas_019": {
+    "rank": 1115,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.0
+   },
+   "pancreas_041": {
+    "rank": 1382,
+    "best": 260,
+    "worst": 1424,
+    "tie_width": 1165,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.0
+   },
+   "pancreas_045": {
+    "rank": 292,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.0
+   },
+   "pancreas_048": {
+    "rank": 960,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.0
+   },
+   "pancreas_049": {
+    "rank": 780,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.0
+   },
+   "pancreas_056": {
+    "rank": 459,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.0
+   },
+   "pancreas_064": {
+    "rank": 407,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.0
+   },
+   "pancreas_078": {
+    "rank": 1326,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.0
+   },
+   "pancreas_083": {
+    "rank": 1380,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.0
+   },
+   "pancreas_084": {
+    "rank": 300,
+    "best": 1,
+    "worst": 1113,
+    "tie_width": 1113,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 1.0
+   },
+   "pancreas_096": {
+    "rank": 625,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.0
+   },
+   "pancreas_101": {
+    "rank": 797,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.0
+   },
+   "pancreas_107": {
+    "rank": 692,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.0
+   },
+   "pancreas_110": {
+    "rank": 317,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.0
+   },
+   "pancreas_119": {
+    "rank": 643,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.0
+   },
+   "pancreas_122": {
+    "rank": 871,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.0
+   },
+   "pancreas_125": {
+    "rank": 963,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.0
+   },
+   "pancreas_127": {
+    "rank": 492,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.0
+   },
+   "pancreas_137": {
+    "rank": 349,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.0
+   },
+   "pancreas_149": {
+    "rank": 805,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.0
+   },
+   "pancreas_157": {
+    "rank": 727,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.0
+   },
+   "pancreas_172": {
+    "rank": 1160,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.0
+   },
+   "pancreas_191": {
+    "rank": 787,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.0
+   },
+   "pancreas_200": {
+    "rank": 1212,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.0
+   },
+   "pancreas_201": {
+    "rank": 1191,
+    "best": 295,
+    "worst": 1424,
+    "tie_width": 1130,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.0
+   },
+   "pancreas_210": {
+    "rank": 1221,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.0
+   },
+   "pancreas_218": {
+    "rank": 656,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.0
+   },
+   "pancreas_226": {
+    "rank": 454,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.0
+   },
+   "pancreas_235": {
+    "rank": 903,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.0
+   },
+   "pancreas_239": {
+    "rank": 1063,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.0
+   },
+   "pancreas_241": {
+    "rank": 474,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.0
+   },
+   "pancreas_242": {
+    "rank": 530,
+    "best": 1,
+    "worst": 1113,
+    "tie_width": 1113,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 1.0
+   },
+   "pancreas_256": {
+    "rank": 544,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.0
+   },
+   "pancreas_258": {
+    "rank": 1114,
+    "best": 260,
+    "worst": 1424,
+    "tie_width": 1165,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.0
+   },
+   "pancreas_259": {
+    "rank": 630,
+    "best": 260,
+    "worst": 1424,
+    "tie_width": 1165,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.0
+   },
+   "pancreas_275": {
+    "rank": 604,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.0
+   },
+   "pancreas_285": {
+    "rank": 1109,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.0
+   },
+   "pancreas_289": {
+    "rank": 628,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.0
+   },
+   "pancreas_301": {
+    "rank": 1125,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.0
+   },
+   "pancreas_315": {
+    "rank": 1234,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.0
+   },
+   "pancreas_327": {
+    "rank": 421,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.0
+   },
+   "pancreas_330": {
+    "rank": 614,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.0
+   },
+   "pancreas_336": {
+    "rank": 347,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.0
+   },
+   "pancreas_339": {
+    "rank": 306,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.0
+   },
+   "pancreas_346": {
+    "rank": 601,
+    "best": 1,
+    "worst": 1113,
+    "tie_width": 1113,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 1.0
+   },
+   "pancreas_348": {
+    "rank": 950,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.0
+   },
+   "pancreas_356": {
+    "rank": 504,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.0
+   },
+   "pancreas_366": {
+    "rank": 310,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.0
+   },
+   "pancreas_369": {
+    "rank": 425,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.0
+   },
+   "pancreas_377": {
+    "rank": 337,
+    "best": 304,
+    "worst": 1424,
+    "tie_width": 1121,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.0
+   },
+   "pancreas_378": {
+    "rank": 713,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.0
+   },
+   "pancreas_393": {
+    "rank": 911,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.0
+   },
+   "pancreas_399": {
+    "rank": 1342,
+    "best": 267,
+    "worst": 1424,
+    "tie_width": 1158,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.0
+   },
+   "pancreas_404": {
+    "rank": 1118,
+    "best": 264,
+    "worst": 1424,
+    "tie_width": 1161,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.0
+   },
+   "pancreas_418": {
+    "rank": 395,
+    "best": 252,
+    "worst": 1424,
+    "tie_width": 1173,
+    "n_ranked": 1424,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.0
+   }
+  },
+  "flare23_only (ii)": {
+   "case_00006": {
+    "rank": 131,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.333333
+   },
+   "case_00008": {
+    "rank": 122,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.333333
+   },
+   "case_00017": {
+    "rank": 88,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.333333
+   },
+   "case_00018": {
+    "rank": 112,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.333333
+   },
+   "case_00021": {
+    "rank": 116,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.333333
+   },
+   "case_00024": {
+    "rank": 117,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.333333
+   },
+   "case_00030": {
+    "rank": 189,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.333333
+   },
+   "case_00035": {
+    "rank": 1264,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 72,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.333333
+   },
+   "case_00042": {
+    "rank": 143,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.333333
+   },
+   "case_00043": {
+    "rank": 19,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.666667
+   },
+   "case_00057": {
+    "rank": 112,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.333333
+   },
+   "case_00060": {
+    "rank": 130,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.333333
+   },
+   "case_00067": {
+    "rank": 91,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.333333
+   },
+   "case_00075": {
+    "rank": 74,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.333333
+   },
+   "case_00079": {
+    "rank": 15,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.666667
+   },
+   "case_00083": {
+    "rank": 111,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.333333
+   },
+   "case_00086": {
+    "rank": 117,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.333333
+   },
+   "case_00087": {
+    "rank": 104,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.333333
+   },
+   "case_00090": {
+    "rank": 4,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.666667
+   },
+   "case_00092": {
+    "rank": 507,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 27,
+    "best": 1,
+    "worst": 41,
+    "tie_width": 41,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.666667
+   },
+   "case_00103": {
+    "rank": 90,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.333333
+   },
+   "case_00105": {
+    "rank": 221,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 4,
+    "best": 1,
+    "worst": 28,
+    "tie_width": 28,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.666667
+   },
+   "case_00124": {
+    "rank": 115,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.333333
+   },
+   "case_00128": {
+    "rank": 206,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 55,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.333333
+   },
+   "case_00149": {
+    "rank": 155,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.333333
+   },
+   "case_00152": {
+    "rank": 32,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.333333
+   },
+   "case_00154": {
+    "rank": 46,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.666667
+   },
+   "case_00160": {
+    "rank": 86,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.333333
+   },
+   "case_00162": {
+    "rank": 121,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.333333
+   },
+   "case_00165": {
+    "rank": 1150,
+    "best": 1111,
+    "worst": 1312,
+    "tie_width": 202,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.333333
+   },
+   "case_00175": {
+    "rank": 159,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.333333
+   },
+   "volume-101": {
+    "rank": 45,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.666667
+   },
+   "volume-11": {
+    "rank": 31,
+    "best": 21,
+    "worst": 99,
+    "tie_width": 79,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.333333
+   },
+   "volume-110": {
+    "rank": 32,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.666667
+   },
+   "volume-113": {
+    "rank": 96,
+    "best": 21,
+    "worst": 99,
+    "tie_width": 79,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.333333
+   },
+   "volume-116": {
+    "rank": 57,
+    "best": 53,
+    "worst": 99,
+    "tie_width": 47,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.333333
+   },
+   "volume-19": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.666667
+   },
+   "volume-21": {
+    "rank": 23,
+    "best": 21,
+    "worst": 99,
+    "tie_width": 79,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.333333
+   },
+   "volume-24": {
+    "rank": 16,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.666667
+   },
+   "volume-37": {
+    "rank": 3,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.666667
+   },
+   "volume-43": {
+    "rank": 50,
+    "best": 20,
+    "worst": 53,
+    "tie_width": 34,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.333333
+   },
+   "volume-44": {
+    "rank": 41,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.666667
+   },
+   "volume-49": {
+    "rank": 27,
+    "best": 21,
+    "worst": 111,
+    "tie_width": 91,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.333333
+   },
+   "volume-54": {
+    "rank": 8,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.666667
+   },
+   "volume-68": {
+    "rank": 12,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.666667
+   },
+   "volume-70": {
+    "rank": 21,
+    "best": 21,
+    "worst": 99,
+    "tie_width": 79,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.333333
+   },
+   "volume-75": {
+    "rank": 84,
+    "best": 54,
+    "worst": 1311,
+    "tie_width": 1258,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 21,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.666667
+   },
+   "volume-80": {
+    "rank": 78,
+    "best": 21,
+    "worst": 99,
+    "tie_width": 79,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.333333
+   },
+   "volume-82": {
+    "rank": 6,
+    "best": 1,
+    "worst": 7,
+    "tie_width": 7,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.666667
+   },
+   "volume-93": {
+    "rank": 35,
+    "best": 1,
+    "worst": 52,
+    "tie_width": 52,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.666667
+   },
+   "volume-99": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.666667
+   },
+   "pancreas_015": {
+    "rank": 56,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.25
+   },
+   "pancreas_019": {
+    "rank": 86,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.5
+   },
+   "pancreas_041": {
+    "rank": 279,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.25
+   },
+   "pancreas_045": {
+    "rank": 3,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.5
+   },
+   "pancreas_048": {
+    "rank": 171,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.25
+   },
+   "pancreas_049": {
+    "rank": 127,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.25
+   },
+   "pancreas_056": {
+    "rank": 15,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.5
+   },
+   "pancreas_064": {
+    "rank": 46,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.25
+   },
+   "pancreas_078": {
+    "rank": 124,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.5
+   },
+   "pancreas_083": {
+    "rank": 272,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.25
+   },
+   "pancreas_084": {
+    "rank": 1106,
+    "best": 1031,
+    "worst": 1311,
+    "tie_width": 281,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.25
+   },
+   "pancreas_096": {
+    "rank": 7,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.5
+   },
+   "pancreas_101": {
+    "rank": 57,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.5
+   },
+   "pancreas_107": {
+    "rank": 39,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.5
+   },
+   "pancreas_110": {
+    "rank": 5,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.5
+   },
+   "pancreas_119": {
+    "rank": 101,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.25
+   },
+   "pancreas_122": {
+    "rank": 148,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.25
+   },
+   "pancreas_125": {
+    "rank": 173,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.25
+   },
+   "pancreas_127": {
+    "rank": 65,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.25
+   },
+   "pancreas_137": {
+    "rank": 7,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.5
+   },
+   "pancreas_149": {
+    "rank": 131,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.25
+   },
+   "pancreas_157": {
+    "rank": 174,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.25
+   },
+   "pancreas_172": {
+    "rank": 101,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.5
+   },
+   "pancreas_191": {
+    "rank": 129,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.25
+   },
+   "pancreas_200": {
+    "rank": 96,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.5
+   },
+   "pancreas_201": {
+    "rank": 224,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.25
+   },
+   "pancreas_210": {
+    "rank": 109,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.5
+   },
+   "pancreas_218": {
+    "rank": 33,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.5
+   },
+   "pancreas_226": {
+    "rank": 23,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.5
+   },
+   "pancreas_235": {
+    "rank": 70,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.5
+   },
+   "pancreas_239": {
+    "rank": 86,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.5
+   },
+   "pancreas_241": {
+    "rank": 62,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.25
+   },
+   "pancreas_242": {
+    "rank": 1157,
+    "best": 1031,
+    "worst": 1311,
+    "tie_width": 281,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.25
+   },
+   "pancreas_256": {
+    "rank": 151,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.25
+   },
+   "pancreas_258": {
+    "rank": 232,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.25
+   },
+   "pancreas_259": {
+    "rank": 44,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.5
+   },
+   "pancreas_275": {
+    "rank": 95,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.25
+   },
+   "pancreas_285": {
+    "rank": 93,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.5
+   },
+   "pancreas_289": {
+    "rank": 98,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.25
+   },
+   "pancreas_301": {
+    "rank": 96,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.5
+   },
+   "pancreas_315": {
+    "rank": 100,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.5
+   },
+   "pancreas_327": {
+    "rank": 13,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.5
+   },
+   "pancreas_330": {
+    "rank": 97,
+    "best": 28,
+    "worst": 279,
+    "tie_width": 252,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.25
+   },
+   "pancreas_336": {
+    "rank": 6,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.5
+   },
+   "pancreas_339": {
+    "rank": 3,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.5
+   },
+   "pancreas_346": {
+    "rank": 1175,
+    "best": 1031,
+    "worst": 1311,
+    "tie_width": 281,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.25
+   },
+   "pancreas_348": {
+    "rank": 76,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.5
+   },
+   "pancreas_356": {
+    "rank": 145,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.25
+   },
+   "pancreas_366": {
+    "rank": 124,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.25
+   },
+   "pancreas_369": {
+    "rank": 17,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.5
+   },
+   "pancreas_377": {
+    "rank": 1,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.5
+   },
+   "pancreas_378": {
+    "rank": 43,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.5
+   },
+   "pancreas_393": {
+    "rank": 67,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.5
+   },
+   "pancreas_399": {
+    "rank": 110,
+    "best": 1,
+    "worst": 118,
+    "tie_width": 118,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.5
+   },
+   "pancreas_404": {
+    "rank": 95,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.5
+   },
+   "pancreas_418": {
+    "rank": 11,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1311,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.5
+   }
+  },
+  "flare23_only (iii)": {
+   "case_00006": {
+    "rank": 131,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.083333
+   },
+   "case_00008": {
+    "rank": 122,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.083333
+   },
+   "case_00017": {
+    "rank": 88,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.083333
+   },
+   "case_00018": {
+    "rank": 112,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.083333
+   },
+   "case_00021": {
+    "rank": 116,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.083333
+   },
+   "case_00024": {
+    "rank": 117,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.083333
+   },
+   "case_00030": {
+    "rank": 189,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.083333
+   },
+   "case_00035": {
+    "rank": 1264,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 72,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.083333
+   },
+   "case_00042": {
+    "rank": 143,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.083333
+   },
+   "case_00043": {
+    "rank": 19,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.166667
+   },
+   "case_00057": {
+    "rank": 112,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.083333
+   },
+   "case_00060": {
+    "rank": 130,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.083333
+   },
+   "case_00067": {
+    "rank": 91,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.083333
+   },
+   "case_00075": {
+    "rank": 74,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.083333
+   },
+   "case_00079": {
+    "rank": 15,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.166667
+   },
+   "case_00083": {
+    "rank": 111,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.083333
+   },
+   "case_00086": {
+    "rank": 117,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.083333
+   },
+   "case_00087": {
+    "rank": 104,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.083333
+   },
+   "case_00090": {
+    "rank": 4,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.166667
+   },
+   "case_00092": {
+    "rank": 507,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 27,
+    "best": 1,
+    "worst": 41,
+    "tie_width": 41,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.166667
+   },
+   "case_00103": {
+    "rank": 90,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.083333
+   },
+   "case_00105": {
+    "rank": 221,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 4,
+    "best": 1,
+    "worst": 28,
+    "tie_width": 28,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.166667
+   },
+   "case_00124": {
+    "rank": 115,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.083333
+   },
+   "case_00128": {
+    "rank": 206,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 55,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.083333
+   },
+   "case_00149": {
+    "rank": 155,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.083333
+   },
+   "case_00152": {
+    "rank": 32,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.083333
+   },
+   "case_00154": {
+    "rank": 46,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.166667
+   },
+   "case_00160": {
+    "rank": 86,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.083333
+   },
+   "case_00162": {
+    "rank": 121,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.083333
+   },
+   "case_00165": {
+    "rank": 1150,
+    "best": 1111,
+    "worst": 1312,
+    "tie_width": 202,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.083333
+   },
+   "case_00175": {
+    "rank": 159,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.083333
+   },
+   "volume-101": {
+    "rank": 45,
+    "best": 2,
+    "worst": 52,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.166667
+   },
+   "volume-11": {
+    "rank": 32,
+    "best": 22,
+    "worst": 99,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.083333
+   },
+   "volume-110": {
+    "rank": 32,
+    "best": 2,
+    "worst": 52,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.166667
+   },
+   "volume-113": {
+    "rank": 96,
+    "best": 22,
+    "worst": 99,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.083333
+   },
+   "volume-116": {
+    "rank": 57,
+    "best": 53,
+    "worst": 99,
+    "tie_width": 47,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.083333
+   },
+   "volume-19": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.166667
+   },
+   "volume-21": {
+    "rank": 24,
+    "best": 22,
+    "worst": 99,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.083333
+   },
+   "volume-24": {
+    "rank": 16,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.166667
+   },
+   "volume-37": {
+    "rank": 3,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.166667
+   },
+   "volume-43": {
+    "rank": 50,
+    "best": 20,
+    "worst": 53,
+    "tie_width": 34,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.083333
+   },
+   "volume-44": {
+    "rank": 41,
+    "best": 2,
+    "worst": 52,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.166667
+   },
+   "volume-49": {
+    "rank": 28,
+    "best": 22,
+    "worst": 111,
+    "tie_width": 90,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.083333
+   },
+   "volume-54": {
+    "rank": 8,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.166667
+   },
+   "volume-68": {
+    "rank": 12,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.166667
+   },
+   "volume-70": {
+    "rank": 22,
+    "best": 22,
+    "worst": 99,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.083333
+   },
+   "volume-75": {
+    "rank": 84,
+    "best": 54,
+    "worst": 1312,
+    "tie_width": 1259,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 21,
+    "best": 2,
+    "worst": 52,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.166667
+   },
+   "volume-80": {
+    "rank": 78,
+    "best": 22,
+    "worst": 99,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.083333
+   },
+   "volume-82": {
+    "rank": 6,
+    "best": 1,
+    "worst": 7,
+    "tie_width": 7,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.166667
+   },
+   "volume-93": {
+    "rank": 35,
+    "best": 2,
+    "worst": 52,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.166667
+   },
+   "volume-99": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.166667
+   },
+   "pancreas_015": {
+    "rank": 57,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.0625
+   },
+   "pancreas_019": {
+    "rank": 87,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.125
+   },
+   "pancreas_041": {
+    "rank": 279,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.0625
+   },
+   "pancreas_045": {
+    "rank": 4,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.125
+   },
+   "pancreas_048": {
+    "rank": 172,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.0625
+   },
+   "pancreas_049": {
+    "rank": 128,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.0625
+   },
+   "pancreas_056": {
+    "rank": 15,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.125
+   },
+   "pancreas_064": {
+    "rank": 47,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.0625
+   },
+   "pancreas_078": {
+    "rank": 124,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.125
+   },
+   "pancreas_083": {
+    "rank": 272,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.0625
+   },
+   "pancreas_084": {
+    "rank": 1107,
+    "best": 1032,
+    "worst": 1311,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.0625
+   },
+   "pancreas_096": {
+    "rank": 7,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.125
+   },
+   "pancreas_101": {
+    "rank": 58,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.125
+   },
+   "pancreas_107": {
+    "rank": 39,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.125
+   },
+   "pancreas_110": {
+    "rank": 5,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.125
+   },
+   "pancreas_119": {
+    "rank": 102,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.0625
+   },
+   "pancreas_122": {
+    "rank": 149,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.0625
+   },
+   "pancreas_125": {
+    "rank": 174,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.0625
+   },
+   "pancreas_127": {
+    "rank": 66,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.0625
+   },
+   "pancreas_137": {
+    "rank": 8,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.125
+   },
+   "pancreas_149": {
+    "rank": 132,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.0625
+   },
+   "pancreas_157": {
+    "rank": 174,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.0625
+   },
+   "pancreas_172": {
+    "rank": 101,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.125
+   },
+   "pancreas_191": {
+    "rank": 130,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.0625
+   },
+   "pancreas_200": {
+    "rank": 96,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.125
+   },
+   "pancreas_201": {
+    "rank": 224,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.0625
+   },
+   "pancreas_210": {
+    "rank": 109,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.125
+   },
+   "pancreas_218": {
+    "rank": 33,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.125
+   },
+   "pancreas_226": {
+    "rank": 24,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.125
+   },
+   "pancreas_235": {
+    "rank": 70,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.125
+   },
+   "pancreas_239": {
+    "rank": 86,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.125
+   },
+   "pancreas_241": {
+    "rank": 63,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.0625
+   },
+   "pancreas_242": {
+    "rank": 1158,
+    "best": 1032,
+    "worst": 1311,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.0625
+   },
+   "pancreas_256": {
+    "rank": 151,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.0625
+   },
+   "pancreas_258": {
+    "rank": 232,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.0625
+   },
+   "pancreas_259": {
+    "rank": 45,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.125
+   },
+   "pancreas_275": {
+    "rank": 96,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.0625
+   },
+   "pancreas_285": {
+    "rank": 93,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.125
+   },
+   "pancreas_289": {
+    "rank": 99,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.0625
+   },
+   "pancreas_301": {
+    "rank": 96,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.125
+   },
+   "pancreas_315": {
+    "rank": 100,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.125
+   },
+   "pancreas_327": {
+    "rank": 13,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.125
+   },
+   "pancreas_330": {
+    "rank": 98,
+    "best": 29,
+    "worst": 279,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.0625
+   },
+   "pancreas_336": {
+    "rank": 7,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.125
+   },
+   "pancreas_339": {
+    "rank": 3,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.125
+   },
+   "pancreas_346": {
+    "rank": 1176,
+    "best": 1032,
+    "worst": 1311,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.0625
+   },
+   "pancreas_348": {
+    "rank": 76,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.125
+   },
+   "pancreas_356": {
+    "rank": 145,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.0625
+   },
+   "pancreas_366": {
+    "rank": 124,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.0625
+   },
+   "pancreas_369": {
+    "rank": 18,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.125
+   },
+   "pancreas_377": {
+    "rank": 1,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.125
+   },
+   "pancreas_378": {
+    "rank": 43,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.125
+   },
+   "pancreas_393": {
+    "rank": 68,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.125
+   },
+   "pancreas_399": {
+    "rank": 110,
+    "best": 2,
+    "worst": 118,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.125
+   },
+   "pancreas_404": {
+    "rank": 95,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.125
+   },
+   "pancreas_418": {
+    "rank": 11,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.125
+   }
+  },
+  "flare23_only (iii')": {
+   "case_00006": {
+    "rank": 131,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.770833
+   },
+   "case_00008": {
+    "rank": 122,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.770833
+   },
+   "case_00017": {
+    "rank": 88,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.770833
+   },
+   "case_00018": {
+    "rank": 112,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.770833
+   },
+   "case_00021": {
+    "rank": 116,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.770833
+   },
+   "case_00024": {
+    "rank": 117,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.770833
+   },
+   "case_00030": {
+    "rank": 189,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.770833
+   },
+   "case_00035": {
+    "rank": 869,
+    "best": 157,
+    "worst": 902,
+    "tie_width": 746,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.6875
+   },
+   "case_00039": {
+    "rank": 72,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.770833
+   },
+   "case_00042": {
+    "rank": 143,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.770833
+   },
+   "case_00043": {
+    "rank": 19,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.854167
+   },
+   "case_00057": {
+    "rank": 112,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.770833
+   },
+   "case_00060": {
+    "rank": 130,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.770833
+   },
+   "case_00067": {
+    "rank": 91,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.770833
+   },
+   "case_00075": {
+    "rank": 74,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.770833
+   },
+   "case_00079": {
+    "rank": 15,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.854167
+   },
+   "case_00083": {
+    "rank": 111,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.770833
+   },
+   "case_00086": {
+    "rank": 117,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.770833
+   },
+   "case_00087": {
+    "rank": 104,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.770833
+   },
+   "case_00090": {
+    "rank": 4,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.854167
+   },
+   "case_00092": {
+    "rank": 1217,
+    "best": 1186,
+    "worst": 1309,
+    "tie_width": 124,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.520833
+   },
+   "case_00095": {
+    "rank": 27,
+    "best": 1,
+    "worst": 41,
+    "tie_width": 41,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.854167
+   },
+   "case_00103": {
+    "rank": 90,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.770833
+   },
+   "case_00105": {
+    "rank": 201,
+    "best": 160,
+    "worst": 902,
+    "tie_width": 743,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.6875
+   },
+   "case_00120": {
+    "rank": 4,
+    "best": 1,
+    "worst": 28,
+    "tie_width": 28,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.854167
+   },
+   "case_00124": {
+    "rank": 115,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.770833
+   },
+   "case_00128": {
+    "rank": 191,
+    "best": 157,
+    "worst": 902,
+    "tie_width": 746,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.6875
+   },
+   "case_00148": {
+    "rank": 55,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.770833
+   },
+   "case_00149": {
+    "rank": 155,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.770833
+   },
+   "case_00152": {
+    "rank": 32,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.770833
+   },
+   "case_00154": {
+    "rank": 46,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.854167
+   },
+   "case_00160": {
+    "rank": 86,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.770833
+   },
+   "case_00162": {
+    "rank": 121,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.770833
+   },
+   "case_00165": {
+    "rank": 1048,
+    "best": 985,
+    "worst": 1310,
+    "tie_width": 326,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.770833
+   },
+   "case_00175": {
+    "rank": 159,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.770833
+   },
+   "volume-101": {
+    "rank": 44,
+    "best": 1,
+    "worst": 51,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.854167
+   },
+   "volume-11": {
+    "rank": 31,
+    "best": 21,
+    "worst": 98,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.770833
+   },
+   "volume-110": {
+    "rank": 31,
+    "best": 1,
+    "worst": 51,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.854167
+   },
+   "volume-113": {
+    "rank": 95,
+    "best": 21,
+    "worst": 98,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.770833
+   },
+   "volume-116": {
+    "rank": 57,
+    "best": 53,
+    "worst": 99,
+    "tie_width": 47,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.770833
+   },
+   "volume-19": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.854167
+   },
+   "volume-21": {
+    "rank": 23,
+    "best": 21,
+    "worst": 98,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.770833
+   },
+   "volume-24": {
+    "rank": 16,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.854167
+   },
+   "volume-37": {
+    "rank": 3,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.854167
+   },
+   "volume-43": {
+    "rank": 50,
+    "best": 20,
+    "worst": 53,
+    "tie_width": 34,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.770833
+   },
+   "volume-44": {
+    "rank": 40,
+    "best": 1,
+    "worst": 51,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.854167
+   },
+   "volume-49": {
+    "rank": 27,
+    "best": 21,
+    "worst": 110,
+    "tie_width": 90,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.770833
+   },
+   "volume-54": {
+    "rank": 8,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.854167
+   },
+   "volume-68": {
+    "rank": 12,
+    "best": 1,
+    "worst": 19,
+    "tie_width": 19,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.854167
+   },
+   "volume-70": {
+    "rank": 21,
+    "best": 21,
+    "worst": 98,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.770833
+   },
+   "volume-75": {
+    "rank": 76,
+    "best": 54,
+    "worst": 824,
+    "tie_width": 771,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.6875
+   },
+   "volume-76": {
+    "rank": 20,
+    "best": 1,
+    "worst": 51,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.854167
+   },
+   "volume-80": {
+    "rank": 77,
+    "best": 21,
+    "worst": 98,
+    "tie_width": 78,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.770833
+   },
+   "volume-82": {
+    "rank": 6,
+    "best": 1,
+    "worst": 7,
+    "tie_width": 7,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.854167
+   },
+   "volume-93": {
+    "rank": 34,
+    "best": 1,
+    "worst": 51,
+    "tie_width": 51,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.854167
+   },
+   "volume-99": {
+    "rank": 17,
+    "best": 1,
+    "worst": 20,
+    "tie_width": 20,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.854167
+   },
+   "pancreas_015": {
+    "rank": 56,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.8125
+   },
+   "pancreas_019": {
+    "rank": 86,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.875
+   },
+   "pancreas_041": {
+    "rank": 279,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.8125
+   },
+   "pancreas_045": {
+    "rank": 3,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.875
+   },
+   "pancreas_048": {
+    "rank": 171,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.8125
+   },
+   "pancreas_049": {
+    "rank": 127,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.8125
+   },
+   "pancreas_056": {
+    "rank": 15,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.875
+   },
+   "pancreas_064": {
+    "rank": 46,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.8125
+   },
+   "pancreas_078": {
+    "rank": 124,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.875
+   },
+   "pancreas_083": {
+    "rank": 271,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.8125
+   },
+   "pancreas_084": {
+    "rank": 780,
+    "best": 705,
+    "worst": 984,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 0.8125
+   },
+   "pancreas_096": {
+    "rank": 7,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.875
+   },
+   "pancreas_101": {
+    "rank": 57,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.875
+   },
+   "pancreas_107": {
+    "rank": 39,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.875
+   },
+   "pancreas_110": {
+    "rank": 5,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.875
+   },
+   "pancreas_119": {
+    "rank": 101,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.8125
+   },
+   "pancreas_122": {
+    "rank": 148,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.8125
+   },
+   "pancreas_125": {
+    "rank": 173,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.8125
+   },
+   "pancreas_127": {
+    "rank": 65,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.8125
+   },
+   "pancreas_137": {
+    "rank": 7,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.875
+   },
+   "pancreas_149": {
+    "rank": 131,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.8125
+   },
+   "pancreas_157": {
+    "rank": 174,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.8125
+   },
+   "pancreas_172": {
+    "rank": 101,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.875
+   },
+   "pancreas_191": {
+    "rank": 129,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.8125
+   },
+   "pancreas_200": {
+    "rank": 95,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.875
+   },
+   "pancreas_201": {
+    "rank": 223,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.8125
+   },
+   "pancreas_210": {
+    "rank": 109,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.875
+   },
+   "pancreas_218": {
+    "rank": 33,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.875
+   },
+   "pancreas_226": {
+    "rank": 23,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.875
+   },
+   "pancreas_235": {
+    "rank": 70,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.875
+   },
+   "pancreas_239": {
+    "rank": 86,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.875
+   },
+   "pancreas_241": {
+    "rank": 62,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.8125
+   },
+   "pancreas_242": {
+    "rank": 831,
+    "best": 705,
+    "worst": 984,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 0.8125
+   },
+   "pancreas_256": {
+    "rank": 151,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.8125
+   },
+   "pancreas_258": {
+    "rank": 232,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.8125
+   },
+   "pancreas_259": {
+    "rank": 44,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.875
+   },
+   "pancreas_275": {
+    "rank": 95,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.8125
+   },
+   "pancreas_285": {
+    "rank": 93,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.875
+   },
+   "pancreas_289": {
+    "rank": 98,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.8125
+   },
+   "pancreas_301": {
+    "rank": 96,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.875
+   },
+   "pancreas_315": {
+    "rank": 99,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.875
+   },
+   "pancreas_327": {
+    "rank": 13,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.875
+   },
+   "pancreas_330": {
+    "rank": 97,
+    "best": 28,
+    "worst": 278,
+    "tie_width": 251,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.8125
+   },
+   "pancreas_336": {
+    "rank": 6,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.875
+   },
+   "pancreas_339": {
+    "rank": 3,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.875
+   },
+   "pancreas_346": {
+    "rank": 849,
+    "best": 705,
+    "worst": 984,
+    "tie_width": 280,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 0.8125
+   },
+   "pancreas_348": {
+    "rank": 76,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.875
+   },
+   "pancreas_356": {
+    "rank": 145,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.8125
+   },
+   "pancreas_366": {
+    "rank": 124,
+    "best": 119,
+    "worst": 281,
+    "tie_width": 163,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.8125
+   },
+   "pancreas_369": {
+    "rank": 17,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.875
+   },
+   "pancreas_377": {
+    "rank": 1,
+    "best": 1,
+    "worst": 27,
+    "tie_width": 27,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.875
+   },
+   "pancreas_378": {
+    "rank": 43,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.875
+   },
+   "pancreas_393": {
+    "rank": 67,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.875
+   },
+   "pancreas_399": {
+    "rank": 109,
+    "best": 1,
+    "worst": 117,
+    "tie_width": 117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.875
+   },
+   "pancreas_404": {
+    "rank": 95,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.875
+   },
+   "pancreas_418": {
+    "rank": 11,
+    "best": 1,
+    "worst": 134,
+    "tie_width": 134,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.875
+   }
+  },
+  "flare23_only (iv)": {
+   "case_00006": {
+    "rank": 131,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1816",
+    "twin_score": 0.333333
+   },
+   "case_00008": {
+    "rank": 122,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0883",
+    "twin_score": 0.333333
+   },
+   "case_00017": {
+    "rank": 88,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1051",
+    "twin_score": 0.333333
+   },
+   "case_00018": {
+    "rank": 112,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1125",
+    "twin_score": 0.333333
+   },
+   "case_00021": {
+    "rank": 116,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1274",
+    "twin_score": 0.333333
+   },
+   "case_00024": {
+    "rank": 117,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0802",
+    "twin_score": 0.333333
+   },
+   "case_00030": {
+    "rank": 189,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2068",
+    "twin_score": 0.333333
+   },
+   "case_00035": {
+    "rank": 1264,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2116",
+    "twin_score": 0.0
+   },
+   "case_00039": {
+    "rank": 72,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0886",
+    "twin_score": 0.333333
+   },
+   "case_00042": {
+    "rank": 143,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1158",
+    "twin_score": 0.333333
+   },
+   "case_00043": {
+    "rank": 19,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0922",
+    "twin_score": 0.666667
+   },
+   "case_00057": {
+    "rank": 112,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0628",
+    "twin_score": 0.333333
+   },
+   "case_00060": {
+    "rank": 130,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1630",
+    "twin_score": 0.333333
+   },
+   "case_00067": {
+    "rank": 91,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0286",
+    "twin_score": 0.333333
+   },
+   "case_00075": {
+    "rank": 74,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0910",
+    "twin_score": 0.333333
+   },
+   "case_00079": {
+    "rank": 15,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0439",
+    "twin_score": 0.666667
+   },
+   "case_00083": {
+    "rank": 111,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1512",
+    "twin_score": 0.333333
+   },
+   "case_00086": {
+    "rank": 117,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1298",
+    "twin_score": 0.333333
+   },
+   "case_00087": {
+    "rank": 104,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0998",
+    "twin_score": 0.333333
+   },
+   "case_00090": {
+    "rank": 4,
+    "best": 1,
+    "worst": 76,
+    "tie_width": 76,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0126",
+    "twin_score": 0.666667
+   },
+   "case_00092": {
+    "rank": 507,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0617",
+    "twin_score": 0.0
+   },
+   "case_00095": {
+    "rank": 27,
+    "best": 1,
+    "worst": 41,
+    "tie_width": 41,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1609",
+    "twin_score": 0.666667
+   },
+   "case_00103": {
+    "rank": 90,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0740",
+    "twin_score": 0.333333
+   },
+   "case_00105": {
+    "rank": 221,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0118",
+    "twin_score": 0.0
+   },
+   "case_00120": {
+    "rank": 4,
+    "best": 1,
+    "worst": 28,
+    "tie_width": 28,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0146",
+    "twin_score": 0.666667
+   },
+   "case_00124": {
+    "rank": 115,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1589",
+    "twin_score": 0.333333
+   },
+   "case_00128": {
+    "rank": 206,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0097",
+    "twin_score": 0.0
+   },
+   "case_00148": {
+    "rank": 55,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0470",
+    "twin_score": 0.333333
+   },
+   "case_00149": {
+    "rank": 155,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1464",
+    "twin_score": 0.333333
+   },
+   "case_00152": {
+    "rank": 32,
+    "best": 29,
+    "worst": 156,
+    "tie_width": 128,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0062",
+    "twin_score": 0.333333
+   },
+   "case_00154": {
+    "rank": 46,
+    "best": 1,
+    "worst": 50,
+    "tie_width": 50,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2033",
+    "twin_score": 0.666667
+   },
+   "case_00160": {
+    "rank": 86,
+    "best": 77,
+    "worst": 195,
+    "tie_width": 119,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0141",
+    "twin_score": 0.333333
+   },
+   "case_00162": {
+    "rank": 121,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1364",
+    "twin_score": 0.333333
+   },
+   "case_00165": {
+    "rank": 1150,
+    "best": 1111,
+    "worst": 1312,
+    "tie_width": 202,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0444",
+    "twin_score": 0.333333
+   },
+   "case_00175": {
+    "rank": 159,
+    "best": 51,
+    "worst": 159,
+    "tie_width": 109,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2196",
+    "twin_score": 0.333333
+   },
+   "volume-101": {
+    "rank": 1255,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2100",
+    "twin_score": 0.0
+   },
+   "volume-11": {
+    "rank": 327,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0416",
+    "twin_score": 0.0
+   },
+   "volume-110": {
+    "rank": 937,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1524",
+    "twin_score": 0.0
+   },
+   "volume-113": {
+    "rank": 1279,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2145",
+    "twin_score": 0.0
+   },
+   "volume-116": {
+    "rank": 183,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0101",
+    "twin_score": 0.0
+   },
+   "volume-19": {
+    "rank": 1070,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1791",
+    "twin_score": 0.0
+   },
+   "volume-21": {
+    "rank": 165,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0120",
+    "twin_score": 0.0
+   },
+   "volume-24": {
+    "rank": 1082,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1786",
+    "twin_score": 0.0
+   },
+   "volume-37": {
+    "rank": 164,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0119",
+    "twin_score": 0.0
+   },
+   "volume-43": {
+    "rank": 1157,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1930",
+    "twin_score": 0.0
+   },
+   "volume-44": {
+    "rank": 1175,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1960",
+    "twin_score": 0.0
+   },
+   "volume-49": {
+    "rank": 152,
+    "best": 77,
+    "worst": 1312,
+    "tie_width": 1236,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0129",
+    "twin_score": 0.0
+   },
+   "volume-54": {
+    "rank": 629,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0917",
+    "twin_score": 0.0
+   },
+   "volume-68": {
+    "rank": 895,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1438",
+    "twin_score": 0.0
+   },
+   "volume-70": {
+    "rank": 118,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0037",
+    "twin_score": 0.0
+   },
+   "volume-75": {
+    "rank": 184,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0051",
+    "twin_score": 0.0
+   },
+   "volume-76": {
+    "rank": 666,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1027",
+    "twin_score": 0.0
+   },
+   "volume-80": {
+    "rank": 973,
+    "best": 99,
+    "worst": 1312,
+    "tie_width": 1214,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1622",
+    "twin_score": 0.0
+   },
+   "volume-82": {
+    "rank": 1121,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1854",
+    "twin_score": 0.0
+   },
+   "volume-93": {
+    "rank": 960,
+    "best": 125,
+    "worst": 1312,
+    "tie_width": 1188,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1575",
+    "twin_score": 0.0
+   },
+   "volume-99": {
+    "rank": 913,
+    "best": 77,
+    "worst": 1312,
+    "tie_width": 1236,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1530",
+    "twin_score": 0.0
+   },
+   "pancreas_015": {
+    "rank": 346,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0284",
+    "twin_score": 0.0
+   },
+   "pancreas_019": {
+    "rank": 1003,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1639",
+    "twin_score": 0.0
+   },
+   "pancreas_041": {
+    "rank": 1270,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2125",
+    "twin_score": 0.0
+   },
+   "pancreas_045": {
+    "rank": 180,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0040",
+    "twin_score": 0.0
+   },
+   "pancreas_048": {
+    "rank": 848,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1309",
+    "twin_score": 0.0
+   },
+   "pancreas_049": {
+    "rank": 668,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0951",
+    "twin_score": 0.0
+   },
+   "pancreas_056": {
+    "rank": 347,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0350",
+    "twin_score": 0.0
+   },
+   "pancreas_064": {
+    "rank": 295,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0191",
+    "twin_score": 0.0
+   },
+   "pancreas_078": {
+    "rank": 1214,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2015",
+    "twin_score": 0.0
+   },
+   "pancreas_083": {
+    "rank": 1268,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2119",
+    "twin_score": 0.0
+   },
+   "pancreas_084": {
+    "rank": 297,
+    "best": 1,
+    "worst": 1110,
+    "tie_width": 1110,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0593",
+    "twin_score": 1.0
+   },
+   "pancreas_096": {
+    "rank": 513,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0624",
+    "twin_score": 0.0
+   },
+   "pancreas_101": {
+    "rank": 685,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1039",
+    "twin_score": 0.0
+   },
+   "pancreas_107": {
+    "rank": 580,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0819",
+    "twin_score": 0.0
+   },
+   "pancreas_110": {
+    "rank": 205,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0096",
+    "twin_score": 0.0
+   },
+   "pancreas_119": {
+    "rank": 531,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0674",
+    "twin_score": 0.0
+   },
+   "pancreas_122": {
+    "rank": 759,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1144",
+    "twin_score": 0.0
+   },
+   "pancreas_125": {
+    "rank": 851,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1312",
+    "twin_score": 0.0
+   },
+   "pancreas_127": {
+    "rank": 380,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0346",
+    "twin_score": 0.0
+   },
+   "pancreas_137": {
+    "rank": 237,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0156",
+    "twin_score": 0.0
+   },
+   "pancreas_149": {
+    "rank": 693,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1014",
+    "twin_score": 0.0
+   },
+   "pancreas_157": {
+    "rank": 615,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0889",
+    "twin_score": 0.0
+   },
+   "pancreas_172": {
+    "rank": 1048,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1723",
+    "twin_score": 0.0
+   },
+   "pancreas_191": {
+    "rank": 675,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0971",
+    "twin_score": 0.0
+   },
+   "pancreas_200": {
+    "rank": 1100,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1826",
+    "twin_score": 0.0
+   },
+   "pancreas_201": {
+    "rank": 1079,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1764",
+    "twin_score": 0.0
+   },
+   "pancreas_210": {
+    "rank": 1109,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1842",
+    "twin_score": 0.0
+   },
+   "pancreas_218": {
+    "rank": 544,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0751",
+    "twin_score": 0.0
+   },
+   "pancreas_226": {
+    "rank": 342,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0332",
+    "twin_score": 0.0
+   },
+   "pancreas_235": {
+    "rank": 791,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1236",
+    "twin_score": 0.0
+   },
+   "pancreas_239": {
+    "rank": 951,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1552",
+    "twin_score": 0.0
+   },
+   "pancreas_241": {
+    "rank": 362,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0312",
+    "twin_score": 0.0
+   },
+   "pancreas_242": {
+    "rank": 527,
+    "best": 1,
+    "worst": 1110,
+    "tie_width": 1110,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1081",
+    "twin_score": 1.0
+   },
+   "pancreas_256": {
+    "rank": 432,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0521",
+    "twin_score": 0.0
+   },
+   "pancreas_258": {
+    "rank": 1002,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1638",
+    "twin_score": 0.0
+   },
+   "pancreas_259": {
+    "rank": 518,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0698",
+    "twin_score": 0.0
+   },
+   "pancreas_275": {
+    "rank": 492,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0592",
+    "twin_score": 0.0
+   },
+   "pancreas_285": {
+    "rank": 997,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1629",
+    "twin_score": 0.0
+   },
+   "pancreas_289": {
+    "rank": 516,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0641",
+    "twin_score": 0.0
+   },
+   "pancreas_301": {
+    "rank": 1013,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1651",
+    "twin_score": 0.0
+   },
+   "pancreas_315": {
+    "rank": 1122,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1867",
+    "twin_score": 0.0
+   },
+   "pancreas_327": {
+    "rank": 309,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0283",
+    "twin_score": 0.0
+   },
+   "pancreas_330": {
+    "rank": 502,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0612",
+    "twin_score": 0.0
+   },
+   "pancreas_336": {
+    "rank": 235,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0151",
+    "twin_score": 0.0
+   },
+   "pancreas_339": {
+    "rank": 194,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0070",
+    "twin_score": 0.0
+   },
+   "pancreas_346": {
+    "rank": 598,
+    "best": 1,
+    "worst": 1110,
+    "tie_width": 1110,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1215",
+    "twin_score": 1.0
+   },
+   "pancreas_348": {
+    "rank": 838,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1327",
+    "twin_score": 0.0
+   },
+   "pancreas_356": {
+    "rank": 392,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0448",
+    "twin_score": 0.0
+   },
+   "pancreas_366": {
+    "rank": 198,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0071",
+    "twin_score": 0.0
+   },
+   "pancreas_369": {
+    "rank": 313,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0285",
+    "twin_score": 0.0
+   },
+   "pancreas_377": {
+    "rank": 225,
+    "best": 196,
+    "worst": 1312,
+    "tie_width": 1117,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0054",
+    "twin_score": 0.0
+   },
+   "pancreas_378": {
+    "rank": 601,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0860",
+    "twin_score": 0.0
+   },
+   "pancreas_393": {
+    "rank": 799,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1256",
+    "twin_score": 0.0
+   },
+   "pancreas_399": {
+    "rank": 1230,
+    "best": 160,
+    "worst": 1312,
+    "tie_width": 1153,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_2051",
+    "twin_score": 0.0
+   },
+   "pancreas_404": {
+    "rank": 1006,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_1643",
+    "twin_score": 0.0
+   },
+   "pancreas_418": {
+    "rank": 283,
+    "best": 157,
+    "worst": 1312,
+    "tie_width": 1156,
+    "n_ranked": 1312,
+    "twin": "flare23_FLARE23_0237",
+    "twin_score": 0.0
+   }
+  }
+ },
+ "record_schema_ceiling": {
+  "flare23_axes": {
+   "tumor_bearing_organ_entries": 608,
+   "containment_none": 608,
+   "pancreas_entries": 281,
+   "pancreas_subsite_unknown": 281
+  },
+  "twin_score_ceiling": {
+   "liver_kidney": "2/3 (containment cannot agree)",
+   "pancreas": "1/2 (containment and sub-site cannot agree)"
+  },
+  "queries_twin_agrees_on_burden": 58,
+  "queries_twin_agrees_on_multiplicity": 94,
+  "queries_twin_agrees_on_both": 49,
+  "queries_twin_at_ceiling": 49,
+  "queries_twin_agrees_on_containment": 4,
+  "queries_twin_agrees_on_subsite": 0,
+  "per_query_axis_agreement": {
+   "case_00006": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00008": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00017": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00018": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00021": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00024": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00030": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00035": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00039": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00042": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00043": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00057": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00060": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00067": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00075": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00079": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00083": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00086": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00087": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00090": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00092": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00095": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00103": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00105": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00120": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00124": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00128": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00148": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00149": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00152": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00154": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00160": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "case_00162": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "case_00165": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": true
+   },
+   "case_00175": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-101": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-11": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-110": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-113": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-116": {
+    "burden_cat": true,
+    "multiplicity": false,
+    "containment": false
+   },
+   "volume-19": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-21": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-24": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-37": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-43": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-44": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-49": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-54": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-68": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-70": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-75": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": false
+   },
+   "volume-76": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-80": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-82": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-93": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "volume-99": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false
+   },
+   "pancreas_015": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_019": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_041": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_045": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_048": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_049": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_056": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_064": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_078": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_083": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_084": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": true,
+    "anatomic_location": false
+   },
+   "pancreas_096": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_101": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_107": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_110": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_119": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_122": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_125": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_127": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_137": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_149": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_157": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_172": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_191": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_200": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_201": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_210": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_218": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_226": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_235": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_239": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_241": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_242": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": true,
+    "anatomic_location": false
+   },
+   "pancreas_256": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_258": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_259": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_275": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_285": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_289": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_301": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_315": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_327": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_330": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_336": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_339": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_346": {
+    "burden_cat": false,
+    "multiplicity": false,
+    "containment": true,
+    "anatomic_location": false
+   },
+   "pancreas_348": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_356": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_366": {
+    "burden_cat": false,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_369": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_377": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_378": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_393": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_399": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_404": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   },
+   "pancreas_418": {
+    "burden_cat": true,
+    "multiplicity": true,
+    "containment": false,
+    "anatomic_location": false
+   }
+  }
+ },
+ "family_F6": "six dMRR contrasts vs (ii): (iii), (iii'), (iv) on the full pool and on FLARE23-only; one step-down Holm"
+}

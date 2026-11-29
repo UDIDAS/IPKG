@@ -65,6 +65,12 @@ both F2 contrasts have raw p = 1.0.
 | Q10 latency detail (Appendix F; joint pass on 36 KiTS23 volumes) | `results/queries/q10_joint_timing_kits.json` (+ `q10_stage_timing_proxy.json`) | `scripts/queries/q10_joint_timing_kits.py` |
 | Clinician relevance study (§3.17; prespecified, grades pending) | packet, sheets and graded results withheld until grading completes | `scripts/study/build_clinician_query_set.py`, `build_grading_sheets.py`, `analyze_clinician_grades.py` |
 
+## CMPB revision additions (branch `cmpb`; added analyses, nothing above recomputed)
+
+| Paper item | Source file | Producer |
+|:--|:--|:--|
+| Scan-identity retrieval (Table M.1): on the pre-de-duplication pool (113 + 1,312 FLARE23 records), each query's FLARE23 twin (112 of 113 queries; 2 queries have two twins, the better-ranked one is scored) is the only relevant candidate; twin rank, tie width at the twin's score, MRR and recall@10 for (ii), (iii), (iii′), (iv), full pool and FLARE23-only; dMRR vs (ii) with paired bootstrap CI and Holm once over F6; record-schema ceiling of the twin score (FLARE23 records carry no containment or sub-site) | `results/retrieval/scan_identity/scan_identity_2026-11-28.json`, `scan_identity_rows_2026-11-28.tex` | `scripts/retrieval/scan_identity_retrieval.py` (inputs: `corpora/corpus_flare23_kg.json`, `results/audit/flare23_twin_census_complete_2026-10-03.json`) |
+
 Repository checks not reported in the manuscript: host-rule vs Eq. 3 agreement
 (`results/host_rule_agreement.json`, `scripts/app_checks/check_host_rule_vs_eq3.py`) and the 6- vs 26-connectivity
 sensitivity (`results/kg/connectivity_sensitivity.json`, `scripts/kg/connectivity_sensitivity.py`).
