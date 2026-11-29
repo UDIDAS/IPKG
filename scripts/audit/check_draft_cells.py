@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Draft-cell checker: every table cell of the manuscript PDF against the committed artifact it comes from.
 
-  python scripts/audit/check_draft_cells.py <manuscript.pdf> [--table "Table 4"] [--verbose]
+Table numbers are the CMPB draft's (main text Tables 1-5 = organ-node fidelity, reasoning suite, primary retrieval,
+stress test, LLM judge; supplementary A-P).
+
+  python scripts/audit/check_draft_cells.py <manuscript.pdf> [<supplement.pdf> ...] [--table "Table 3"] [--verbose]
+
+Several PDFs (the CMPB main text and its supplementary file are separate uploads) are read as one text.
 
 For each table, the expected rows are rebuilt at run time from the result files named in TABLE_MAP.md (nothing is
 hard-coded except labels, the artifact paths and the display rounding). A row is a short ordered list of cells as the
@@ -10,7 +15,7 @@ when its cells occur in that order, separated only by non-digit text, inside the
 the table's caption. A row that is absent, out of order or carries a different value in any cell fails.
 
 Exit code 0 when every row of every table is found, 1 otherwise. Table K.1 (source: survey database, not public) and
-the bracketed pilot values of Table 3 (not regenerated) are outside the check, as stated in TABLE_MAP.md.
+the bracketed pilot values of Table 2 (not regenerated) are outside the check, as stated in TABLE_MAP.md.
 
 Limitation, stated: the check is per row inside the caption window, so a row printed in the right table but under the
 wrong row label passes if its cells are otherwise identical to another row's; rows are distinctive enough (four or
@@ -107,7 +112,7 @@ def table(name):
     return deco
 
 
-@table("Table 4")
+@table("Table 3")
 def table_4():
     src = "results/retrieval/dedup/final_rows_2026-10-08.json"
     rows = J(src)["tables"]["tab:retrieval-primary"]
@@ -155,7 +160,7 @@ class asis(P):
         return self.v
 
 
-@table("Table 2")
+@table("Table 1")
 def table_2():
     s_src = "results/kg/ausam_3d_summary.json"
     o_src = "results/kg/semioracle_flare23_volume_fidelity.json"
@@ -193,7 +198,7 @@ def table_2():
     return out
 
 
-@table("Table 3")
+@table("Table 2")
 def table_3():
     src = "results/queries/query_suite_tab6.json"
     d = J(src)
@@ -234,7 +239,7 @@ def table_3():
     return out
 
 
-@table("Table 5")
+@table("Table 4")
 def table_5():
     fp_src = "results/retrieval/dedup/retrieval_tables_1311_2026-10-07.json"
     sp_src = "results/retrieval/dedup/final_rows_2026-10-08.json"
@@ -260,7 +265,7 @@ def table_5():
     return out
 
 
-@table("Table 6")
+@table("Table 5")
 def table_6():
     q32_src = "results/llm_expert/llm_expert_study_qwen3_32b.json"
     q7_src = "results/llm_expert/llm_expert_study.json"
@@ -753,11 +758,11 @@ def pcell(p):
 
 
 SCAN_IDENTITY = "results/retrieval/scan_identity/scan_identity_2026-11-28.json"
-OPTIONAL["Table M.1"] = "scan-identity retrieval, CMPB revision item 1; checked once the table carries this caption name"
+OPTIONAL["Table P.2"] = "scan-identity retrieval (CMPB Appendix P, revision item 1); checked once the table carries this caption name"
 
 
-@table("Table M.1")
-def table_m1():
+@table("Table P.2")
+def table_p2():
     """Scan-identity retrieval on the pre-de-duplication pool: per candidate set and configuration, twin rank median
     [IQR], tie width median [IQR], MRR (tie-midpoint), recall@10 (tie-midpoint), dMRR vs (ii) [95% CI], Holm p (F6)."""
     src = SCAN_IDENTITY
@@ -776,49 +781,45 @@ def table_m1():
             out.append((f"{cs} {cfg}", cells, src))
     out.append(("n queries", [thou(d["pool"]["n_queries_scored"])], src))
     out.append(("pool", [thou(d["pool"]["n_flare23_records_pre_dedup"])], src))
+    t = d["twin_miss_diagnosis"]
+    out.append(("twins in / missing the top tie group", [thou(t["n_in_top_tie_group"]), thou(t["n_miss_top_tie_group"])], src))
     return out
 
 
 COMPOSITES = "results/queries/composites_cross_organ_2026-11-28.json"
-OPTIONAL["Table M.2"] = "semi-synthetic cross-organ composites, CMPB revision item 2; checked once the table carries this caption name"
+OPTIONAL["Table P.1"] = "semi-synthetic cross-organ composites (CMPB Appendix P, revision item 2); checked once the table carries this caption name"
 
 
-@table("Table M.2")
-def table_m2():
-    """Per set, organ pair and family: n composites, system N_T / N_F / N_U, reference T / F, recall [CI], specificity [CI];
-    pooled rows per set and family."""
+@table("Table P.1")
+def table_p1():
+    """As printed (Supplementary Appendix P): per Set A organ pair, n composites, Q5 recall and, for liver x kidney, Q4a
+    recall; the Set A / Set B counts and the Set B specificity from the appendix text."""
     src = COMPOSITES
     d = J(src)
     out = []
-    for set_name, blocks in d["sets"].items():
-        for pair, blk in blocks.items():
-            if pair == "_pooled":
-                continue
-            for fid, v in blk["families"].items():
-                cells = [thou(blk["n_composites"]), thou(v["N_T"]), thou(v["N_F"]), thou(v["N_U"]), thou(v["ref_T"]), thou(v["ref_F"])]
-                if v["recall"] is not None:
-                    cells += [f(v["recall"]), f(v["recall_ci95"][0]), f(v["recall_ci95"][1])]
-                if v["specificity"] is not None:
-                    cells += [f(v["specificity"]), f(v["specificity_ci95"][0]), f(v["specificity_ci95"][1])]
-                out.append((f"{set_name} {pair} {fid}", cells, src))
-        for fid, v in blocks["_pooled"].items():
-            cells = [thou(v["n_composites"]), thou(v["N_T"]), thou(v["N_F"]), thou(v["N_U"]), thou(v["ref_T"]), thou(v["ref_F"])]
-            cells += [f(v["recall"])] if v["recall"] is not None else []
-            cells += [f(v["specificity"])] if v["specificity"] is not None else []
-            out.append((f"{set_name} pooled {fid}", cells, src))
-    out.append(("counts", [thou(d["counts"]["A_two_lesions"]), thou(d["counts"]["B_one_lesion"])], src))
+    for pair, blk in d["sets"]["A_two_lesions"].items():
+        if pair == "_pooled":
+            continue
+        cells = [thou(blk["n_composites"]), f(blk["families"]["Q5"]["recall"])]
+        if blk["families"]["Q4a"]["recall"] is not None:
+            cells.append(f(blk["families"]["Q4a"]["recall"]))
+        out.append((f"Set A {pair}", cells, src))
+    out.append(("counts (text)", [thou(d["counts"]["A_two_lesions"]), thou(d["counts"]["B_one_lesion"])], src))
+    spec = {f(v["specificity"]) for blk in d["sets"]["B_one_lesion"].values() if "families" in blk
+            for v in blk["families"].values() if v["specificity"] is not None}
+    out.append(("Set B specificity (text)", sorted(spec), src))
     return out
 
 
 FINDING_WEIGHTED = "results/retrieval/finding_weighted/finding_weighted_2026-11-28.json"
-OPTIONAL["Table M.3"] = "finding-weighted score vs the corrected-arm baseline, CMPB revision item 3; checked once the table carries this caption name"
+OPTIONAL["Table P.3"] = "finding-weighted score vs the published corrected arm (CMPB Appendix P, revision item 3); checked once the table carries this caption name"
 
 
-@table("Table M.3")
-def table_m3():
-    """Per block and configuration: baseline mAP, variant mAP, dmAP [CI], Holm p (FV), top tie width median
-    (baseline, variant), rank-10-cut-inside-a-tie share (baseline, variant); scan-identity rows: MRR baseline/variant,
-    dMRR [CI], Holm p (FS), twin tie width median baseline/variant."""
+@table("Table P.3")
+def table_p3():
+    """Per block and configuration: baseline mAP (= the published cell), variant mAP, dmAP [CI], Holm p (FV), top tie
+    width median (baseline, variant), rank-10-cut-inside-a-tie share (baseline, variant); scan-identity rows: MRR
+    baseline/variant, dMRR [CI], Holm p (FS), twin tie width median baseline/variant."""
     src = FINDING_WEIGHTED
     d = J(src)
     out = []
@@ -839,14 +840,42 @@ def table_m3():
     return out
 
 
+COMPOSITES_CANDIDATES = "results/retrieval/composites_candidates/composites_candidates_2026-11-28.json"
+OPTIONAL["Table P.4"] = "retrieval with the two-lesion composites as candidates (CMPB Appendix P, study lead's request of 2026-11-28); number provisional; checked once the table carries this caption name"
+
+
+@table("Table P.4")
+def table_p4():
+    """Per score (current, finding-weighted) and configuration: P@10, mAP, nDCG, dmAP vs (ii) [CI], Holm p within the
+    score, mAP on the 1,311 pool alone, penalty term median (mean); finding-weighted minus current per configuration."""
+    src = COMPOSITES_CANDIDATES
+    if not os.path.exists(os.path.join(ROOT, src)):
+        return []
+    d = J(src)
+    out = []
+    for arm in ("current", "finding_weighted"):
+        for cfg, r in d["rows"][arm].items():
+            cells = [f(r["P@10"]), f(r["mAP"]), f(r["nDCG"])]
+            c = d["ladder_within_score"].get(f"{arm} {cfg} with composites")
+            if c:
+                cells += [s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_within_score"])]
+            pen = d["penalty_term"][f"{arm} {cfg}"]
+            cells += [f(d["rows_without_composites"][arm][cfg]["mAP"]), f(pen["median"]), f(pen["mean"])]
+            out.append((f"{arm} {cfg}", cells, src))
+    for cfg, c in d["finding_weighted_vs_current"].items():
+        out.append((f"finding-weighted minus current {cfg}", [s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm"])], src))
+    out.append(("pool (text)", [thou(d["pool"]["n_composites"])], src))
+    return out
+
+
 # ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pdf")
+    ap.add_argument("pdf", nargs="+")
     ap.add_argument("--table", action="append")
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
-    text = pdf_text(a.pdf)
+    text = " ".join(pdf_text(x) for x in a.pdf)
     names = a.table or list(TABLES)
     n_ok = n_bad = 0
     bad_tables = []
@@ -884,7 +913,7 @@ def main():
         if fails:
             bad_tables.append(name)
     print(f"\nsummary: {n_ok} rows match, {n_bad} do not" + (f" (tables: {', '.join(bad_tables)})" if bad_tables else ""))
-    print("not checked: Table K.1 (survey database, not public); bracketed pilot values of Table 3 (not regenerated).")
+    print("not checked: Table K.1 (survey database, not public); bracketed pilot values of Table 2 (not regenerated).")
     sys.exit(1 if n_bad else 0)
 
 
