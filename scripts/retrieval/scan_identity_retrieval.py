@@ -112,6 +112,17 @@ def holm_stepdown(raw):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--finding-weighted", action="store_true",
+                    help="score with the finding-weighted variant (retrieval_core_variants, void fix off, as the delivered "
+                         "item-1 run); outputs carry the suffix _finding_weighted")
+    args = ap.parse_args()
+    suffix = ""
+    if args.finding_weighted:
+        import retrieval_core_variants as V
+        core.similarity = V.make_scorer(void_fix=False, finding_weighted=True)
+        suffix = "_finding_weighted"
     os.makedirs(OUT_DIR, exist_ok=True)
     core.ORGAN_UNIVERSE = T.UNIVERSE
     pred = core.load_corpus("predicted", datasets=["kits", "lits", "msd"])
@@ -128,6 +139,7 @@ def main():
     cand_sets = {"full_pool": q113 + sorted(flare), "flare23_only": sorted(flare)}
 
     out = {"note": __doc__, "date": DATE, "seed": SEED, "B_boot": B_BOOT, "B_perm": B_PERM,
+           "scorer": core.similarity.__name__,
            "pool": {"n_queries_scored": len(twins), "query_without_twin": sorted(set(q113) - set(twins)),
                     "queries_with_two_twins": {k: v for k, v in twins.items() if len(v) > 1},
                     "n_flare23_records_pre_dedup": len(flare), "n_full_pool": len(q113) + len(flare),
@@ -197,13 +209,13 @@ def main():
         out["contrasts_vs_ii"][key]["dMRR"]["p_holm_F6"] = ph
     out["family_F6"] = "six dMRR contrasts vs (ii): (iii), (iii'), (iv) on the full pool and on FLARE23-only; one step-down Holm"
 
-    jp = os.path.join(OUT_DIR, f"scan_identity_{DATE}.json")
+    jp = os.path.join(OUT_DIR, f"scan_identity{suffix}_{DATE}.json")
     json.dump(out, open(jp, "w"), indent=1)
     # LaTeX rows: Configuration & twin rank median [IQR] & tie width median [IQR] & MRR (tie-mid) & R@10 (tie-mid) & dMRR [CI] & p
     tex = [f"% Scan-identity retrieval on the pre-de-duplication pool (113 + {len(flare)} FLARE23 records); the query's FLARE23 twin is",
            "% the only relevant candidate; 112 queries. Rank/tie width under the pipeline's stable sort; MRR and R@10 at the stable",
            "% rank with the tie-midpoint value in parentheses. dMRR vs (ii): paired bootstrap 95% CI, sign-flip permutation p, Holm",
-           f"% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, {DATE}.",
+           f"% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, {DATE}; scorer {core.similarity.__name__}.",
            "% Columns: twin rank median [IQR] & tie width median [IQR] & MRR (mid) & R@10 (mid) & dMRR [95% CI] & p (Holm, F6)"]
     for cs, title in (("full_pool", f"Full pre-dedup pool ({len(q113) + len(flare) - 1:,} candidates)"), ("flare23_only", f"FLARE23 candidates only ({len(flare):,})")):
         tex.append(f"\\multicolumn{{7}}{{l}}{{\\emph{{{title}}}}} \\\\")
@@ -216,7 +228,7 @@ def main():
             tex.append(f" {cfg:7s} & {r['label']} & {g(r['rank_median'])} [{g(r['rank_IQR'][0])}, {g(r['rank_IQR'][1])}] & "
                        f"{g(r['tie_width_median'])} [{g(r['tie_width_IQR'][0])}, {g(r['tie_width_IQR'][1])}] & "
                        f"{r['MRR']:.3f} ({r['MRR_tie_midpoint']:.3f}) & {r['recall@10']:.3f} ({r['recall@10_tie_midpoint']:.3f}) & {dcol} \\\\")
-    tp = os.path.join(OUT_DIR, f"scan_identity_rows_{DATE}.tex")
+    tp = os.path.join(OUT_DIR, f"scan_identity_rows{suffix}_{DATE}.tex")
     open(tp, "w").write("\n".join(tex) + "\n")
     print(f"-> {jp}\n-> {tp}")
 

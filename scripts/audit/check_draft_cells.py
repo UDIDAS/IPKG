@@ -805,6 +805,35 @@ def table_m2():
     return out
 
 
+FINDING_WEIGHTED = "results/retrieval/finding_weighted/finding_weighted_2026-11-28.json"
+OPTIONAL["Table M.3"] = "finding-weighted score vs the corrected-arm baseline, CMPB revision item 3; checked once the table carries this caption name"
+
+
+@table("Table M.3")
+def table_m3():
+    """Per block and configuration: baseline mAP, variant mAP, dmAP [CI], Holm p (FV), top tie width median
+    (baseline, variant), rank-10-cut-inside-a-tie share (baseline, variant); scan-identity rows: MRR baseline/variant,
+    dMRR [CI], Holm p (FS), twin tie width median baseline/variant."""
+    src = FINDING_WEIGHTED
+    d = J(src)
+    out = []
+    g = lambda v: f"{v:g}"
+    for name in ("primary", "stress", "strata_a", "strata_b", "strata_c"):
+        for cfg, b in d["blocks"][name]["baseline"].items():
+            v = d["blocks"][name]["variant"][cfg]
+            c = d["contrasts_variant_vs_baseline"][f"{name} {cfg}"]
+            cells = [f(b["mAP"]), f(v["mAP"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), P(c["p_holm_FV"]),
+                     g(b["ties"]["top_tie_width_median"]), g(v["ties"]["top_tie_width_median"]),
+                     f(b["ties"]["cut10_in_tie_share"], 2), f(v["ties"]["cut10_in_tie_share"], 2)]
+            out.append((f"{name} {cfg}", cells, src))
+    for key, r in d.get("scan_identity", {}).get("rows", {}).items():
+        c = r["dMRR"]
+        cells = [f(r["MRR_baseline"]), f(r["MRR_variant"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), P(c["p_holm_FS"]),
+                 g(r["tie_width_median_baseline"]), g(r["tie_width_median_variant"])]
+        out.append((f"scan identity {key}", cells, src))
+    return out
+
+
 # ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()
