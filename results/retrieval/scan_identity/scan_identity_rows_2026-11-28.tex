@@ -1,8 +1,9 @@
 % Scan-identity retrieval on the pre-de-duplication pool (113 + 1312 FLARE23 records); the query's FLARE23 twin is
 % the only relevant candidate; 112 queries. Rank/tie width under the pipeline's stable sort; MRR and R@10 at the stable
 % rank with the tie-midpoint value in parentheses. dMRR vs (ii): paired bootstrap 95% CI, sign-flip permutation p, Holm
-% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, 2026-11-28; scorer similarity_v(void_fix=True, finding_weighted=False).
+% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, 2026-11-28 (rows re-emitted 2026-11-30 in the Table P.2 layout); scorer similarity_v(void_fix=True, finding_weighted=False).
 % Columns: twin rank median [IQR] & tie width median [IQR] & MRR (mid) & R@10 (mid) & dMRR [95% CI] & p (Holm, F6)
+% Caption: 49 of 112 twins in the top tie group within FLARE23, 63 not.
 \multicolumn{7}{l}{\emph{Full pre-dedup pool (1,424 candidates)}} \\
  (ii)    & Predicted phenotypes, support-restricted (proposed) & 118.5 [56, 156] & 129 [111, 166] & 0.014 (0.014) & 0.000 (0.009) & --- & --- \\
  (iii)   & Predicted, coverage-blind (one-sided organs $=$ mismatch) & 125 [66, 165] & 124 [109, 163] & 0.011 (0.010) & 0.000 (0.000) & $-0.003$ [$-0.004$, $-0.002$] & $3\times10^{-4}$ \\

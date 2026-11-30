@@ -1,0 +1,185 @@
+{
+ "note": "Containment is nearly constant in the frozen corpora: a recount from the corpus files (CMPB limitations, 2026-11-30).\n\nQuestion (study lead, 2026-11-30): is containment almost always \"boundary\" wherever it is derived, and is there a\nresult file to cite? Yes. In the FROZEN corpora the containment field was derived with the raw-overlap rule\n(contained iff >= 90 % of the lesion's voxels lie inside the organ mask). The reference label maps (KiTS23, LiTS, MSD)\nand the FLARE23 label maps are mutually exclusive \u2014 a lesion voxel is never also an organ voxel \u2014 so the raw overlap of\nevery reference lesion is 0 and every tumor-bearing reference entry reads \"boundary\"; the same holds for the frozen\n576-case predicted FLARE23 corpus of the reasoning suite (exclusive argmax labels). Only the predicted single-organ\nrecords (overlapping organ and tumor masks) carry a mix. The closed rule of the manuscript (Equation 1: the organ mask\nhole-filled over the lesion, 3-voxel dilation, R >= 0.9; \"containment v2\", extractor fix of 2026-09-16) was applied to\nthe same masks after the freeze and is shipped as SIDE corpora in corpora/containment_v2/ (deliberately outside the\nloader's glob; see its README): results/kg/containment_reextraction_113_gt.json, _113_predicted.json and\n_flare23.json. Table E.3's containment precision (0.872) is under the closed rule; every frozen retrieval and\nreasoning number uses the frozen (raw-rule) corpora. The FLARE23 retrieval-pool records never derived the field\n(all \"none\"; results/retrieval/scan_identity/scan_identity_2026-11-28.json, flare23_containment).\n\nCounts containment over tumor-bearing organ entries (has_tumor true) in every corpus file, frozen and v2, and checks\nthe frozen/v2 counts against the three re-extraction result files.\n-> results/kg/containment_distribution_<date>.json\n",
+ "date": "2026-11-30",
+ "rule_frozen": "contained iff >= 90 % of the lesion voxels lie inside the organ mask (raw overlap)",
+ "rule_closed_v2": "Equation 1: organ mask hole-filled over the lesion, 3-voxel dilation, R >= 0.9 (extractor fix 2026-09-16)",
+ "counts": {
+  "frozen": {
+   "reference kits": {
+    "n_records": 36,
+    "n_tumor_bearing_entries": 36,
+    "containment": {
+     "boundary": 36
+    },
+    "file": "corpora/corpus_gt_kits.json"
+   },
+   "reference lits": {
+    "n_records": 21,
+    "n_tumor_bearing_entries": 21,
+    "containment": {
+     "boundary": 21
+    },
+    "file": "corpora/corpus_gt_lits.json"
+   },
+   "reference msd": {
+    "n_records": 56,
+    "n_tumor_bearing_entries": 56,
+    "containment": {
+     "boundary": 56
+    },
+    "file": "corpora/corpus_gt_msd.json"
+   },
+   "predicted kits": {
+    "n_records": 36,
+    "n_tumor_bearing_entries": 35,
+    "containment": {
+     "boundary": 34,
+     "contained": 1
+    },
+    "file": "corpora/corpus_predicted_kits.json"
+   },
+   "predicted lits": {
+    "n_records": 21,
+    "n_tumor_bearing_entries": 21,
+    "containment": {
+     "boundary": 19,
+     "contained": 2
+    },
+    "file": "corpora/corpus_predicted_lits.json"
+   },
+   "predicted msd": {
+    "n_records": 56,
+    "n_tumor_bearing_entries": 53,
+    "containment": {
+     "boundary": 39,
+     "contained": 14
+    },
+    "file": "corpora/corpus_predicted_msd.json"
+   },
+   "predicted flare23 (576, reasoning suite)": {
+    "n_records": 576,
+    "n_tumor_bearing_entries": 260,
+    "containment": {
+     "boundary": 260
+    },
+    "file": "corpora/corpus_predicted_flare23.json"
+   },
+   "flare23 reference records (1,312, pre-dedup pool)": {
+    "n_records": 1312,
+    "n_tumor_bearing_entries": 608,
+    "containment": {
+     "none": 608
+    },
+    "file": "corpora/corpus_flare23_kg.json"
+   },
+   "flare23 reference records (1,198, de-duplicated 1,311 pool)": {
+    "n_records": 1198,
+    "n_tumor_bearing_entries": 494,
+    "containment": {
+     "none": 494
+    },
+    "file": "corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json"
+   }
+  },
+  "closed_rule_v2_side_corpora": {
+   "reference kits": {
+    "n_records": 36,
+    "n_tumor_bearing_entries": 36,
+    "containment": {
+     "boundary": 34,
+     "contained": 2
+    },
+    "file": "corpora/containment_v2/corpus_gt_kits_containment_v2.json"
+   },
+   "reference lits": {
+    "n_records": 21,
+    "n_tumor_bearing_entries": 21,
+    "containment": {
+     "boundary": 11,
+     "contained": 10
+    },
+    "file": "corpora/containment_v2/corpus_gt_lits_containment_v2.json"
+   },
+   "reference msd": {
+    "n_records": 56,
+    "n_tumor_bearing_entries": 56,
+    "containment": {
+     "boundary": 13,
+     "contained": 43
+    },
+    "file": "corpora/containment_v2/corpus_gt_msd_containment_v2.json"
+   },
+   "predicted kits": {
+    "n_records": 36,
+    "n_tumor_bearing_entries": 35,
+    "containment": {
+     "boundary": 34,
+     "contained": 1
+    },
+    "file": "corpora/containment_v2/corpus_predicted_kits_containment_v2.json"
+   },
+   "predicted lits": {
+    "n_records": 21,
+    "n_tumor_bearing_entries": 21,
+    "containment": {
+     "boundary": 11,
+     "contained": 10
+    },
+    "file": "corpora/containment_v2/corpus_predicted_lits_containment_v2.json"
+   },
+   "predicted msd": {
+    "n_records": 56,
+    "n_tumor_bearing_entries": 53,
+    "containment": {
+     "boundary": 8,
+     "contained": 45
+    },
+    "file": "corpora/containment_v2/corpus_predicted_msd_containment_v2.json"
+   },
+   "predicted flare23 (576, reasoning suite)": {
+    "n_records": 576,
+    "n_tumor_bearing_entries": 260,
+    "containment": {
+     "boundary": 155,
+     "contained": 105
+    },
+    "file": "corpora/containment_v2/corpus_predicted_flare23_containment_v2.json"
+   }
+  }
+ },
+ "summary": {
+  "reference_113_frozen": {
+   "boundary": 113
+  },
+  "reference_113_closed_rule": {
+   "boundary": 58,
+   "contained": 55
+  },
+  "predicted_113_frozen": {
+   "boundary": 92,
+   "contained": 17
+  },
+  "predicted_113_closed_rule": {
+   "boundary": 53,
+   "contained": 56
+  },
+  "flare23_576_frozen": {
+   "boundary": 260
+  },
+  "flare23_576_closed_rule": {
+   "boundary": 155,
+   "contained": 105
+  },
+  "flare23_pool_1312_frozen": {
+   "none": 608
+  },
+  "flare23_pool_1198_frozen": {
+   "none": 494
+  }
+ },
+ "consistent_with": [
+  "results/kg/containment_reextraction_113_gt.json (summary)",
+  "results/kg/containment_reextraction_113_predicted.json (summary_containment, v2; tumor-bearing entries only)",
+  "results/kg/containment_reextraction_flare23.json (containment_old, containment_v2)"
+ ]
+}

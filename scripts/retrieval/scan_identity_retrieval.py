@@ -239,6 +239,9 @@ def main():
            "% rank with the tie-midpoint value in parentheses. dMRR vs (ii): paired bootstrap 95% CI, sign-flip permutation p, Holm",
            f"% once over F6 (6 contrasts). Emitted by scripts/retrieval/scan_identity_retrieval.py, {DATE}; scorer {core.similarity.__name__}.",
            "% Columns: twin rank median [IQR] & tie width median [IQR] & MRR (mid) & R@10 (mid) & dMRR [95% CI] & p (Holm, F6)"]
+    if "twin_miss_diagnosis" in out:                      # printed in the table caption, side by side (CMPB Table P.2 layout)
+        t = out["twin_miss_diagnosis"]
+        tex.append(f"% Caption: {t['n_in_top_tie_group']} of {t['n_twinned']} twins in the top tie group within FLARE23, {t['n_miss_top_tie_group']} not.")
     for cs, title in (("full_pool", f"Full pre-dedup pool ({len(q113) + len(flare) - 1:,} candidates)"), ("flare23_only", f"FLARE23 candidates only ({len(flare):,})")):
         tex.append(f"\\multicolumn{{7}}{{l}}{{\\emph{{{title}}}}} \\\\")
         for cfg in MODES:

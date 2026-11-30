@@ -159,6 +159,42 @@ def fp(p):
     return f"${m.rstrip('0').rstrip('.')}\\times10^{{{int(e)}}}$"
 
 
+def write_tex(out, path=None):
+    """LaTeX rows in the CMPB Table P.5 layout (2026-11-30): the tumors-found column prints the count only (the caption
+    gives n), the sub-site agreement prints the count only (the caption gives the MSD n), and the query block prints
+    N_T / N_F / N_U for both arms."""
+    rows, arm_c = out["retrieval_primary"]["rows"], out["retrieval_primary"]["slice_gated_minus_semi_oracle"]
+    n_panc = out["fidelity"]["slice_gated"]["all"]["n_pancreas"]
+    tex = [f"% Text-prompted, slice-gated arm through the pipeline, scripts/kg/slice_gated_arm_113.py, {out['date']}.",
+           "% Block 1 (fidelity, per collection and pooled): n & organ-volume r & MAPE & tumor-volume r & MAPE (n) & tumors found (count) & burden / multiplicity / containment / sub-site agreement (counts) & all axes & organ Dice & tumor Dice",
+           f"% Caption: tumors found out of n; sub-site agreement over the MSD cases (n = {n_panc}).",
+           "% Block 2 (query suite): family & N_T / N_F / N_U & P & R & F1 (slice-gated) & N_T / N_F / N_U & P & R & F1 (semi-oracle, Table 2)",
+           "% Block 3 (primary retrieval): configuration & P@5 & P@10 & mAP & nDCG & dmAP vs (ii) [CI] & Holm & semi-oracle mAP"]
+    for arm in ("slice_gated", "semi_oracle"):
+        tex.append(f"\\multicolumn{{11}}{{l}}{{\\emph{{Fidelity, {arm.replace('_', '-')}}}}} \\\\")
+        for ds in ("lits", "kits", "msd", "all"):
+            f = out["fidelity"][arm][ds]; a = f["axis_agreement"]
+            tex.append(f" {ds} & {f['n']} & {f['organ_volume_r']:.3f} & {f['organ_volume_MAPE_pct']:.1f}\\% & {f['tumor_volume_r']:.3f} & {f['tumor_volume_MAPE_pct']:.1f}\\% ({f['n_tumor_both']}) & "
+                       f"{f['has_tumor_concordance']} & {a['burden_cat']} / {a['multiplicity']} / {a['containment']} / {a['anatomic_location']} & {f['all_axes_agree']} & "
+                       + (f"{f['mean_dice_organ']:.3f} & {f['mean_dice_tumor']:.3f}" if f['mean_dice_organ'] is not None else "--- & ---") + " \\\\")
+    tex.append("\\multicolumn{11}{l}{\\emph{Query suite, slice-gated | semi-oracle}} \\\\")
+    for r, s in zip(out["query_suite"]["slice_gated"]["rows"], out["query_suite"]["semi_oracle"]["rows"]):
+        g = lambda v: "---" if v is None else f"{v:.3f}"
+        tex.append(f" {r['family'][:44]} & {r['N_T']} / {r['N_F']} / {r['N_U']} & {g(r['precision'])} & {g(r['recall'])} & {g(r['F1'])} & "
+                   f"{s['N_T']} / {s['N_F']} / {s['N_U']} & {g(s['precision'])} & {g(s['recall'])} & {g(s['F1'])} \\\\")
+    m1, m2 = out["query_suite"]["slice_gated"]["macro_over_evaluable"], out["query_suite"]["semi_oracle"]["macro_over_evaluable"]
+    tex.append(f" Macro (evaluable families) & & {m1['macro_P']:.3f} & {m1['macro_R']:.3f} & {m1['macro_F1']:.3f} & & {m2['macro_P']:.3f} & {m2['macro_R']:.3f} & {m2['macro_F1']:.3f} \\\\")
+    tex.append("\\multicolumn{11}{l}{\\emph{Primary retrieval benchmark, slice-gated records ranking}} \\\\")
+    for cfg, r in rows.items():
+        c = r.get("dmAP_vs_ii")
+        d = "--- & ---" if not c else f"${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm_block'])}"
+        tex.append(f" {cfg:7s} & {r['P@5']:.3f} & {r['P@10']:.3f} & {r['mAP']:.3f} & {r['nDCG']:.3f} & {d} & {r['semi_oracle_mAP']:.3f} \\\\")
+    tex.append("\\multicolumn{11}{l}{\\emph{Slice-gated $-$ semi-oracle, same configuration}} \\\\")
+    for cfg, c in arm_c.items():
+        tex.append(f" {cfg:7s} & ${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm_arm'])} \\\\")
+    open(path or RES_TEX, "w").write("\n".join(tex) + "\n")
+
+
 def main():
     core.ORGAN_UNIVERSE = T.UNIVERSE
     semi, q113, P, _ = V.corrected_predicted_113(ROOT)           # the semi-oracle corrected arm (Tables 2-3)
@@ -237,35 +273,15 @@ def main():
         print(f"  slice-gated - semi-oracle {cfg:6s} dmAP {c['delta']:+.3f} {c['ci95']} p_raw={c['p_raw']:.2g} Holm={c['p_holm_arm']}")
     json.dump(out, open(RES_JSON, "w"), indent=1)
 
-    # ---- LaTeX rows
-    tex = [f"% Text-prompted, slice-gated arm through the pipeline, scripts/kg/slice_gated_arm_113.py, {DATE}.",
-           "% Block 1 (fidelity, per collection and pooled): n & organ-volume r & MAPE & tumor-volume r & MAPE (n) & has_tumor concordance & burden / multiplicity / containment / sub-site agreement & all axes & organ Dice & tumor Dice",
-           "% Block 2 (query suite): family & N_T / N_F / N_U & P & R & F1 (slice-gated) | P & R & F1 (semi-oracle, Table 2)",
-           "% Block 3 (primary retrieval): configuration & P@5 & P@10 & mAP & nDCG & dmAP vs (ii) [CI] & Holm & semi-oracle mAP"]
-    for arm in ("slice_gated", "semi_oracle"):
-        tex.append(f"\\multicolumn{{11}}{{l}}{{\\emph{{Fidelity, {arm.replace('_', '-')}}}}} \\\\")
-        for ds in ("lits", "kits", "msd", "all"):
-            f = out["fidelity"][arm][ds]; a = f["axis_agreement"]
-            tex.append(f" {ds} & {f['n']} & {f['organ_volume_r']:.3f} & {f['organ_volume_MAPE_pct']:.1f}\\% & {f['tumor_volume_r']:.3f} & {f['tumor_volume_MAPE_pct']:.1f}\\% ({f['n_tumor_both']}) & "
-                       f"{f['has_tumor_concordance']}/{f['n']} & {a['burden_cat']} / {a['multiplicity']} / {a['containment']} / {a['anatomic_location']} ({f['n_pancreas']}) & {f['all_axes_agree']} & "
-                       + (f"{f['mean_dice_organ']:.3f} & {f['mean_dice_tumor']:.3f}" if f['mean_dice_organ'] is not None else "--- & ---") + " \\\\")
-    tex.append("\\multicolumn{11}{l}{\\emph{Query suite, slice-gated | semi-oracle}} \\\\")
-    for r, s in zip(out["query_suite"]["slice_gated"]["rows"], out["query_suite"]["semi_oracle"]["rows"]):
-        g = lambda v: "---" if v is None else f"{v:.3f}"
-        tex.append(f" {r['family'][:44]} & {r['N_T']} / {r['N_F']} / {r['N_U']} & {g(r['precision'])} & {g(r['recall'])} & {g(r['F1'])} & {g(s['precision'])} & {g(s['recall'])} & {g(s['F1'])} \\\\")
-    m1, m2 = out["query_suite"]["slice_gated"]["macro_over_evaluable"], out["query_suite"]["semi_oracle"]["macro_over_evaluable"]
-    tex.append(f" Macro (evaluable families) & & {m1['macro_P']:.3f} & {m1['macro_R']:.3f} & {m1['macro_F1']:.3f} & {m2['macro_P']:.3f} & {m2['macro_R']:.3f} & {m2['macro_F1']:.3f} \\\\")
-    tex.append("\\multicolumn{11}{l}{\\emph{Primary retrieval benchmark, slice-gated records ranking}} \\\\")
-    for cfg, r in rows.items():
-        c = r.get("dmAP_vs_ii")
-        d = "--- & ---" if not c else f"${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm_block'])}"
-        tex.append(f" {cfg:7s} & {r['P@5']:.3f} & {r['P@10']:.3f} & {r['mAP']:.3f} & {r['nDCG']:.3f} & {d} & {r['semi_oracle_mAP']:.3f} \\\\")
-    tex.append("\\multicolumn{11}{l}{\\emph{Slice-gated $-$ semi-oracle, same configuration}} \\\\")
-    for cfg, c in arm_c.items():
-        tex.append(f" {cfg:7s} & ${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm_arm'])} \\\\")
-    open(RES_TEX, "w").write("\n".join(tex) + "\n")
+    write_tex(out)
     print(f"-> {RES_JSON}\n-> {RES_TEX}\n-> {CORP_OUT}/")
 
 
 if __name__ == "__main__":
-    main()
+    if "--tex-only" in sys.argv:                 # --tex-only <results json>: re-emit its rows file (layout changes only)
+        jp = sys.argv[-1]
+        tp = jp.replace("slice_gated_arm_113_", "slice_gated_arm_113_rows_").replace(".json", ".tex")
+        write_tex(json.load(open(jp)), tp)
+        print(f"-> {tp}")
+    else:
+        main()

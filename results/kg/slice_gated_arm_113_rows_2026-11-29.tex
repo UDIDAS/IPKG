@@ -1,26 +1,27 @@
 % Text-prompted, slice-gated arm through the pipeline, scripts/kg/slice_gated_arm_113.py, 2026-11-29.
-% Block 1 (fidelity, per collection and pooled): n & organ-volume r & MAPE & tumor-volume r & MAPE (n) & has_tumor concordance & burden / multiplicity / containment / sub-site agreement & all axes & organ Dice & tumor Dice
-% Block 2 (query suite): family & N_T / N_F / N_U & P & R & F1 (slice-gated) | P & R & F1 (semi-oracle, Table 2)
+% Block 1 (fidelity, per collection and pooled): n & organ-volume r & MAPE & tumor-volume r & MAPE (n) & tumors found (count) & burden / multiplicity / containment / sub-site agreement (counts) & all axes & organ Dice & tumor Dice
+% Caption: tumors found out of n; sub-site agreement over the MSD cases (n = 56).
+% Block 2 (query suite): family & N_T / N_F / N_U & P & R & F1 (slice-gated) & N_T / N_F / N_U & P & R & F1 (semi-oracle, Table 2)
 % Block 3 (primary retrieval): configuration & P@5 & P@10 & mAP & nDCG & dmAP vs (ii) [CI] & Holm & semi-oracle mAP
 \multicolumn{11}{l}{\emph{Fidelity, slice-gated}} \\
- lits & 21 & 0.983 & 2.8\% & 0.791 & 23.8\% (21) & 21/21 & 17 / 17 / 20 / 0 (0) & 13 & 0.954 & 0.708 \\
- kits & 36 & 0.975 & 3.5\% & 0.999 & 12.3\% (35) & 35/36 & 33 / 20 / 34 / 0 (0) & 19 & 0.937 & 0.800 \\
- msd & 56 & 0.826 & 25.0\% & 0.794 & 27.5\% (53) & 53/56 & 39 / 30 / 24 / 37 (56) & 6 & 0.812 & 0.602 \\
- all & 113 & 0.998 & 14.0\% & 0.994 & 21.9\% (109) & 109/113 & 89 / 67 / 78 / 37 (56) & 38 & 0.878 & 0.685 \\
+ lits & 21 & 0.983 & 2.8\% & 0.791 & 23.8\% (21) & 21 & 17 / 17 / 20 / 0 & 13 & 0.954 & 0.708 \\
+ kits & 36 & 0.975 & 3.5\% & 0.999 & 12.3\% (35) & 35 & 33 / 20 / 34 / 0 & 19 & 0.937 & 0.800 \\
+ msd & 56 & 0.826 & 25.0\% & 0.794 & 27.5\% (53) & 53 & 39 / 30 / 24 / 37 & 6 & 0.812 & 0.602 \\
+ all & 113 & 0.998 & 14.0\% & 0.994 & 21.9\% (109) & 109 & 89 / 67 / 78 / 37 & 38 & 0.878 & 0.685 \\
 \multicolumn{11}{l}{\emph{Fidelity, semi-oracle}} \\
- lits & 21 & 0.982 & 3.1\% & 0.931 & 17.0\% (21) & 21/21 & 19 / 19 / 19 / 0 (0) & 16 & --- & --- \\
- kits & 36 & 0.996 & 1.8\% & 1.000 & 5.0\% (35) & 35/36 & 35 / 29 / 34 / 0 (0) & 28 & --- & --- \\
- msd & 56 & 0.984 & 12.5\% & 0.998 & 11.4\% (53) & 53/56 & 50 / 53 / 39 / 56 (56) & 37 & --- & --- \\
- all & 113 & 0.999 & 7.3\% & 0.998 & 10.4\% (109) & 109/113 & 104 / 101 / 92 / 56 (56) & 81 & --- & --- \\
+ lits & 21 & 0.982 & 3.1\% & 0.931 & 17.0\% (21) & 21 & 19 / 19 / 19 / 0 & 16 & --- & --- \\
+ kits & 36 & 0.996 & 1.8\% & 1.000 & 5.0\% (35) & 35 & 35 / 29 / 34 / 0 & 28 & --- & --- \\
+ msd & 56 & 0.984 & 12.5\% & 0.998 & 11.4\% (53) & 53 & 50 / 53 / 39 / 56 & 37 & --- & --- \\
+ all & 113 & 0.999 & 7.3\% & 0.998 & 10.4\% (109) & 109 & 104 / 101 / 92 / 56 & 81 & --- & --- \\
 \multicolumn{11}{l}{\emph{Query suite, slice-gated | semi-oracle}} \\
- Q2 organ-specific lookup (pooled liver/kidne & 109 / 4 / 226 & 1.000 & 0.965 & 0.982 & 1.000 & 0.965 & 0.982 \\
- Q3 phenotype retrieval: largest burden bin ( & 37 / 76 / 226 & 0.892 & 0.868 & 0.880 & 1.000 & 0.974 & 0.987 \\
- Q4a compositional: hepatic>5cm AND renal les & 0 / 17 / 96 & --- & --- & --- & --- & --- & --- \\
- Q4b compositional: hepatic>5cm AND splenic l & 0 / 16 / 97 & --- & --- & --- & --- & --- & --- \\
- Q5 cross-organ involvement (>=2 organs) & 0 / 0 / 113 & --- & --- & --- & --- & --- & --- \\
- Q7a high tumor burden (observed anatomy) & 37 / 76 / 0 & 0.892 & 0.868 & 0.880 & 1.000 & 0.974 & 0.987 \\
- Q7b multifocal disease in one organ (pooled) & 60 / 53 / 226 & 0.333 & 0.909 & 0.488 & 0.938 & 0.682 & 0.789 \\
- Macro (evaluable families) & & 0.779 & 0.903 & 0.807 & 0.984 & 0.899 & 0.936 \\
+ Q2 organ-specific lookup (pooled liver/kidne & 109 / 4 / 226 & 1.000 & 0.965 & 0.982 & 109 / 4 / 226 & 1.000 & 0.965 & 0.982 \\
+ Q3 phenotype retrieval: largest burden bin ( & 37 / 76 / 226 & 0.892 & 0.868 & 0.880 & 37 / 76 / 226 & 1.000 & 0.974 & 0.987 \\
+ Q4a compositional: hepatic>5cm AND renal les & 0 / 17 / 96 & --- & --- & --- & 0 / 16 / 97 & --- & --- & --- \\
+ Q4b compositional: hepatic>5cm AND splenic l & 0 / 16 / 97 & --- & --- & --- & 0 / 15 / 98 & --- & --- & --- \\
+ Q5 cross-organ involvement (>=2 organs) & 0 / 0 / 113 & --- & --- & --- & 0 / 0 / 113 & --- & --- & --- \\
+ Q7a high tumor burden (observed anatomy) & 37 / 76 / 0 & 0.892 & 0.868 & 0.880 & 37 / 76 / 0 & 1.000 & 0.974 & 0.987 \\
+ Q7b multifocal disease in one organ (pooled) & 60 / 53 / 226 & 0.333 & 0.909 & 0.488 & 16 / 97 / 226 & 0.938 & 0.682 & 0.789 \\
+ Macro (evaluable families) & & 0.779 & 0.903 & 0.807 & & 0.984 & 0.899 & 0.936 \\
 \multicolumn{11}{l}{\emph{Primary retrieval benchmark, slice-gated records ranking}} \\
  (i)     & 1.000 & 0.993 & 1.000 & 1.000 & $+0.067$ [$+0.049$, $+0.087$] & $2\times10^{-4}$ & 1.000 \\
  (ii)    & 0.966 & 0.914 & 0.933 & 0.935 & --- & --- & 0.967 \\

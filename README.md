@@ -4,7 +4,7 @@
 
 Project: **IPKG** (imaging-phenotype knowledge graphs) — the framework's application carries the same name.
 
-Public companion repository for the manuscript (Journal of Biomedical Informatics, under review, 2026).
+Public companion repository for the manuscript (Computer Methods and Programs in Biomedicine, under review, 2026).
 It contains the **result files, the scripts that produced them, the shipped phenotype corpora
 and knowledge graphs, and the duplicate-scan audits**, organized so the main results can be
 reproduced from this repository alone on CPU, and the compute-heavy stages from public data.
@@ -33,6 +33,7 @@ file below and in [`TABLE_MAP.md`](TABLE_MAP.md).
 | Finding-weighted score (Table P.3; sensitivity analysis) | baseline = the published corrected arm, reproduced cell for cell; under finding-weighting the stress-test (iii) 0.916 → 1.000 and (iii′) 0.749 → 1.000, stratum (c) 0.660 → 1.000, primary (ii) unchanged | `results/retrieval/finding_weighted/finding_weighted_2026-11-28.json` |
 | Composites as retrieval candidates (Table P.4, provisional) | the false-penalty term of the coverage-blind scores, exercised with the Set A composites in the 1,311 pool: ΔmAP vs (ii) under the current score (iii) −0.009, (iii′) −0.526; under finding-weighting (iii) −0.048, (iii′) −0.048 (Holm 10⁻⁴), so ignoring observability still costs once a candidate carries a finding the query cannot see | `results/retrieval/composites_candidates/composites_candidates_2026-11-28.json` |
 | Text-prompted slice-gated arm (Table P.5, provisional; revision item 5) | masks without a box on the 113 cases (organ Dice 0.94, tumor 0.82 on KiTS23); same 4 predicted misses; multiplicity agreement 67/113 vs 101/113 semi-oracle, so Q7b precision 0.333 vs 0.938; primary benchmark (ii) 0.933 vs 0.967 (−0.034 [−0.048, −0.022]); the observability ladder holds ((iii) −0.033, (iii′) −0.061, (iv) −0.480 vs (ii), Holm 2×10⁻⁴) | `results/kg/slice_gated_arm_113_2026-11-29.json` |
+| Containment in the frozen corpora (a limitation) | "boundary" on all 113 reference lesions and all 260 FLARE23 reasoning-suite lesions (raw-overlap rule on mutually exclusive labels; the closed rule of Equation 1 gives 55/113 and 105/260 contained in the `containment_v2/` side corpora, which no frozen retrieval or reasoning table uses) | `results/kg/containment_distribution_2026-11-30.json` |
 
 
 ## Layout
@@ -83,9 +84,9 @@ are available from the project data share
 the FLARE23_0405 case-study mask, and the FLARE23 citation/licence notes, CC BY-NC-SA 4.0) — cite this
 link plus the repository tag `paper-submission` (the submitted state) in the Data Availability statement.
 
-## Clinician relevance study (§3.17 / §4.6)
+## Clinician relevance study (Section 2.6; Supplementary Appendices H, M.14 and N.6)
 
-The study design is prespecified in the manuscript (§3.17). The instantiated 30-query packet,
+The study design is prespecified in the manuscript (Section 2.6 and Supplementary Appendix H). The instantiated 30-query packet,
 grading sheets, and interim judge labels are **withheld from this public snapshot until grading
 completes**, to avoid contaminating the blinded raters; they will be added in a post-study
 release together with the graded results and the design document.
@@ -103,4 +104,4 @@ the host-rule check, and a corpus-glob hazard (see `corpora/containment_v2/READM
 ## License and citation
 
 License: to be finalized by the authors before the repository is made public.
-Cite as: *Knowledge That Knows What It Cannot See: Observability-Aware Ontology Grounding of Imaging Phenotypes for Cross-Dataset Reasoning in Abdominal CT.* Journal of Biomedical Informatics, under review, 2026. (Full citation added upon acceptance.)
+Cite as: *Knowledge That Knows What It Cannot See: Observability-Aware Ontology Grounding of Imaging Phenotypes for Cross-Dataset Reasoning in Abdominal CT.* Computer Methods and Programs in Biomedicine, under review, 2026. (Full citation added upon acceptance.)
