@@ -137,9 +137,9 @@
   },
   "Q5 cross-organ involvement (>=2 organs)": {
    "N_T": 0,
-   "N_F": 1311,
-   "N_U": 1,
-   "indet_rate": 0.001
+   "N_F": 1309,
+   "N_U": 3,
+   "indet_rate": 0.002
   },
   "Q7a high tumor burden": {
    "N_T": 203,
@@ -243,6 +243,5 @@
    }
   }
  },
- "not_evaluated": "Q6 spatial subregion, Q8 rare-case discovery (out of scope per draft); P/R/F1 for Q4a/Q4b/Q5 on FLARE23 needs predicted FLARE23 graphs (GPU rerun).",
- "note_2026_09_16": "cohort_113 verdict sections recomputed with the REAL LiTS volumes (MSD Task03 headers, results/audit/lits_geometry_map.json) - Q4a/Q4b no longer use pseudo-volumes. q10_latency_sparql_ms kept from the 2026-09-13 run: the shipped graphs are unchanged and that measurement was taken on an idle machine (a 09-16 remeasure under 12 busy cores gave 888 ms median for flare23 - load artifact, discarded)."
+ "not_evaluated": "Q6 spatial subregion, Q8 rare-case discovery (out of scope per draft); P/R/F1 for Q4a/Q4b/Q5 on FLARE23 needs predicted FLARE23 graphs (GPU rerun)."
 }

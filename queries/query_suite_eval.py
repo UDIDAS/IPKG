@@ -79,12 +79,21 @@ def v_compositional(rec, organ_b):   # Q4a/Q4b: hepatic lesion >5cm AND lesion i
     return "T"
 
 
-def v_cross_organ(rec):              # Q5: lesions in >=2 organs
-    n_tumor = sum(1 for p in rec["organs"].values() if p["has_tumor"])
+A_Q5 = ("liver", "kidney", "pancreas", "spleen")   # supp(Q5), Table E.1
+
+
+def v_cross_organ(rec):              # Q5: lesions in >=2 organs of A_Q5
+    """Strong-Kleene threshold over the four organs of A_Q5: T once two observed organs carry a lesion; F only when the
+    lesions found plus the organs still unobserved cannot reach two (so no lesion in unobserved anatomy could make the
+    query true); otherwise U, naming the unobserved anatomy.  Rule fixed 2026-12-01 (study lead): the earlier rule
+    returned F for any record observing two or more organs with fewer than two lesions, even with organs of A_Q5
+    unobserved, which is a closed-world verdict on the unobserved organs."""
+    obs = [o for o in A_Q5 if o in rec["organs"]]
+    n_tumor = sum(1 for o in obs if rec["organs"][o]["has_tumor"])
     if n_tumor >= 2:
         return "T"
-    # cannot rule out lesions in unobserved anatomy
-    return "F" if len(rec["organs"]) >= 2 else "U"
+    n_unobserved = len(A_Q5) - len(obs)
+    return "F" if n_tumor + n_unobserved < 2 else "U"
 
 
 def score(family, instantiations, pred, gt, ids):

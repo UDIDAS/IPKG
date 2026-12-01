@@ -61,16 +61,16 @@
   {
    "family": "Q5 cross-organ involvement (>=2 organs)",
    "N_T": 2,
-   "N_F": 573,
-   "N_U": 1,
+   "N_F": 572,
+   "N_U": 2,
    "precision": 0.0,
    "recall": null,
    "F1": null,
-   "indet_rate": 0.002,
+   "indet_rate": 0.003,
    "indet_rate_by_dataset": {
-    "flare23": 0.002
+    "flare23": 0.003
    },
-   "n_scored_TF_pairs": 575
+   "n_scored_TF_pairs": 573
   },
   {
    "family": "Q7a high tumor burden (observed anatomy)",
@@ -124,8 +124,8 @@
   },
   "Q5 cross-organ involvement (>=2 organs)": {
    "T": 0,
-   "F": 575,
-   "U": 1
+   "F": 573,
+   "U": 3
   },
   "Q7a high tumor burden (observed anatomy)": {
    "T": 91,

@@ -56,7 +56,9 @@ CFGS = {"(ii)": "proposed", "(iii)": "coverage_blind", "(iii')": "imputed_absent
 LABEL = {"(ii)": "Predicted phenotypes, support-restricted (proposed)",
          "(iii)": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
          "(iii')": "Predicted, imputed absence (one-sided organs may agree)"}
-ARMS = {"current": dict(void_fix=True, finding_weighted=False), "finding_weighted": dict(void_fix=True, finding_weighted=True)}
+VARIANT = os.environ.get("CC_VARIANT", "finding_weighted")      # or containment_void (study lead, 2026-12-01)
+ARMS = {"current": dict(void_fix=True), VARIANT: dict(void_fix=True, **{VARIANT: True})}
+SUFFIX = "" if VARIANT == "finding_weighted" else f"_{VARIANT}"
 PAIRS = [("lits", "kits"), ("lits", "msd"), ("kits", "msd")]
 
 
@@ -131,7 +133,7 @@ def main():
                                              "by_dataset": {ds: n_cands[qs[0]] for ds, qs in by_ds.items()}},
                     "relevant_composites_per_query_median": float(np.median(list(n_rel_comp.values()))),
                     "predicted_records": f"reissue_2026-10-01 with the P sub-site word on the predicted side ({n_graft} pancreas entries), the corrected arm"},
-           "rows": {}, "rows_without_composites": {}, "ladder_within_score": {}, "finding_weighted_vs_current": {}, "penalty_term": {}}
+           "rows": {}, "rows_without_composites": {}, "ladder_within_score": {}, "variant": VARIANT, f"{VARIANT}_vs_current": {}, "penalty_term": {}}
     pq_store, pen_store = {}, {}
     for arm, sw in ARMS.items():
         core.similarity = V.make_scorer(**sw)
@@ -186,21 +188,21 @@ def main():
                 out["ladder_within_score"][key]["p_holm_within_score"] = None
     raw = {}
     for cfg in CFGS:
-        c = paired(pq_store[("finding_weighted", cfg, "with")], pq_store[("current", cfg, "with")], rng)
-        out["finding_weighted_vs_current"][cfg] = c
+        c = paired(pq_store[(VARIANT, cfg, "with")], pq_store[("current", cfg, "with")], rng)
+        out[f"{VARIANT}_vs_current"][cfg] = c
         raw[cfg] = c["p_raw"]
     for key, ph in holm_stepdown(raw).items():
-        out["finding_weighted_vs_current"][key]["p_holm"] = ph
+        out[f"{VARIANT}_vs_current"][key]["p_holm"] = ph
     out["families"] = {"ladder_within_score": "per score, the two comparator-vs-(ii) dmAP contrasts with the composites in the pool, one step-down Holm; the "
                                               "without-composites contrasts are the stress-test rows recomputed and carry raw p only",
-                       "finding_weighted_vs_current": "three dmAP contrasts (one per configuration, composites in the pool), one step-down Holm"}
-    jp = os.path.join(OUT_DIR, f"composites_candidates_{DATE}.json")
+                       f"{VARIANT}_vs_current": "three dmAP contrasts (one per configuration, composites in the pool), one step-down Holm"}
+    jp = os.path.join(OUT_DIR, f"composites_candidates{SUFFIX}_{DATE}.json")
     json.dump(out, open(jp, "w"), indent=1)
 
     tex = [f"% Retrieval with the Set A composites as candidates (1,311 pool + 3,948 two-lesion composites, own-case composites excluded per query), {DATE},",
            "% scripts/retrieval/composites_as_candidates.py. Columns: configuration & P@10 & mAP & nDCG & dmAP vs (ii) [95% CI] & p (Holm within score) &",
            "% mAP on the 1,311 pool alone & penalty term median (mean): S(query, same-organ source) - S(query, composite) over relevant composites"]
-    for arm, title in (("current", "Current score (corrected arm)"), ("finding_weighted", "Finding-weighted score")):
+    for arm, title in (("current", "Current score (corrected arm)"), (VARIANT, VARIANT.replace("_", "-").capitalize() + " score")):
         tex.append(f"\\multicolumn{{8}}{{l}}{{\\emph{{{title}}}}} \\\\")
         for cfg in CFGS:
             r, r0 = out["rows"][arm][cfg], out["rows_without_composites"][arm][cfg]
@@ -209,15 +211,15 @@ def main():
             pen = out["penalty_term"][f"{arm} {cfg}"]
             tex.append(f" {cfg:7s} & {r['P@10']:.3f} & {r['mAP']:.3f} & {r['nDCG']:.3f} & {dcol} & {r0['mAP']:.3f} & {pen['median']:.3f} ({pen['mean']:.3f}) \\\\")
     tex.append("\\multicolumn{8}{l}{\\emph{Finding-weighted $-$ current, composites in the pool}} \\\\")
-    for cfg, c in out["finding_weighted_vs_current"].items():
+    for cfg, c in out[f"{VARIANT}_vs_current"].items():
         tex.append(f" {cfg:7s} & \\multicolumn{{3}}{{l}}{{}} & ${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm'])} & & \\\\")
-    tp = os.path.join(OUT_DIR, f"composites_candidates_rows_{DATE}.tex")
+    tp = os.path.join(OUT_DIR, f"composites_candidates_rows{SUFFIX}_{DATE}.tex")
     open(tp, "w").write("\n".join(tex) + "\n")
     print("\nladder within score:")
     for k, c in out["ladder_within_score"].items():
         print(f"  {k:40s} dmAP {c['delta']:+.3f} {c['ci95']} p_raw={c['p_raw']:.2g} Holm={c.get('p_holm_within_score')}")
-    print("finding-weighted vs current:")
-    for k, c in out["finding_weighted_vs_current"].items():
+    print(f"{VARIANT} vs current:")
+    for k, c in out[f"{VARIANT}_vs_current"].items():
         print(f"  {k:8s} dmAP {c['delta']:+.3f} {c['ci95']} p_raw={c['p_raw']:.2g} Holm={c['p_holm']}")
     print(f"-> {jp}\n-> {tp}")
 

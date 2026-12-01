@@ -136,10 +136,13 @@ def main():
     ap.add_argument("--finding-weighted", action="store_true",
                     help="score with the finding-weighted variant on top of the corrected arm (void fix on); outputs carry "
                          "the suffix _finding_weighted")
+    ap.add_argument("--containment-void", action="store_true",
+                    help="drop an underived containment (has_tumor with \"none\", the FLARE23 pool records) as a void axis "
+                         "(study lead, 2026-12-01); outputs carry the suffix _containment_void")
     args = ap.parse_args()
     import retrieval_core_variants as V
-    core.similarity = V.make_scorer(void_fix=True, finding_weighted=args.finding_weighted)
-    suffix = "_finding_weighted" if args.finding_weighted else ""
+    core.similarity = V.make_scorer(void_fix=True, finding_weighted=args.finding_weighted, containment_void=args.containment_void)
+    suffix = ("_finding_weighted" if args.finding_weighted else "") + ("_containment_void" if args.containment_void else "")
     os.makedirs(OUT_DIR, exist_ok=True)
     core.ORGAN_UNIVERSE = T.UNIVERSE
     pred, q113, P, n_graft = V.corrected_predicted_113(ROOT)

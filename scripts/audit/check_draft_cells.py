@@ -786,21 +786,24 @@ def table_p2():
     return out
 
 
-COMPOSITES = "results/queries/composites_cross_organ_2026-11-28.json"
+COMPOSITES = "results/queries/composites_cross_organ_2026-11-30.json"
 OPTIONAL["Table P.1"] = "semi-synthetic cross-organ composites (CMPB Appendix P, revision item 2); checked once the table carries this caption name"
 
 
 @table("Table P.1")
 def table_p1():
-    """As printed (Supplementary Appendix P): per Set A organ pair, n composites, Q5 recall and, for liver x kidney, Q4a
-    recall; the Set A / Set B counts and the Set B specificity from the appendix text."""
+    """As printed (Supplementary Appendix P): per Set A organ pair, n composites, the Q5 T rate (both lesions found;
+    under the fixed Q5 rule a two-organ composite is never F, so the predicted-side misses are U and the recall over
+    determinate pairs is 1.000 by construction), the Q5 indeterminate count and, for liver x kidney, Q4a recall; the
+    Set A / Set B counts and the Set B specificity (Q4a / Q4b; Q5 is U on every Set B composite) from the text."""
     src = COMPOSITES
     d = J(src)
     out = []
     for pair, blk in d["sets"]["A_two_lesions"].items():
         if pair == "_pooled":
             continue
-        cells = [thou(blk["n_composites"]), f(blk["families"]["Q5"]["recall"])]
+        q5 = blk["families"]["Q5"]
+        cells = [thou(blk["n_composites"]), f(q5["T_rate"]), thou(q5["N_U"])]
         if blk["families"]["Q4a"]["recall"] is not None:
             cells.append(f(blk["families"]["Q4a"]["recall"]))
         out.append((f"Set A {pair}", cells, src))
@@ -815,12 +818,11 @@ FINDING_WEIGHTED = "results/retrieval/finding_weighted/finding_weighted_2026-11-
 OPTIONAL["Table P.3"] = "finding-weighted score vs the published corrected arm (CMPB Appendix P, revision item 3); checked once the table carries this caption name"
 
 
-@table("Table P.3")
-def table_p3():
+def _variant_rows(src):
     """Per block and configuration: baseline mAP (= the published cell), variant mAP, dmAP [CI], Holm p (FV), top tie
     width median (baseline, variant), rank-10-cut-inside-a-tie share (baseline, variant); scan-identity rows: MRR
-    baseline/variant, dMRR [CI], Holm p (FS), twin tie width median baseline/variant."""
-    src = FINDING_WEIGHTED
+    baseline/variant, dMRR [CI], Holm p (FS), twin tie width median baseline/variant.  Shared by Tables P.3 and P.6
+    (finding_weighted_rerun.py output, either --variant)."""
     d = J(src)
     out = []
     g = lambda v: f"{v:g}"
@@ -837,6 +839,35 @@ def table_p3():
         cells = [f(r["MRR_baseline"]), f(r["MRR_variant"]), s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm_FS"]),
                  g(r["tie_width_median_baseline"]), g(r["tie_width_median_variant"])]
         out.append((f"scan identity {key}", cells, src))
+    return out
+
+
+@table("Table P.3")
+def table_p3():
+    return _variant_rows(FINDING_WEIGHTED)
+
+
+CONTAINMENT_VOID = "results/retrieval/containment_void/containment_void_2026-11-30.json"
+CONTAINMENT_VOID_CC = "results/retrieval/composites_candidates/composites_candidates_containment_void_2026-11-30.json"
+OPTIONAL["Table P.6"] = "underived containment treated as a void axis (study lead, 2026-12-01; sensitivity arm, number provisional); checked once the table carries this caption name"
+
+
+@table("Table P.6")
+def table_p6():
+    """The containment-void arm against the published corrected arm: the blocks and scan-identity rows of Table P.3's
+    layout, plus the composites-as-candidates rows (P@10, mAP, nDCG with the composites; mAP without) per score and
+    the containment-void minus current contrasts."""
+    if not os.path.exists(os.path.join(ROOT, CONTAINMENT_VOID)):
+        return []
+    out = _variant_rows(CONTAINMENT_VOID)
+    src = CONTAINMENT_VOID_CC
+    if os.path.exists(os.path.join(ROOT, src)):
+        d = J(src)
+        for arm in ("current", "containment_void"):
+            for cfg, r in d["rows"][arm].items():
+                out.append((f"composites as candidates {arm} {cfg}", [f(r["P@10"]), f(r["mAP"]), f(r["nDCG"]), f(d["rows_without_composites"][arm][cfg]["mAP"])], src))
+        for cfg, c in d["containment_void_vs_current"].items():
+            out.append((f"containment-void minus current {cfg}", [s(c["delta"]), s(c["ci95"][0]), s(c["ci95"][1]), pcell(c["p_holm"])], src))
     return out
 
 

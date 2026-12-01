@@ -1,0 +1,34 @@
+% containment-void score vs the corrected-arm baseline, both computed by scripts/retrieval/finding_weighted_rerun.py --variant containment_void, 2026-11-30.
+% Columns: configuration & baseline mAP & variant mAP & dmAP [95% CI] & p (Holm, FV) & top tie width median (baseline -> variant) & share of queries with the rank-10 cut inside a tie (baseline -> variant)
+\multicolumn{7}{l}{\emph{Primary benchmark (113 queries)}} \\
+ (i)     & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 10 $\rightarrow$ 10 & 0.71 $\rightarrow$ 0.71 \\
+ (ii)    & 0.967 & 0.967 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iii)   & 0.961 & 0.961 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iii')  & 0.928 & 0.928 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iv)    & 0.503 & 0.503 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 26 $\rightarrow$ 26 & 1.00 $\rightarrow$ 1.00 \\
+\multicolumn{7}{l}{\emph{Stress test (1,311-case pool)}} \\
+ (ii)    & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 10 $\rightarrow$ 52 & 0.82 $\rightarrow$ 1.00 \\
+ (iii)   & 0.916 & 0.921 & $+0.005$ [$+0.004$, $+0.006$] & $9\times10^{-4}$ & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iii')  & 0.749 & 0.750 & $+0.001$ [$+0.000$, $+0.001$] & $9\times10^{-4}$ & 10 $\rightarrow$ 52 & 0.82 $\rightarrow$ 1.00 \\
+ (iv)    & 0.334 & 0.334 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 26 $\rightarrow$ 26 & 1.00 $\rightarrow$ 1.00 \\
+\multicolumn{7}{l}{\emph{(a) within-dataset control}} \\
+ (ii)    & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iii)   & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+ (iii')  & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 9 $\rightarrow$ 9 & 0.81 $\rightarrow$ 0.81 \\
+\multicolumn{7}{l}{\emph{(b) single-organ $\rightarrow$ FLARE23}} \\
+ (ii)    & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 41 $\rightarrow$ 41 & 1.00 $\rightarrow$ 1.00 \\
+ (iii)   & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 25 $\rightarrow$ 25 & 1.00 $\rightarrow$ 1.00 \\
+ (iii')  & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 41 $\rightarrow$ 41 & 1.00 $\rightarrow$ 1.00 \\
+\multicolumn{7}{l}{\emph{(c) FLARE23 $\rightarrow$ single-organ}} \\
+ (ii)    & 0.660 & 0.871 & $+0.211$ [$+0.192$, $+0.231$] & $9\times10^{-4}$ & 3 $\rightarrow$ 15 & 0.91 $\rightarrow$ 0.91 \\
+ (iii)   & 0.660 & 0.871 & $+0.211$ [$+0.191$, $+0.231$] & $9\times10^{-4}$ & 3 $\rightarrow$ 15 & 0.91 $\rightarrow$ 0.91 \\
+ (iii')  & 1.000 & 1.000 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 12 $\rightarrow$ 12 & 1.00 $\rightarrow$ 1.00 \\
+\multicolumn{7}{l}{\emph{Scan identity (item 1): MRR, twin tie width}} \\
+ full_pool (ii) & 0.014 & 0.024 & $+0.010$ [$+0.006$, $+0.015$] & $4\times10^{-4}$ & 129 $\rightarrow$ 128 & --- \\
+ full_pool (iii) & 0.011 & 0.011 & $+0.000$ [$+0.000$, $+0.000$] & $4\times10^{-4}$ & 124 $\rightarrow$ 123.5 & --- \\
+ full_pool (iii') & 0.024 & 0.025 & $+0.001$ [$+0.000$, $+0.003$] & 0.005 & 127 $\rightarrow$ 128 & --- \\
+ full_pool (iv) & 0.003 & 0.003 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 1158 $\rightarrow$ 1158 & --- \\
+ flare23_only (ii) & 0.048 & 0.048 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 123.5 $\rightarrow$ 123.5 & --- \\
+ flare23_only (iii) & 0.046 & 0.046 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 123.5 $\rightarrow$ 123.5 & --- \\
+ flare23_only (iii') & 0.048 & 0.048 & $-0.000$ [$-0.000$, $-0.000$] & 0.035 & 123.5 $\rightarrow$ 123.5 & --- \\
+ flare23_only (iv) & 0.010 & 0.010 & $+0.000$ [$+0.000$, $+0.000$] & 1.000 & 1153 $\rightarrow$ 1153 & --- \\

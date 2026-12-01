@@ -51,7 +51,11 @@ import retrieval_core_variants as V                       # noqa: E402
 ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
 INP = os.path.join(ROOT, "results", "retrieval", "inputs")
 DATE = os.environ.get("FW_DATE", datetime.date.today().isoformat())
-OUT_DIR = os.path.join(ROOT, "results", "retrieval", "finding_weighted")
+VARIANT = "containment_void" if "--variant=containment_void" in sys.argv or "containment_void" in sys.argv else "finding_weighted"
+# --variant containment_void (study lead, 2026-12-01): the same blocks with retrieval_core_variants.containment_void=True
+# as the variant arm; outputs under results/retrieval/containment_void/containment_void_<date>.json and the scan-identity
+# variant file scan_identity_containment_void_<date>.json (scan_identity_retrieval.py --containment-void).
+OUT_DIR = os.path.join(ROOT, "results", "retrieval", VARIANT)
 B_BOOT, B_PERM, SEED = 5000, 20000, 20261003
 MODES = {"(i)": "proposed", "(ii)": "proposed", "(iii)": "coverage_blind", "(iii')": "imputed_absent", "(iv)": "base"}
 LABEL = {"(i)": "Reference phenotypes, support-restricted (upper bound)",
@@ -132,9 +136,9 @@ def main():
     exp_stress = t1311["tab:retrieval"]["corrected"]["rows"]
     exp_strata = t1311["tab:retrieval-strata"]["corrected"]
 
-    arms = {"baseline": V.make_scorer(void_fix=True, finding_weighted=False),
-            "variant": V.make_scorer(void_fix=True, finding_weighted=True)}
-    out = {"note": __doc__, "date": DATE, "seed": SEED, "B_boot": B_BOOT, "B_perm": B_PERM,
+    arms = {"baseline": V.make_scorer(void_fix=True),
+            "variant": V.make_scorer(void_fix=True, **{VARIANT: True})}
+    out = {"note": __doc__, "variant": VARIANT, "date": DATE, "seed": SEED, "B_boot": B_BOOT, "B_perm": B_PERM,
            "pool": {"n_queries": len(q113), "n_flare23": len(flare), "n_pool": len(cids), "predicted_records": "reissue_2026-10-01 + P sub-site on the predicted side", "n_subsite_grafted": n_graft},
            "blocks": {}, "reproduction": {}, "contrasts_variant_vs_baseline": {}, "ladder_under_variant": {}}
     rng = np.random.default_rng(SEED)
@@ -250,13 +254,16 @@ def main():
     # ---- item 1 under the variant (scan_identity_retrieval.py, run twice: plain and --finding-weighted)
     si_dir = os.path.join(ROOT, "results", "retrieval", "scan_identity")
     si = {}
-    for arm, fn in (("baseline", f"scan_identity_{DATE}.json"), ("variant", f"scan_identity_finding_weighted_{DATE}.json")):
+    import glob
+    base_si = sorted(f for f in glob.glob(os.path.join(si_dir, "scan_identity_????-??-??.json")))      # latest baseline run
+    si_files = {"baseline": os.path.basename(base_si[-1]) if base_si else f"scan_identity_{DATE}.json",
+                "variant": f"scan_identity_{VARIANT}_{DATE}.json"}
+    for arm, fn in si_files.items():
         fp_ = os.path.join(si_dir, fn)
         if os.path.exists(fp_):
             si[arm] = json.load(open(fp_))
     if len(si) == 2:
-        out["scan_identity"] = {"source": {a: os.path.relpath(os.path.join(si_dir, f), ROOT) for a, f in
-                                           (("baseline", f"scan_identity_{DATE}.json"), ("variant", f"scan_identity_finding_weighted_{DATE}.json"))},
+        out["scan_identity"] = {"source": {a: os.path.relpath(os.path.join(si_dir, f), ROOT) for a, f in si_files.items()},
                                 "rows": {}}
         rng_si = np.random.default_rng(SEED)
         raw_si = {}
@@ -279,7 +286,7 @@ def main():
             print(f"scan-id {key:20s} MRR {r['MRR_baseline']:.3f} -> {r['MRR_variant']:.3f}  tie width median {r['tie_width_median_baseline']:g} -> {r['tie_width_median_variant']:g}  "
                   f"dMRR {r['dMRR']['delta']:+.3f} {r['dMRR']['ci95']} Holm={r['dMRR']['p_holm_FS']}")
 
-    jp = os.path.join(OUT_DIR, f"finding_weighted_{DATE}.json")
+    jp = os.path.join(OUT_DIR, f"{VARIANT}_{DATE}.json")
     json.dump(out, open(jp, "w"), indent=1)
 
     # ---- LaTeX rows: block, cfg, baseline mAP, variant mAP, dmAP [CI], p (Holm FV), top tie width median b -> v, cut10 share b -> v
@@ -288,7 +295,7 @@ def main():
             return f"{p:.3f}"
         m, e = f"{p:.1e}".split("e")
         return f"${m.rstrip('0').rstrip('.')}\\times10^{{{int(e)}}}$"
-    tex = [f"% Finding-weighted score vs the corrected-arm baseline, both computed by scripts/retrieval/finding_weighted_rerun.py, {DATE}.",
+    tex = [f"% {VARIANT.replace('_', '-')} score vs the corrected-arm baseline, both computed by scripts/retrieval/finding_weighted_rerun.py --variant {VARIANT}, {DATE}.",
            "% Columns: configuration & baseline mAP & variant mAP & dmAP [95% CI] & p (Holm, FV) & top tie width median (baseline -> variant) & share of queries with the rank-10 cut inside a tie (baseline -> variant)"]
     titles = {"primary": "Primary benchmark (113 queries)", "stress": "Stress test (1,311-case pool)", "strata_a": "(a) within-dataset control",
               "strata_b": "(b) single-organ $\\rightarrow$ FLARE23", "strata_c": "(c) FLARE23 $\\rightarrow$ single-organ"}
@@ -306,7 +313,7 @@ def main():
             c = r["dMRR"]
             tex.append(f" {key} & {r['MRR_baseline']:.3f} & {r['MRR_variant']:.3f} & ${c['delta']:+.3f}$ [${c['ci95'][0]:+.3f}$, ${c['ci95'][1]:+.3f}$] & {fp(c['p_holm_FS'])} & "
                        f"{r['tie_width_median_baseline']:g} $\\rightarrow$ {r['tie_width_median_variant']:g} & --- \\\\")
-    tp = os.path.join(OUT_DIR, f"finding_weighted_rows_{DATE}.tex")
+    tp = os.path.join(OUT_DIR, f"{VARIANT}_rows_{DATE}.tex")
     open(tp, "w").write("\n".join(tex) + "\n")
     print("\nvariant vs baseline:")
     for k, c in out["contrasts_variant_vs_baseline"].items():

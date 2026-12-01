@@ -1,0 +1,1373 @@
+{
+ "note": "Finding-weighted score: the primary benchmark, the stress test and the stratified table re-run with the variant\n(CMPB revision, study lead's item 3, 2026-11-27).  Item 1 (scan identity) is re-run by\n`scan_identity_retrieval.py --finding-weighted`.\n\nVariant (retrieval_core_variants.similarity_v, finding_weighted=True): each compared organ carries weight 1 if a\nfinding is recorded on either side and 0 if both sides record no finding; S is the weighted mean of the per-organ\nagreements, and S = 0 when the two records agree only on absence.  The manuscript's future-work sentence:\n\"weighting per-organ agreement by the presence of a finding would remove the uninformative observed-absent ties at\nS = 1\".\n\nBaseline = the corrected arm of the manuscript's tables, reproduced here from the public files: system records =\ncorpora/reissue_2026-10-01 predicted records with the P sub-site word on the predicted side\n(retrieval_core_variants.corrected_predicted_113: the per-case overlay the corrected arm applies to both sides),\nreference records = results/retrieval/inputs/reference_records_published_corrected_113.json (P), void fix on, stress\npool = the 113 + corpora/reissue_2026-10-03/corpus_flare23_kg_dedup_1311.json (1,198; 1,311 cases), Table 4 (stress test)\nuniverse, candidate order = pool order with a stable sort (retrieval_tables_789).  Every exported corrected row of the\nprimary benchmark, the stress test and the three strata reproduces cell for cell (P@5, P@10, mAP, nDCG, spurious@10,\nmismatch@10, n); the script asserts it and the status is written to the JSON.  (The 2026-11-28 first run used the\nre-issue's own \"unknown\" sub-site on the predicted side and differed on the (iii), (iii') and stress (iv) rows; that\nwas the vocabulary, not the tie order.)\n\nBlocks: primary (113 queries, relevance = the corrected labels, which equal relevant() on the P reference records),\nstress (113 queries vs the 1,311 pool, construction-defined relevance), strata (a) within-dataset, (b) single-organ\n-> FLARE23, (c) FLARE23 -> single-organ.  Configurations (i)-(iv) where the table has them.\n\nTie statistics per query: top tie width (candidates at the maximal score), number of distinct score levels, and\nwhether the rank-10 cut falls inside a tie group (the top-10 is then decided by candidate order).  Reported as\nmedians / shares per configuration, baseline and variant.\n\nStatistics: variant - baseline paired \u0394mAP per configuration (query-level bootstrap 95% CI, B = 5,000; sign-flip\npermutation p, B = 20,000, p = (k+1)/(B+1); seed 20261003), one step-down Holm over the family FV of all\nvariant-vs-baseline contrasts; and, under the variant, the comparator-vs-(ii) contrasts of each table with Holm\nwithin the block (as the tables do), so the reader sees whether the ladder holds.\n\n-> results/retrieval/finding_weighted/finding_weighted_<date>.json, finding_weighted_rows_<date>.tex\n",
+ "variant": "containment_void",
+ "date": "2026-11-30",
+ "seed": 20261003,
+ "B_boot": 5000,
+ "B_perm": 20000,
+ "pool": {
+  "n_queries": 113,
+  "n_flare23": 1198,
+  "n_pool": 1311,
+  "predicted_records": "reissue_2026-10-01 + P sub-site on the predicted side",
+  "n_subsite_grafted": 56
+ },
+ "blocks": {
+  "primary": {
+   "baseline": {
+    "(i)": {
+     "label": "Reference phenotypes, support-restricted (upper bound)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.993,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 10.0,
+      "top_tie_width_IQR": [
+       6.0,
+       14.0
+      ],
+      "top_tie_width_mean": 9.9,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 0.708
+     }
+    },
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.979,
+     "mAP": 0.967,
+     "nDCG": 0.99,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.978,
+     "mAP": 0.961,
+     "nDCG": 0.989,
+     "spurious@10": 0.002,
+     "mismatch@10": 0.002,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 9.6,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 113,
+     "P@5": 0.973,
+     "P@10": 0.943,
+     "mAP": 0.928,
+     "nDCG": 0.957,
+     "spurious@10": 0.049,
+     "mismatch@10": 0.042,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.6,
+      "levels_median": 5.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iv)": {
+     "label": "Predicted, organ-agnostic baseline",
+     "n_queries": 113,
+     "P@5": 0.478,
+     "P@10": 0.435,
+     "mAP": 0.503,
+     "nDCG": 0.439,
+     "spurious@10": 0.564,
+     "mismatch@10": 0.549,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 26.0,
+      "top_tie_width_IQR": [
+       11.0,
+       28.0
+      ],
+      "top_tie_width_mean": 19.6,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   },
+   "variant": {
+    "(i)": {
+     "label": "Reference phenotypes, support-restricted (upper bound)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.993,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 10.0,
+      "top_tie_width_IQR": [
+       6.0,
+       14.0
+      ],
+      "top_tie_width_mean": 9.9,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 0.708
+     }
+    },
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.979,
+     "mAP": 0.967,
+     "nDCG": 0.99,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 113,
+     "P@5": 1.0,
+     "P@10": 0.978,
+     "mAP": 0.961,
+     "nDCG": 0.989,
+     "spurious@10": 0.002,
+     "mismatch@10": 0.002,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 9.6,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 113,
+     "P@5": 0.973,
+     "P@10": 0.943,
+     "mAP": 0.928,
+     "nDCG": 0.957,
+     "spurious@10": 0.049,
+     "mismatch@10": 0.042,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.6,
+      "levels_median": 5.0,
+      "cut10_in_tie_share": 0.814
+     }
+    },
+    "(iv)": {
+     "label": "Predicted, organ-agnostic baseline",
+     "n_queries": 113,
+     "P@5": 0.478,
+     "P@10": 0.435,
+     "mAP": 0.503,
+     "nDCG": 0.439,
+     "spurious@10": 0.564,
+     "mismatch@10": 0.549,
+     "ties": {
+      "n": 113,
+      "top_tie_width_median": 26.0,
+      "top_tie_width_IQR": [
+       11.0,
+       28.0
+      ],
+      "top_tie_width_mean": 19.6,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   }
+  },
+  "stress": {
+   "baseline": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 1.0,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 10.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 9.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.817
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.98,
+     "mAP": 0.916,
+     "nDCG": 0.986,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 7.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 0.749,
+     "nDCG": 0.997,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 10.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 10.4,
+      "levels_median": 11.0,
+      "cut10_in_tie_share": 0.817
+     }
+    },
+    "(iv)": {
+     "label": "Predicted, organ-agnostic baseline",
+     "n_queries": 109,
+     "P@5": 0.481,
+     "P@10": 0.44,
+     "mAP": 0.334,
+     "nDCG": 0.444,
+     "spurious@10": 0.557,
+     "mismatch@10": 0.56,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 26.0,
+      "top_tie_width_IQR": [
+       11.0,
+       28.0
+      ],
+      "top_tie_width_mean": 21.0,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   },
+   "variant": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 1.0,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 52.0,
+      "top_tie_width_IQR": [
+       34.0,
+       102.0
+      ],
+      "top_tie_width_mean": 62.4,
+      "levels_median": 5.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.98,
+     "mAP": 0.921,
+     "nDCG": 0.986,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 7.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 0.75,
+     "nDCG": 0.997,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 52.0,
+      "top_tie_width_IQR": [
+       34.0,
+       102.0
+      ],
+      "top_tie_width_mean": 62.4,
+      "levels_median": 8.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iv)": {
+     "label": "Predicted, organ-agnostic baseline",
+     "n_queries": 109,
+     "P@5": 0.481,
+     "P@10": 0.44,
+     "mAP": 0.334,
+     "nDCG": 0.444,
+     "spurious@10": 0.557,
+     "mismatch@10": 0.56,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 26.0,
+      "top_tie_width_IQR": [
+       11.0,
+       28.0
+      ],
+      "top_tie_width_mean": 21.0,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   }
+  },
+  "strata_a": {
+   "baseline": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    }
+   },
+   "variant": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 0.998,
+     "P@10": 0.978,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 9.0,
+      "top_tie_width_IQR": [
+       5.0,
+       11.0
+      ],
+      "top_tie_width_mean": 8.9,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.807
+     }
+    }
+   }
+  },
+  "strata_b": {
+   "baseline": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 41.0,
+      "top_tie_width_IQR": [
+       25.0,
+       92.0
+      ],
+      "top_tie_width_mean": 54.1,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 25.0,
+      "top_tie_width_IQR": [
+       16.0,
+       66.0
+      ],
+      "top_tie_width_mean": 36.8,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 41.0,
+      "top_tie_width_IQR": [
+       25.0,
+       91.0
+      ],
+      "top_tie_width_mean": 53.9,
+      "levels_median": 8.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   },
+   "variant": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 41.0,
+      "top_tie_width_IQR": [
+       25.0,
+       92.0
+      ],
+      "top_tie_width_mean": 54.1,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 25.0,
+      "top_tie_width_IQR": [
+       16.0,
+       66.0
+      ],
+      "top_tie_width_mean": 36.8,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 109,
+     "P@5": 1.0,
+     "P@10": 0.995,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": 0.0,
+     "ties": {
+      "n": 109,
+      "top_tie_width_median": 41.0,
+      "top_tie_width_IQR": [
+       25.0,
+       92.0
+      ],
+      "top_tie_width_mean": 54.1,
+      "levels_median": 7.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   }
+  },
+  "strata_c": {
+   "baseline": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 480,
+     "P@5": 0.533,
+     "P@10": 0.713,
+     "mAP": 0.66,
+     "nDCG": 0.644,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 3.0,
+      "top_tie_width_IQR": [
+       1.0,
+       3.0
+      ],
+      "top_tie_width_mean": 2.3,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.912
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 480,
+     "P@5": 0.533,
+     "P@10": 0.713,
+     "mAP": 0.66,
+     "nDCG": 0.644,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 3.0,
+      "top_tie_width_IQR": [
+       1.0,
+       3.0
+      ],
+      "top_tie_width_mean": 2.3,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 0.912
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 480,
+     "P@5": 0.921,
+     "P@10": 0.845,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 12.0,
+      "top_tie_width_IQR": [
+       7.0,
+       17.0
+      ],
+      "top_tie_width_mean": 12.3,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   },
+   "variant": {
+    "(ii)": {
+     "label": "Predicted phenotypes, support-restricted (proposed)",
+     "n_queries": 480,
+     "P@5": 0.798,
+     "P@10": 0.798,
+     "mAP": 0.871,
+     "nDCG": 0.852,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 15.0,
+      "top_tie_width_IQR": [
+       11.0,
+       18.0
+      ],
+      "top_tie_width_mean": 14.6,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 0.912
+     }
+    },
+    "(iii)": {
+     "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+     "n_queries": 480,
+     "P@5": 0.798,
+     "P@10": 0.798,
+     "mAP": 0.871,
+     "nDCG": 0.852,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 15.0,
+      "top_tie_width_IQR": [
+       11.0,
+       18.0
+      ],
+      "top_tie_width_mean": 14.6,
+      "levels_median": 3.0,
+      "cut10_in_tie_share": 0.912
+     }
+    },
+    "(iii')": {
+     "label": "Predicted, imputed absence (one-sided organs may agree)",
+     "n_queries": 480,
+     "P@5": 0.921,
+     "P@10": 0.845,
+     "mAP": 1.0,
+     "nDCG": 1.0,
+     "spurious@10": 0.0,
+     "mismatch@10": null,
+     "ties": {
+      "n": 480,
+      "top_tie_width_median": 12.0,
+      "top_tie_width_IQR": [
+       7.0,
+       17.0
+      ],
+      "top_tie_width_mean": 12.3,
+      "levels_median": 4.0,
+      "cut10_in_tie_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "reproduction": {
+  "primary": {
+   "(i)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(ii)": {
+    "exact": true,
+    "mine_mAP": 0.967,
+    "exported_mAP": 0.967
+   },
+   "(iii)": {
+    "exact": true,
+    "mine_mAP": 0.961,
+    "exported_mAP": 0.961
+   },
+   "(iii')": {
+    "exact": true,
+    "mine_mAP": 0.928,
+    "exported_mAP": 0.928
+   },
+   "(iv)": {
+    "exact": true,
+    "mine_mAP": 0.503,
+    "exported_mAP": 0.503
+   }
+  },
+  "stress": {
+   "(ii)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(iii)": {
+    "exact": true,
+    "mine_mAP": 0.916,
+    "exported_mAP": 0.916
+   },
+   "(iii')": {
+    "exact": true,
+    "mine_mAP": 0.749,
+    "exported_mAP": 0.749
+   },
+   "(iv)": {
+    "exact": true,
+    "mine_mAP": 0.334,
+    "exported_mAP": 0.334
+   }
+  },
+  "strata_a": {
+   "(ii)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(iii)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(iii')": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   }
+  },
+  "strata_b": {
+   "(ii)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(iii)": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   },
+   "(iii')": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   }
+  },
+  "strata_c": {
+   "(ii)": {
+    "exact": true,
+    "mine_mAP": 0.66,
+    "exported_mAP": 0.66
+   },
+   "(iii)": {
+    "exact": true,
+    "mine_mAP": 0.66,
+    "exported_mAP": 0.66
+   },
+   "(iii')": {
+    "exact": true,
+    "mine_mAP": 1.0,
+    "exported_mAP": 1.0
+   }
+  }
+ },
+ "contrasts_variant_vs_baseline": {
+  "primary (i)": {
+   "n_common": 113,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "primary (ii)": {
+   "n_common": 113,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "primary (iii)": {
+   "n_common": 113,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "primary (iii')": {
+   "n_common": 113,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "primary (iv)": {
+   "n_common": 113,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "stress (ii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "stress (iii)": {
+   "n_common": 109,
+   "delta": 0.005,
+   "ci95": [
+    0.004,
+    0.006
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_FV": 0.0009
+  },
+  "stress (iii')": {
+   "n_common": 109,
+   "delta": 0.001,
+   "ci95": [
+    0.0,
+    0.001
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_FV": 0.0009
+  },
+  "stress (iv)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_a (ii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_a (iii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_a (iii')": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_b (ii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_b (iii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_b (iii')": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  },
+  "strata_c (ii)": {
+   "n_common": 480,
+   "delta": 0.211,
+   "ci95": [
+    0.192,
+    0.231
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_FV": 0.0009
+  },
+  "strata_c (iii)": {
+   "n_common": 480,
+   "delta": 0.211,
+   "ci95": [
+    0.191,
+    0.231
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_FV": 0.0009
+  },
+  "strata_c (iii')": {
+   "n_common": 480,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_FV": 1.0
+  }
+ },
+ "ladder_under_variant": {
+  "primary (i)": {
+   "n_common": 113,
+   "delta": 0.033,
+   "ci95": [
+    0.025,
+    0.042
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.0002
+  },
+  "primary (iii)": {
+   "n_common": 113,
+   "delta": -0.006,
+   "ci95": [
+    -0.01,
+    -0.003
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.0002
+  },
+  "primary (iii')": {
+   "n_common": 113,
+   "delta": -0.039,
+   "ci95": [
+    -0.065,
+    -0.018
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.0002
+  },
+  "primary (iv)": {
+   "n_common": 113,
+   "delta": -0.464,
+   "ci95": [
+    -0.499,
+    -0.43
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.0002
+  },
+  "stress (iii)": {
+   "n_common": 109,
+   "delta": -0.079,
+   "ci95": [
+    -0.097,
+    -0.063
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.00015
+  },
+  "stress (iii')": {
+   "n_common": 109,
+   "delta": -0.25,
+   "ci95": [
+    -0.27,
+    -0.231
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.00015
+  },
+  "stress (iv)": {
+   "n_common": 109,
+   "delta": -0.666,
+   "ci95": [
+    -0.7,
+    -0.631
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.00015
+  },
+  "strata_b (iii)": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_block": 1.0
+  },
+  "strata_b (iii')": {
+   "n_common": 109,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_block": 1.0
+  },
+  "strata_c (iii)": {
+   "n_common": 480,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_raw": 1.0,
+   "p_holm_block": 1.0
+  },
+  "strata_c (iii')": {
+   "n_common": 480,
+   "delta": 0.129,
+   "ci95": [
+    0.118,
+    0.139
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_block": 0.0001
+  }
+ },
+ "family_FV": "18 variant-vs-baseline dmAP contrasts (every block x configuration), one step-down Holm",
+ "strata_a_identity_under_variant": {
+  "(iii)": true,
+  "(iii')": true
+ },
+ "scan_identity": {
+  "source": {
+   "baseline": "results/retrieval/scan_identity/scan_identity_2026-11-28.json",
+   "variant": "results/retrieval/scan_identity/scan_identity_containment_void_2026-11-30.json"
+  },
+  "rows": {
+   "full_pool (ii)": {
+    "MRR_baseline": 0.014,
+    "MRR_variant": 0.024,
+    "recall10_baseline": 0.0,
+    "recall10_variant": 0.054,
+    "tie_width_median_baseline": 129.0,
+    "tie_width_median_variant": 128.0,
+    "rank_median_baseline": 118.5,
+    "rank_median_variant": 105.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.01,
+     "ci95": [
+      0.006,
+      0.015
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_FS": 0.0004
+    }
+   },
+   "full_pool (iii)": {
+    "MRR_baseline": 0.011,
+    "MRR_variant": 0.011,
+    "recall10_baseline": 0.0,
+    "recall10_variant": 0.0,
+    "tie_width_median_baseline": 124.0,
+    "tie_width_median_variant": 123.5,
+    "rank_median_baseline": 125.0,
+    "rank_median_variant": 124.5,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_raw": 4.999750012499375e-05,
+     "p_holm_FS": 0.0004
+    }
+   },
+   "full_pool (iii')": {
+    "MRR_baseline": 0.024,
+    "MRR_variant": 0.025,
+    "recall10_baseline": 0.045,
+    "recall10_variant": 0.054,
+    "tie_width_median_baseline": 127.0,
+    "tie_width_median_variant": 128.0,
+    "rank_median_baseline": 96.5,
+    "rank_median_variant": 95.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.001,
+     "ci95": [
+      0.0,
+      0.003
+     ],
+     "p_raw": 0.0008999550022498875,
+     "p_holm_FS": 0.0054
+    }
+   },
+   "full_pool (iv)": {
+    "MRR_baseline": 0.003,
+    "MRR_variant": 0.003,
+    "recall10_baseline": 0.0,
+    "recall10_variant": 0.0,
+    "tie_width_median_baseline": 1158.0,
+    "tie_width_median_variant": 1158.0,
+    "rank_median_baseline": 498.0,
+    "rank_median_variant": 498.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_raw": 1.0,
+     "p_holm_FS": 1.0
+    }
+   },
+   "flare23_only (ii)": {
+    "MRR_baseline": 0.048,
+    "MRR_variant": 0.048,
+    "recall10_baseline": 0.107,
+    "recall10_variant": 0.107,
+    "tie_width_median_baseline": 123.5,
+    "tie_width_median_variant": 123.5,
+    "rank_median_baseline": 86.0,
+    "rank_median_variant": 86.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_raw": 1.0,
+     "p_holm_FS": 1.0
+    }
+   },
+   "flare23_only (iii)": {
+    "MRR_baseline": 0.046,
+    "MRR_variant": 0.046,
+    "recall10_baseline": 0.107,
+    "recall10_variant": 0.107,
+    "tie_width_median_baseline": 123.5,
+    "tie_width_median_variant": 123.5,
+    "rank_median_baseline": 86.5,
+    "rank_median_variant": 86.5,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_raw": 1.0,
+     "p_holm_FS": 1.0
+    }
+   },
+   "flare23_only (iii')": {
+    "MRR_baseline": 0.048,
+    "MRR_variant": 0.048,
+    "recall10_baseline": 0.107,
+    "recall10_variant": 0.107,
+    "tie_width_median_baseline": 123.5,
+    "tie_width_median_variant": 123.5,
+    "rank_median_baseline": 86.0,
+    "rank_median_variant": 86.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": -0.0,
+     "ci95": [
+      -0.0,
+      -0.0
+     ],
+     "p_raw": 0.006899655017249137,
+     "p_holm_FS": 0.0345
+    }
+   },
+   "flare23_only (iv)": {
+    "MRR_baseline": 0.01,
+    "MRR_variant": 0.01,
+    "recall10_baseline": 0.018,
+    "recall10_variant": 0.018,
+    "tie_width_median_baseline": 1153.0,
+    "tie_width_median_variant": 1153.0,
+    "rank_median_baseline": 386.0,
+    "rank_median_variant": 386.0,
+    "dMRR": {
+     "n_common": 112,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_raw": 1.0,
+     "p_holm_FS": 1.0
+    }
+   }
+  },
+  "family_FS": "8 variant-vs-baseline dMRR contrasts, one step-down Holm"
+ }
+}

@@ -1,0 +1,15 @@
+% Retrieval with the Set A composites as candidates (1,311 pool + 3,948 two-lesion composites, own-case composites excluded per query), 2026-11-30,
+% scripts/retrieval/composites_as_candidates.py. Columns: configuration & P@10 & mAP & nDCG & dmAP vs (ii) [95% CI] & p (Holm within score) &
+% mAP on the 1,311 pool alone & penalty term median (mean): S(query, same-organ source) - S(query, composite) over relevant composites
+\multicolumn{8}{l}{\emph{Current score (corrected arm)}} \\
+ (ii)    & 1.000 & 1.000 & 1.000 & --- & --- & 1.000 & 0.000 (0.000) \\
+ (iii)   & 0.991 & 0.991 & 0.993 & $-0.009$ [$-0.013$, $-0.006$] & $1\times10^{-4}$ & 0.916 & 0.333 (0.381) \\
+ (iii')  & 0.995 & 0.474 & 0.997 & $-0.526$ [$-0.543$, $-0.511$] & $1\times10^{-4}$ & 0.749 & 0.333 (0.367) \\
+\multicolumn{8}{l}{\emph{Containment-void score}} \\
+ (ii)    & 1.000 & 0.996 & 1.000 & --- & --- & 1.000 & 0.000 (0.000) \\
+ (iii)   & 0.991 & 0.993 & 0.993 & $-0.003$ [$-0.007$, $-0.000$] & 0.059 & 0.921 & 0.333 (0.381) \\
+ (iii')  & 0.995 & 0.473 & 0.997 & $-0.524$ [$-0.540$, $-0.507$] & $1\times10^{-4}$ & 0.750 & 0.333 (0.367) \\
+\multicolumn{8}{l}{\emph{Finding-weighted $-$ current, composites in the pool}} \\
+ (ii)    & \multicolumn{3}{l}{} & $-0.004$ [$-0.005$, $-0.002$] & $1.5\times10^{-4}$ & & \\
+ (iii)   & \multicolumn{3}{l}{} & $+0.002$ [$+0.001$, $+0.004$] & $1.5\times10^{-4}$ & & \\
+ (iii')  & \multicolumn{3}{l}{} & $-0.001$ [$-0.002$, $-0.001$] & $1.5\times10^{-4}$ & & \\

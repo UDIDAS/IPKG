@@ -1,0 +1,320 @@
+{
+ "note": "Retrieval with the two-lesion composites as candidates (CMPB revision, study lead's request of 2026-11-28).\n\nQuestion.  The real corpora never exercise the false-penalty term of the coverage-blind scores: no pool member carries\na finding in an organ a single-organ query cannot observe.  The Set A composites of queries/query_suite_composites.py\ndo (a LiTS liver joined with a KiTS23 kidney observes {liver, kidney} with a lesion in each), so with them in the pool\na liver query meets candidates whose liver matches it and whose kidney it cannot see.  Under (ii) that kidney is\nignored; under (iii) it is a mismatch; under (iii') the query is imputed \"no finding\" there and disagrees.  The\nfinding-weighted score removes the observed-absent ties but keeps this term (the kidney carries a finding, w = 1), so\nthe question is whether ignoring observability still costs mAP under finding-weighting.\n\nPool.  The 1,311-case stress pool (113 single-organ predicted records of the corrected arm + 1,198 FLARE23 records,\nretrieval_core_variants.corrected_predicted_113 / corpora/reissue_2026-10-03) plus Set A: every unordered pair of\nsingle-organ cases from two different collections, joined as in query_suite_composites.join (union of the\nobservability sets and of the organ tables; system side from the predicted records, reference side from the P\nreference records).  LiTS x KiTS23 756, LiTS x MSD 1,176, KiTS23 x MSD 2,016 = 3,948 composites.  For each query the\ncomposites that contain the query's own case are left out, as the query itself is (a composite of the query and\nanother case is the query's own record plus one organ); the candidate counts are written to the JSON.  Relevance is\nconstruction-defined exactly as in the stress test (Table 4): relevant() on the records the ranker sees, a\ncomposite's record being the join of its sources' predicted records, so the rows on the 1,311 pool alone reproduce\nTable 4's (ii), (iii), (iii') cells and the composites' effect is read against them.  (The P reference composites are\nbuilt too and written out for the record; they are not used for relevance.)  Candidate order = pool order (113,\nFLARE23, composites), stable sort.\n\nScores.  Current (the corrected arm: void fix) and finding-weighted (void fix + finding weighting), configurations\n(ii), (iii), (iii').  Per configuration: P@5, P@10, mAP, nDCG; dmAP vs (ii) within the score (paired query-level\nbootstrap 95% CI, B = 5,000; sign-flip permutation p, B = 20,000, p = (k + 1) / (B + 1); seed 20261003; Holm step-down\nwithin the score over its two contrasts); dmAP finding-weighted minus current per configuration (Holm over the three).\nThe same rows on the 1,311 pool without the composites are recomputed beside them, so the cost of the composites is\nread off the same run.\n\nPenalty term, measured directly.  For every (query, relevant composite) pair, S(query, the composite's same-organ\nsource record) - S(query, composite): the score the composite loses for the finding in the organ the query cannot\nobserve.  Zero under (ii) by construction; reported as median and mean per configuration and score.\n\n-> results/retrieval/composites_candidates/composites_candidates_<date>.json, composites_candidates_rows_<date>.tex\n",
+ "date": "2026-11-30",
+ "seed": 20261003,
+ "B_boot": 5000,
+ "B_perm": 20000,
+ "pool": {
+  "n_queries": 113,
+  "n_flare23": 1198,
+  "n_composites": 3948,
+  "composites_by_pair": {
+   "lits x kits": 756,
+   "lits x msd": 1176,
+   "kits x msd": 2016
+  },
+  "candidates_per_query": {
+   "min": 5166,
+   "max": 5201,
+   "by_dataset": {
+    "kits": 5181,
+    "lits": 5166,
+    "msd": 5201
+   }
+  },
+  "relevant_composites_per_query_median": 2508.0,
+  "predicted_records": "reissue_2026-10-01 with the P sub-site word on the predicted side (56 pancreas entries), the corrected arm"
+ },
+ "rows": {
+  "current": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 1.0,
+    "mAP": 1.0,
+    "nDCG": 1.0,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 109,
+    "P@5": 0.998,
+    "P@10": 0.991,
+    "mAP": 0.991,
+    "nDCG": 0.993,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 0.995,
+    "mAP": 0.474,
+    "nDCG": 0.997,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   }
+  },
+  "containment_void": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 1.0,
+    "mAP": 0.996,
+    "nDCG": 1.0,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 109,
+    "P@5": 0.998,
+    "P@10": 0.991,
+    "mAP": 0.993,
+    "nDCG": 0.993,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 0.995,
+    "mAP": 0.473,
+    "nDCG": 0.997,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   }
+  }
+ },
+ "rows_without_composites": {
+  "current": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 1.0,
+    "mAP": 1.0,
+    "nDCG": 1.0,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0,
+    "reproduces_table5": true
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 109,
+    "P@5": 0.998,
+    "P@10": 0.98,
+    "mAP": 0.916,
+    "nDCG": 0.986,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0,
+    "reproduces_table5": true
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 0.995,
+    "mAP": 0.749,
+    "nDCG": 0.997,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0,
+    "reproduces_table5": true
+   }
+  },
+  "containment_void": {
+   "(ii)": {
+    "label": "Predicted phenotypes, support-restricted (proposed)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 1.0,
+    "mAP": 1.0,
+    "nDCG": 1.0,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii)": {
+    "label": "Predicted, coverage-blind (one-sided organs $=$ mismatch)",
+    "n_queries": 109,
+    "P@5": 0.998,
+    "P@10": 0.98,
+    "mAP": 0.921,
+    "nDCG": 0.986,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   },
+   "(iii')": {
+    "label": "Predicted, imputed absence (one-sided organs may agree)",
+    "n_queries": 109,
+    "P@5": 1.0,
+    "P@10": 0.995,
+    "mAP": 0.75,
+    "nDCG": 0.997,
+    "spurious@10": 0.0,
+    "mismatch@10": 0.0
+   }
+  }
+ },
+ "ladder_within_score": {
+  "current (iii) with composites": {
+   "n_common": 109,
+   "delta": -0.009,
+   "ci95": [
+    -0.013,
+    -0.006
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": 0.0001
+  },
+  "current (iii) without composites": {
+   "n_common": 109,
+   "delta": -0.084,
+   "ci95": [
+    -0.101,
+    -0.067
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": null
+  },
+  "current (iii') with composites": {
+   "n_common": 109,
+   "delta": -0.526,
+   "ci95": [
+    -0.543,
+    -0.511
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": 0.0001
+  },
+  "current (iii') without composites": {
+   "n_common": 109,
+   "delta": -0.251,
+   "ci95": [
+    -0.271,
+    -0.232
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": null
+  },
+  "containment_void (iii) with composites": {
+   "n_common": 109,
+   "delta": -0.003,
+   "ci95": [
+    -0.007,
+    -0.0
+   ],
+   "p_raw": 0.05874706264686766,
+   "p_holm_within_score": 0.05875
+  },
+  "containment_void (iii) without composites": {
+   "n_common": 109,
+   "delta": -0.079,
+   "ci95": [
+    -0.097,
+    -0.063
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": null
+  },
+  "containment_void (iii') with composites": {
+   "n_common": 109,
+   "delta": -0.524,
+   "ci95": [
+    -0.54,
+    -0.507
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": 0.0001
+  },
+  "containment_void (iii') without composites": {
+   "n_common": 109,
+   "delta": -0.25,
+   "ci95": [
+    -0.27,
+    -0.232
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm_within_score": null
+  }
+ },
+ "variant": "containment_void",
+ "containment_void_vs_current": {
+  "(ii)": {
+   "n_common": 109,
+   "delta": -0.004,
+   "ci95": [
+    -0.005,
+    -0.002
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm": 0.00015
+  },
+  "(iii)": {
+   "n_common": 109,
+   "delta": 0.002,
+   "ci95": [
+    0.001,
+    0.004
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm": 0.00015
+  },
+  "(iii')": {
+   "n_common": 109,
+   "delta": -0.001,
+   "ci95": [
+    -0.002,
+    -0.001
+   ],
+   "p_raw": 4.999750012499375e-05,
+   "p_holm": 0.00015
+  }
+ },
+ "penalty_term": {
+  "current (ii)": {
+   "n_pairs": 234744,
+   "median": 0.0,
+   "mean": 0.0,
+   "share_positive": 0.0
+  },
+  "current (iii)": {
+   "n_pairs": 234744,
+   "median": 0.3333,
+   "mean": 0.3806,
+   "share_positive": 1.0
+  },
+  "current (iii')": {
+   "n_pairs": 234744,
+   "median": 0.3333,
+   "mean": 0.3668,
+   "share_positive": 0.972
+  },
+  "containment_void (ii)": {
+   "n_pairs": 234744,
+   "median": 0.0,
+   "mean": 0.0,
+   "share_positive": 0.0
+  },
+  "containment_void (iii)": {
+   "n_pairs": 234744,
+   "median": 0.3333,
+   "mean": 0.3806,
+   "share_positive": 1.0
+  },
+  "containment_void (iii')": {
+   "n_pairs": 234744,
+   "median": 0.3333,
+   "mean": 0.3668,
+   "share_positive": 0.972
+  }
+ },
+ "families": {
+  "ladder_within_score": "per score, the two comparator-vs-(ii) dmAP contrasts with the composites in the pool, one step-down Holm; the without-composites contrasts are the stress-test rows recomputed and carry raw p only",
+  "containment_void_vs_current": "three dmAP contrasts (one per configuration, composites in the pool), one step-down Holm"
+ }
+}

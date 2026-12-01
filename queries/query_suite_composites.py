@@ -20,7 +20,8 @@ Construction rule
       KiTS23 kidney x MSD pancreas = 2,016; 3,948 composites.  All 113 single-organ cases carry a lesion in the
       reference; the predicted side misses it in 4 (1 kidney, 3 pancreas), which is the imaging error the system
       side inherits.
-  Set B, one lesion (reference negative for Q5 and, where determinate, for Q4a/Q4b).  Each single-organ case (113)
+  Set B, one lesion (reference negative for Q4a/Q4b where determinate; Q5 is indeterminate on every one-lesion
+      composite under the fixed rule, because the two unobserved organs of A_Q5 could carry the second lesion).  Each single-organ case (113)
       joined with a lesion-free organ VIEW of a FLARE23 case: the view keeps that one organ's entry and observes only
       it (exactly the restricted view of Table E.5).  A FLARE23 organ enters as a partner only if it is observed and
       lesion-free in BOTH the predicted record (corpora/corpus_predicted_flare23.json, 576 cases) and the reference
@@ -29,8 +30,12 @@ Construction rule
       The count is printed by the script and written to the JSON (it depends only on the shipped records).
   Nothing is sampled; the construction is exhaustive and deterministic.
 
-Families (queries/query_suite_eval.py, unchanged): Q4a hepatic lesion > 65.4 cm3 AND renal lesion; Q4b hepatic lesion
-> 65.4 cm3 AND splenic lesion; Q5 lesions in >= 2 organs.  Verdicts T / F over observed anatomy, U where the condition
+Families (queries/query_suite_eval.py): Q4a hepatic lesion > 65.4 cm3 AND renal lesion; Q4b hepatic lesion
+> 65.4 cm3 AND splenic lesion; Q5 lesions in >= 2 organs of A_Q5 (rule fixed 2026-12-01: F only when the lesions found
+plus the organs unobserved cannot reach two, so a two-organ composite is never F on Q5; a predicted-side miss on
+Set A now gives U, not F, and the Q5 recall over determinate pairs is 1.000 by construction. The informative Set A
+numbers are N_T / n, the share of composites where both lesions are found: 0.972, 0.946, 0.920, the 2026-11-28
+recall values, and the indeterminate rate N_U / n).  Verdicts T / F over observed anatomy, U where the condition
 touches an organ the composite does not observe.  Reference verdict = the same function on the reference composite.
 
 Metrics per set, organ pair and family: system N_T / N_F / N_U, reference T / F / U, TP / FP / FN / TN over pairs
@@ -157,13 +162,23 @@ def main():
     out["sources"]["predicted_side_missed_lesion"] = missed
     for a, b in (("liver", "kidney"), ("liver", "pancreas"), ("kidney", "pancreas")):
         blk = run_block("A_two_lesions", f"{a} x {b}", by_organ[a], lambda rid: (pred[rid], gt[rid]), by_organ[b])
-        # every false negative of Set A must contain a predicted-side miss (the logic itself never loses a positive)
+        # every false negative or abstention of Set A must contain a predicted-side miss (the logic itself never
+        # loses a positive); under the fixed Q5 rule the misses surface as U, not F
         for fid, flabel, fn in FAMILIES:
             n_fn_with_miss = sum(1 for l in by_organ[a] for rr in by_organ[b]
                                  if fn(join(gt[l], gt[rr])) == "T" and fn(join(pred[l], pred[rr])) == "F"
                                  and (l in missed or rr in missed))
+            n_u_with_miss = sum(1 for l in by_organ[a] for rr in by_organ[b]
+                                if fn(join(gt[l], gt[rr])) == "T" and fn(join(pred[l], pred[rr])) == "U"
+                                and (l in missed or rr in missed))
+            n_u_ref_T = sum(1 for l in by_organ[a] for rr in by_organ[b]
+                            if fn(join(gt[l], gt[rr])) == "T" and fn(join(pred[l], pred[rr])) == "U")
             assert n_fn_with_miss == blk["families"][fid]["FN"], (a, b, fid, n_fn_with_miss, blk["families"][fid]["FN"])
+            assert n_u_with_miss == n_u_ref_T, (a, b, fid, n_u_with_miss, n_u_ref_T)
             blk["families"][fid]["FN_all_contain_a_predicted_miss"] = True
+            blk["families"][fid]["U_on_reference_T"] = n_u_ref_T
+            blk["families"][fid]["U_all_contain_a_predicted_miss"] = True
+            blk["families"][fid]["T_rate"] = round(blk["families"][fid]["N_T"] / blk["n_composites"], 3)
     # ---- Set B: one lesion
     for a in ("liver", "kidney", "pancreas"):
         for v in ORGANS:

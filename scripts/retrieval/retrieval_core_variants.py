@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Scorer variants on top of retrieval_core_local (CMPB revision, 2026-11-28).
 
-similarity_v(A, B, mode, void_fix=False, finding_weighted=False) is retrieval_core_local.similarity with two switches.
+similarity_v(A, B, mode, void_fix=False, finding_weighted=False, containment_void=False) is retrieval_core_local.similarity with three switches.
+
+  containment_void (study lead, 2026-12-01): a tumor-bearing entry whose containment reads "none" never had the field
+      derived (the FLARE23 retrieval-pool records; every derived corpus writes "boundary" or "contained" where
+      has_tumor is true), so the axis is void on that side and is dropped from the organ mean, as Eq. 6 states for
+      an unmeasured category; the shipped scorer scores it as a disagreement with the query's value.
 With both off it is the shipped scorer, checked pair for pair by `assert_identity()`.
 
   void_fix (V1, the co-author's corrected arm, shipped in the application): the pancreatic sub-site axis
@@ -32,12 +37,21 @@ VOID = ("na", "unknown", "none")
 IMPUTED = {"burden_cat": "none", "multiplicity": "none", "containment": "none", "anatomic_location": "na", "has_tumor": False}
 
 
-def organ_agreement(pa, pb, cats, graded, void_fix, weights=None):
-    """Mean feature agreement over cats; None if no axis is comparable (void_fix only)."""
+def containment_undervived(p):
+    """A tumor-bearing entry whose containment reads "none": the field was never derived (the FLARE23 retrieval-pool
+    records); every derived corpus writes "boundary" or "contained" wherever has_tumor is true."""
+    return bool(p.get("has_tumor")) and p.get("containment", "none") == "none"
+
+
+def organ_agreement(pa, pb, cats, graded, void_fix, weights=None, containment_void=False):
+    """Mean feature agreement over cats; None if no axis is comparable (void_fix only).  containment_void: an
+    underived containment (has_tumor with "none") on either side is a void axis and is dropped, as Eq. 6 states."""
     w = weights if weights is not None else {c: 1.0 for c in core.CATS}
     num = den = 0.0
     for c in cats:
         if void_fix and c in core.LOC_CATS and (pa.get(c, "none") in VOID or pb.get(c, "none") in VOID):
+            continue
+        if containment_void and c == "containment" and (containment_undervived(pa) or containment_undervived(pb)):
             continue
         num += w.get(c, 1.0) * core.feat_agree(pa, pb, c, graded)
         den += w.get(c, 1.0)
@@ -50,7 +64,7 @@ def has_finding(p):
     return bool(p.get("has_tumor"))
 
 
-def similarity_v(A, B, mode, void_fix=False, finding_weighted=False, weights=None, gamma_min=1):
+def similarity_v(A, B, mode, void_fix=False, finding_weighted=False, weights=None, gamma_min=1, containment_void=False):
     oa, ob = set(A["observed_organs"]), set(B["observed_organs"])
     if mode == "base":
         o_a, o_b = sorted(oa)[0], sorted(ob)[0]
@@ -88,13 +102,13 @@ def similarity_v(A, B, mode, void_fix=False, finding_weighted=False, weights=Non
                 wts.append(1.0 if (not finding_weighted or has_finding(present)) else 0.0)
             elif mode == "imputed_absent":
                 pa2, pb2 = (IMPUTED if pa is None else pa), (IMPUTED if pb is None else pb)
-                a = organ_agreement(pa2, pb2, cats, graded, void_fix, weights)
+                a = organ_agreement(pa2, pb2, cats, graded, void_fix, weights, containment_void)
                 if a is None:
                     continue
                 sims.append(a)
                 wts.append(1.0 if (not finding_weighted or has_finding(pa2) or has_finding(pb2)) else 0.0)
             continue
-        a = organ_agreement(pa, pb, cats, graded, void_fix, weights)
+        a = organ_agreement(pa, pb, cats, graded, void_fix, weights, containment_void)
         if a is None:
             continue
         sims.append(a)
@@ -150,10 +164,11 @@ def corrected_predicted_113(root):
     return out, q113, P, n
 
 
-def make_scorer(void_fix=False, finding_weighted=False):
+def make_scorer(void_fix=False, finding_weighted=False, containment_void=False):
     def sim(A, B, mode, weights=None, gamma_min=1):
-        return similarity_v(A, B, mode, void_fix=void_fix, finding_weighted=finding_weighted, weights=weights, gamma_min=gamma_min)
-    sim.__name__ = f"similarity_v(void_fix={void_fix}, finding_weighted={finding_weighted})"
+        return similarity_v(A, B, mode, void_fix=void_fix, finding_weighted=finding_weighted, weights=weights, gamma_min=gamma_min,
+                            containment_void=containment_void)
+    sim.__name__ = f"similarity_v(void_fix={void_fix}, finding_weighted={finding_weighted}, containment_void={containment_void})"
     return sim
 
 
