@@ -1,5 +1,5 @@
 {
- "note": "TotalSegmentator release check (study lead 10-08 item 4). Each run re-runs the round-2 call (fast=True, ml=True, organ roi_subset) on pancreas_125 and FLARE23_0405 and compares with the delivered round-2 masks per organ; re-run masks are in rerun_<release>/<case>.nii.gz (delivered label scheme). Environment identical across releases (nnunetv2 2.8.1, torch 2.5.1+cu121); producer scripts/audit/ts_version/ts_reproduce_showcase.py.",
+ "note": "TotalSegmentator release check (study lead 10-08 item 4). Each run re-runs the round-2 call (fast=True, ml=True, organ roi_subset) on pancreas_125 and FLARE23_0405 and compares with the delivered round-2 masks per organ; re-run masks were written to rerun_<release>/<case>.nii.gz (delivered label scheme); they are FLARE23- and MSD-derived and were removed from the public repository on 2026-12-04, the producer regenerates them. Environment identical across releases (nnunetv2 2.8.1, torch 2.5.1+cu121); producer scripts/audit/ts_version/ts_reproduce_showcase.py.",
  "runs": [
   {
    "file": "rerun_2.10.0/differences.json",

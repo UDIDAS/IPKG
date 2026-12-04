@@ -6,3 +6,12 @@ docs/*.pdf
 docs/*_plan*.md
 docs/*_todo_*.md
 _drive_upload_*/
+
+# imaging data and masks derived from it are never committed (FLARE23 / MSD / KiTS23 / LiTS terms)
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.mha
+*.nrrd
+*.dcm

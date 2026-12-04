@@ -58,7 +58,7 @@ both F2 contrasts have raw p = 1.0.
 | Pool restoration 1,309 → 1,311 and its effect on rankings | `results/retrieval/pool_restore_impact_2026-10-03.json` | `scripts/retrieval/pool_restore_impact.py` |
 | Pancreatic sub-site correction and record re-issue | `results/kg/pancreas_subsite_msd_gt.json`, `subsite_reissue_2026-10-01.json`; `corpora/reissue_2026-10-01/` | `scripts/kg/pancreas_subsite.py`, `reissue_subsite.py` |
 | Showcase-mask provenance (voxel-exact re-draw) | `results/audit/displayed_weights_check_2026-10-03.json`, `displayed_weights_base_organ_2026-10-05.json` | `scripts/audit/verify_displayed_weights.py` |
-| TotalSegmentator release (2.17/2.18; re-run masks and per-organ differences) | `results/audit/ts_version/` (`summary_2026-10-08.json`) | `scripts/audit/ts_version/ts_reproduce_showcase.py` |
+| TotalSegmentator release (2.17/2.18; per-organ differences; the re-run masks of FLARE23_0405 are FLARE23-derived and not shipped, the producer regenerates them from the public CT) | `results/audit/ts_version/` (`summary_2026-10-08.json`, `rerun_<release>/differences*.json`) | `scripts/audit/ts_version/ts_reproduce_showcase.py` |
 | Checkpoint inventory with SHA-256 | `results/segmentation/checkpoint_manifest_2026-10-01.json` | `scripts/audit/complete_checkpoint_hashes.py` |
 | Holm re-adjustment of result files whose generators cannot be re-run | `results/audit/holm_readjust_log_2026-10-08.json` | `scripts/audit/readjust_holm_stepdown_2026-10-08.py` |
 | Q10 latency detail (Appendix F; joint pass on 36 KiTS23 volumes) | `results/queries/q10_joint_timing_kits.json` (+ `q10_stage_timing_proxy.json`) | `scripts/queries/q10_joint_timing_kits.py` |

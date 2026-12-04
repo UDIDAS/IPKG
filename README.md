@@ -32,7 +32,7 @@ file below and in [`TABLE_MAP.md`](TABLE_MAP.md).
 | Scan-identity retrieval (Table P.2; a limitation: the ranker matches phenotype classes, not scans) | twin MRR 0.014 on the pre-de-duplication pool, 0.048 within FLARE23; 49 of 112 twins in the top tie group, 63 not (45 of the 54 burden disagreements are collection-specific burden cut-points); the FLARE23 pool records carry no containment or sub-site | `results/retrieval/scan_identity/scan_identity_2026-11-28.json` |
 | Finding-weighted score (Table P.3; sensitivity analysis) | baseline = the published corrected arm, reproduced cell for cell; under finding-weighting the stress-test (iii) 0.916 → 1.000 and (iii′) 0.749 → 1.000, stratum (c) 0.660 → 1.000, primary (ii) unchanged | `results/retrieval/finding_weighted/finding_weighted_2026-11-28.json` |
 | Composites as retrieval candidates (Table P.4, provisional) | the false-penalty term of the coverage-blind scores, exercised with the Set A composites in the 1,311 pool: ΔmAP vs (ii) under the current score (iii) −0.009, (iii′) −0.526; under finding-weighting (iii) −0.048, (iii′) −0.048 (Holm 10⁻⁴), so ignoring observability still costs once a candidate carries a finding the query cannot see | `results/retrieval/composites_candidates/composites_candidates_2026-11-28.json` |
-| Text-prompted slice-gated arm (Table P.5, provisional; revision item 5) | masks without a box on the 113 cases (organ Dice 0.878, tumor 0.685 over the 113 cases; 0.937 / 0.822 on KiTS23); same 4 predicted misses; multiplicity agreement 67/113 vs 101/113 semi-oracle, so Q7b precision 0.333 vs 0.938; primary benchmark (ii) 0.933 vs 0.967 (−0.034 [−0.048, −0.022]); the observability ladder holds ((iii) −0.033, (iii′) −0.061, (iv) −0.480 vs (ii), Holm 2×10⁻⁴) | `results/kg/slice_gated_arm_113_2026-11-29.json` |
+| Text-prompted slice-gated arm (Table P.5, provisional; revision item 5) | masks without a box on the 113 cases (organ Dice 0.878, tumor 0.685 over the 113 cases; 0.937 / 0.800 on KiTS23, as in Table P.5); same 4 predicted misses; multiplicity agreement 67/113 vs 101/113 semi-oracle, so Q7b precision 0.333 vs 0.938; primary benchmark (ii) 0.933 vs 0.967 (−0.034 [−0.048, −0.022]); the observability ladder holds ((iii) −0.033, (iii′) −0.061, (iv) −0.480 vs (ii), Holm 2×10⁻⁴) | `results/kg/slice_gated_arm_113_2026-11-29.json` |
 | Containment in the frozen corpora (a limitation) | "boundary" on all 113 reference lesions and all 260 FLARE23 reasoning-suite lesions (raw-overlap rule on mutually exclusive labels; the closed rule of Equation 1 gives 55/113 and 105/260 contained in the `containment_v2/` side corpora, which no frozen retrieval or reasoning table uses) | `results/kg/containment_distribution_2026-11-30.json` |
 | Underived containment as a void axis (Table P.6, provisional; a sensitivity arm) | dropping the never-derived containment of the FLARE23 pool records from the organ mean moves the stress test (iii) 0.916 → 0.921 and (iii′) 0.749 → 0.750, stratum (c) 0.660 → 0.871, scan-identity MRR 0.014 → 0.024 on the full pool; Table 3 and the (iv) rows do not move; the evaluated score stays as published | `results/retrieval/containment_void/containment_void_2026-11-30.json` |
 
@@ -79,11 +79,10 @@ Task03_Liver, which carries the original NIfTI headers), **KiTS23**, **MSD Pancr
 repository ships derived per-patient phenotype records and graphs only — no image data, no PHI
 (all sources are de-identified public challenge sets). The 576 semi-oracle predicted FLARE23
 masks behind Table E.2 (the intermediate segmentation outputs the KG records are extracted from)
-are available from the project data share
-<https://drive.google.com/open?id=1uxsSQpWIWbxSDAiDrLJMHpJ4N5uOq4HQ>
-(576 masks as `masks_predicted_flare23.zip`, `MANIFEST.md5` checksums, `burden_tercile_cutpoints.json`,
-the FLARE23_0405 case-study mask, and the FLARE23 citation/licence notes, CC BY-NC-SA 4.0) — cite this
-link plus the repository tag `cmpb-submission` (the submitted state; `paper-submission` is the JBI state) in the Data Availability statement.
+are FLARE23-derived and are not distributed openly: they, the FLARE23_0405 case-study mask and their
+`MANIFEST.md5` checksums are available from the corresponding author on reasonable request, subject to the
+FLARE23 terms of use. The FLARE23 burden tercile cut-points are 5.44 and 19.2 cm³ (corpus-wide). The repository
+tag to cite is `cmpb-submission` (the submitted state; `paper-submission` is the JBI state).
 
 ## Clinician relevance study (Section 2.6; Supplementary Appendices H, M.14 and N.6)
 
