@@ -336,7 +336,7 @@ def build_census():
             "records, and never for twins of TRAINING cases - which is "
             "exactly what exposure is. So it found 18 of the 54 FLARE23 "
             "test scans to have a twin at all and 7 to be exposed. the co-author's "
-            "header scan of all 576 tumour-bearing FLARE23 studies fills "
+            "header scan of the 576 organ-annotated FLARE23 studies fills "
             "that gap; the union is 430 pairs, all 54 have a twin and 40 "
             "are exposed, and the twin-clean subset falls from 47 to 14. "
             "Source: the pipeline team round 3 section 6 and "

@@ -4,13 +4,18 @@
 FLARE23 re-shares scans of KiTS23, MSD Pancreas and LiTS. Two censuses existed and they are complementary:
   * ours (waves 1-4, LiTS overlap census, 0405 = case_00078 check): built to de-duplicate the RETRIEVAL POOL, so it
     searched for twins of the 113 query cases and of pool records -- it never looked for twins of TRAINING cases;
-  * the co-author's header scan of all 576 tumor-bearing FLARE23 cases (results/audit/inputs/flare23_twin_scan_ctvoxel_2026-09-20.json,
+  * the co-author's header scan of the 576 organ-annotated FLARE23 cases (results/audit/inputs/flare23_twin_scan_ctvoxel_2026-09-20.json,
+    same ids as corpora/corpus_predicted_flare23.json; 270 carry a lesion label, 306 do not. They are the 950 CT+label cases of
+    the release copy, results/audit/inputs/flare23_ct_label_cases_sorted.json, minus the 374 that label a lesion and no organ;
+    counts from results/audit/inputs/flare23_label_stats.json, corrected 2026-12-06 from "all 576 tumor-bearing"),
     from the app branch paper/): 310 twins (KiTS 133, MSD 127, LiTS 50), each matched to one public case.
 Union = this census. Disagreements:
   * one conflict: wave 1 paired FLARE23_0042 with pancreas_122; the voxels say pancreas_274 (100 % voxel-equal,
     r = 1.0; pancreas_122 is on a different grid, 97 x 0.79 mm vs 115 x 0.70 mm). The wave-1 pair is dropped.
   * the co-author-only pairs (219) were spot-checked on the voxels: 9/9 sampled MSD pairs 100 % voxel-equal.
-  * our 120 pairs absent from the co-author's scan all involve FLARE23 cases outside the co-author's 576 (non-tumor pool records).
+  * our 120 pairs absent from the co-author's scan all involve FLARE23 cases outside the co-author's 576, and outside the 950
+    CT+label cases of the release copy, so a header scan could not reach them (113 of the 120 carry a lesion in the GT KG;
+    "non-tumor" in the 10-03 wording was wrong).
 No the co-author-only pair links a pool record to a query, so the pool de-duplication against the queries stands; but
 FLARE23_0042 was removed from the pool as a twin of query pancreas_122, which it is not (restored 10-03, with FLARE23_0102).
 

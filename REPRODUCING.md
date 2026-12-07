@@ -20,6 +20,7 @@ decimals across GPU hardware (documented in TABLE_MAP; the shipped JSONs are can
 export VKG_FLARE_CORPUS=$PWD/corpora/corpus_flare23_kg_dedup.json VKG_RES_DIR=/tmp/vkg_repro
 python scripts/retrieval/retrieval_tables_789.py      # Tables 3/4/G.1 graph rows (1,309 vintage)
 python scripts/retrieval/retrieval_iii_prime.py       # (iii') columns, both pools
+python scripts/audit/check_iii_prime_semantics.py    # what (iii') returns per organ case; asserts the 3/4 test pair
 python scripts/retrieval/tab10_example_ranks.py       # Table G.2 example ranks (1,309 vintage)
 ```
 Compare `/tmp/vkg_repro/*.json` against `results/retrieval/dedup/` — headline gates:
